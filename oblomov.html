@@ -22,13 +22,42 @@ font-family: Georgia, serif;
 }
 
 header {
-padding: 25px 8%;
+padding: 22px 8%;
 border-bottom: 1px solid #D8CBB7;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
 }
 
 header a {
 color: #493B30;
 text-decoration: none;
+}
+
+header a:hover {
+color: #899477;
+}
+
+.languages {
+display: flex;
+gap: 8px;
+}
+
+.languages button {
+padding: 8px 13px;
+border: 1px solid #D8CBB7;
+background: transparent;
+color: #493B30;
+font-family: Georgia, serif;
+cursor: pointer;
+}
+
+.languages button.active {
+background: #899477;
+color: white;
+border-color: #899477;
 }
 
 main {
@@ -155,6 +184,10 @@ border-top: 1px solid #D8CBB7;
 }
 
 @media (max-width: 600px) {
+header {
+padding: 18px 5%;
+}
+
 main {
 padding: 35px 5%;
 }
@@ -178,16 +211,22 @@ grid-template-columns: 1fr;
 <body>
 
 <header>
-<a href="index.html">← Вернуться в литературный музей</a>
+<a href="index.html" data-i18n="back">← Вернуться в литературный музей</a>
+
+<div class="languages">
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="mn">MN</button>
+</div>
 </header>
 
 <main>
 
 <div class="subtitle">LITERARY ROOM №01</div>
 
-<h1>Комната Ильи Обломова</h1>
+<h1 data-i18n="title">Комната Ильи Обломова</h1>
 
-<p class="intro">
+<p class="intro" data-i18n="intro">
 Пространство, в котором раскрывается внутренний мир героя
 романа Ивана Александровича Гончарова «Обломов».
 Рассмотрите комнату и изучите значение отдельных предметов.
@@ -204,11 +243,11 @@ exposure="1">
 
 <section class="objects">
 
-<div class="subtitle">EXPLORE THE ROOM</div>
+<div class="subtitle" data-i18n="explore">EXPLORE THE ROOM</div>
 
-<h2>Предметы и их значение</h2>
+<h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
-<p>
+<p data-i18n="objectsIntro">
 Выберите предмет, чтобы узнать, что он может рассказать
 о внутреннем мире Обломова.
 </p>
@@ -216,19 +255,19 @@ exposure="1">
 <div class="object-list">
 
 <button class="object-card" onclick="showObject('sofa')">
-Диван <span>01</span>
+<span data-i18n="sofa">Диван</span><span>01</span>
 </button>
 
 <button class="object-card" onclick="showObject('robe')">
-Халат <span>02</span>
+<span data-i18n="robe">Халат</span><span>02</span>
 </button>
 
 <button class="object-card" onclick="showObject('desk')">
-Письменный стол <span>03</span>
+<span data-i18n="desk">Письменный стол</span><span>03</span>
 </button>
 
 <button class="object-card" onclick="showObject('bed')">
-Кровать <span>04</span>
+<span data-i18n="bed">Кровать</span><span>04</span>
 </button>
 
 </div>
@@ -236,7 +275,7 @@ exposure="1">
 <div class="object-info" id="object-info">
 <h3 id="object-title"></h3>
 <p id="object-text"></p>
-<button class="close-button" onclick="closeObject()">
+<button class="close-button" onclick="closeObject()" data-i18n="close">
 Закрыть
 </button>
 </div>
@@ -245,11 +284,11 @@ exposure="1">
 
 <section class="analysis">
 
-<div class="subtitle">PSYCHOLOGICAL ANALYSIS</div>
+<div class="subtitle" data-i18n="analysisLabel">PSYCHOLOGICAL ANALYSIS</div>
 
-<h2>Пространство как отражение личности</h2>
+<h2 data-i18n="analysisTitle">Пространство как отражение личности</h2>
 
-<p>
+<p data-i18n="analysisText">
 Комната Обломова помогает понять особенности его характера,
 привычки и отношение к окружающему миру. Обстановка становится
 своеобразным продолжением внутреннего состояния героя.
@@ -259,37 +298,172 @@ exposure="1">
 
 </main>
 
-<footer>
+<footer data-i18n="footer">
 INSIDE THE CHARACTER · Литературный музей
 </footer>
 
 <script>
-const objectDescriptions = {
+const translations = {
+ru: {
+back: "← Вернуться в литературный музей",
+title: "Комната Ильи Обломова",
+intro: "Пространство, в котором раскрывается внутренний мир героя романа Ивана Александровича Гончарова «Обломов». Рассмотрите комнату и изучите значение отдельных предметов.",
+explore: "ИССЛЕДУЙТЕ КОМНАТУ",
+objectsTitle: "Предметы и их значение",
+objectsIntro: "Выберите предмет, чтобы узнать, что он может рассказать о внутреннем мире Обломова.",
+sofa: "Диван",
+robe: "Халат",
+desk: "Письменный стол",
+bed: "Кровать",
+close: "Закрыть",
+analysisLabel: "ПСИХОЛОГИЧЕСКИЙ АНАЛИЗ",
+analysisTitle: "Пространство как отражение личности",
+analysisText: "Комната Обломова помогает понять особенности его характера, привычки и отношение к окружающему миру. Обстановка становится своеобразным продолжением внутреннего состояния героя.",
+footer: "INSIDE THE CHARACTER · Литературный музей",
+descriptions: {
 sofa: {
 title: "Диван",
 text: "Диван занимает важное место в описании комнаты Обломова. Он связан с привычным образом жизни героя, стремлением к покою и нежеланием менять сложившийся порядок. В интерпретации проекта этот предмет символизирует пассивность Обломова."
 },
-
 robe: {
 title: "Халат",
 text: "Халат становится символом домашнего уюта и замкнутого мира Обломова. Герой воспринимает его как привычную часть своей жизни. Он отражает привязанность героя к покою и нежелание выходить за пределы привычного."
 },
-
 desk: {
 title: "Письменный стол",
 text: "Письменный стол можно связать с мыслями, планами и намерениями Обломова. Контраст между размышлениями героя и его неспособностью перейти к действиям помогает понять внутренний конфликт персонажа."
 },
-
 bed: {
 title: "Кровать",
 text: "Кровать подчёркивает важную роль сна и отдыха в повседневной жизни героя. В интерпретации проекта она помогает раскрыть стремление Обломова избегать напряжения и активного участия в окружающей жизни."
 }
+}
+},
+
+en: {
+back: "← Return to the Literary Museum",
+title: "Ilya Oblomov's Room",
+intro: "This space reveals the inner world of the main character in Ivan Goncharov's novel Oblomov. Explore the room and discover the meaning behind its objects.",
+explore: "EXPLORE THE ROOM",
+objectsTitle: "Objects and Their Meaning",
+objectsIntro: "Select an object to discover what it may reveal about Oblomov's inner world.",
+sofa: "Sofa",
+robe: "Dressing Gown",
+desk: "Writing Desk",
+bed: "Bed",
+close: "Close",
+analysisLabel: "PSYCHOLOGICAL ANALYSIS",
+analysisTitle: "Space as a Reflection of Personality",
+analysisText: "Oblomov's room helps us understand his personality, habits, and attitude towards the world around him. The interior becomes an extension of the character's inner state.",
+footer: "INSIDE THE CHARACTER · Literary Museum",
+descriptions: {
+sofa: {
+title: "Sofa",
+text: "The sofa occupies an important place in the description of Oblomov's room. It is connected with the character's familiar way of life, his desire for comfort, and his reluctance to change his routine. In this project, the sofa symbolizes Oblomov's passivity."
+},
+robe: {
+title: "Dressing Gown",
+text: "The dressing gown becomes a symbol of domestic comfort and Oblomov's closed world. The character sees it as a familiar part of his everyday life. It reflects his attachment to peace and his reluctance to step beyond what he knows."
+},
+desk: {
+title: "Writing Desk",
+text: "The writing desk can be associated with Oblomov's thoughts, plans, and intentions. The contrast between his reflections and his inability to take action helps reveal the character's inner conflict."
+},
+bed: {
+title: "Bed",
+text: "The bed emphasizes the important role of sleep and rest in the character's everyday life. In this project's interpretation, it helps reveal Oblomov's desire to avoid tension and active involvement in the world around him."
+}
+}
+},
+
+mn: {
+back: "← Уран зохиолын музей рүү буцах",
+title: "Илья Обломовын өрөө",
+intro: "Энэ орон зай нь Иван Гончаровын «Обломов» романы гол дүрийн дотоод ертөнцийг илэрхийлнэ. Өрөөг судалж, эд зүйлсийн утга учрыг олж мэдээрэй.",
+explore: "ӨРӨӨГ СУДЛАХ",
+objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
+objectsIntro: "Обломовын дотоод ертөнцийн талаар юу өгүүлж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+sofa: "Буйдан",
+robe: "Халат",
+desk: "Бичгийн ширээ",
+bed: "Ор",
+close: "Хаах",
+analysisLabel: "СЭТГЭЛ ЗҮЙН ШИНЖИЛГЭЭ",
+analysisTitle: "Хувь хүний тусгал болох орон зай",
+analysisText: "Обломовын өрөө нь түүний зан чанар, дадал зуршил болон хүрээлэн буй ертөнцөд хандах хандлагыг ойлгоход тусалдаг. Өрөөний орчин нь баатрын дотоод байдлын нэгэн илэрхийлэл болдог.",
+footer: "INSIDE THE CHARACTER · Уран зохиолын музей",
+descriptions: {
+sofa: {
+title: "Буйдан",
+text: "Буйдан нь Обломовын өрөөний дүрслэлд чухал байр суурь эзэлдэг. Энэ нь баатрын дассан амьдралын хэв маяг, амар тайван байдлыг эрхэмлэх хүсэл, тогтсон хэв маягаа өөрчлөх дургүй зантай холбоотой. Төслийн тайлбарт буйдан нь Обломовын идэвхгүй байдлыг бэлгэддэг."
+},
+robe: {
+title: "Халат",
+text: "Халат нь гэрийн тав тух болон Обломовын хаалттай ертөнцийн бэлгэдэл болдог. Баатар үүнийг өдөр тутмын амьдралынхаа салшгүй хэсэг гэж үздэг. Энэ нь түүний амар тайван байдалд дассан, танил орчноосоо гарах дургүй занг илэрхийлдэг."
+},
+desk: {
+title: "Бичгийн ширээ",
+text: "Бичгийн ширээг Обломовын бодол санаа, төлөвлөгөө, хүсэл зорилготой холбон тайлбарлаж болно. Баатрын олон зүйл боддог боловч үйлдэл хийхэд бэрхшээлтэй байдаг зөрчил нь түүний дотоод тэмцлийг ойлгоход тусалдаг."
+},
+bed: {
+title: "Ор",
+text: "Ор нь баатрын өдөр тутмын амьдралд нойр, амралт ямар чухал байр суурь эзэлдгийг харуулдаг. Төслийн тайлбарт энэ нь Обломовын бэрхшээлээс зайлсхийж, эргэн тойрныхоо амьдралд идэвхтэй оролцохоос татгалзах хандлагыг илэрхийлдэг."
+}
+}
+}
 };
 
+let currentLanguage = "ru";
+
+function setLanguage(lang) {
+if (!translations[lang]) return;
+
+currentLanguage = lang;
+
+document.documentElement.lang = lang;
+
+document.querySelectorAll("[data-i18n]").forEach(element => {
+const key = element.dataset.i18n;
+const translation = translations[lang][key];
+
+if (translation) {
+element.textContent = translation;
+}
+});
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.classList.toggle("active", button.dataset.lang === lang);
+});
+
+const model = document.querySelector("model-viewer");
+model.alt = lang === "en"
+? "3D model of Ilya Oblomov's room"
+: lang === "mn"
+? "Илья Обломовын өрөөний 3D загвар"
+: "Трёхмерная модель комнаты Ильи Обломова";
+
+try {
+localStorage.setItem("preferredLanguage", lang);
+} catch (error) {
+// The page will still work if local storage is unavailable.
+}
+
+const info = document.getElementById("object-info");
+
+if (info.style.display === "block" && currentObject) {
+showObject(currentObject);
+}
+}
+
+let currentObject = null;
+
 function showObject(name) {
-const object = objectDescriptions[name];
+const descriptions = translations[currentLanguage].descriptions;
+const object = descriptions[name];
 
 if (!object) return;
+
+currentObject = name;
 
 document.getElementById("object-title").textContent = object.title;
 document.getElementById("object-text").textContent = object.text;
@@ -298,7 +472,24 @@ document.getElementById("object-info").style.display = "block";
 
 function closeObject() {
 document.getElementById("object-info").style.display = "none";
+currentObject = null;
 }
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.addEventListener("click", () => {
+setLanguage(button.dataset.lang);
+});
+});
+
+let savedLanguage = "ru";
+
+try {
+savedLanguage = localStorage.getItem("preferredLanguage") || "ru";
+} catch (error) {
+// Use Russian as the default language.
+}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
