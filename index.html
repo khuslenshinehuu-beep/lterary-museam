@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inside the Character — Rooms of the Soul</title>
-<link rel="stylesheet" href="style.css">
 
 <style>
 * {
@@ -24,7 +23,9 @@ padding: 25px 8%;
 display: flex;
 justify-content: space-between;
 align-items: center;
+gap: 20px;
 border-bottom: 1px solid #DED3C1;
+flex-wrap: wrap;
 }
 
 .logo {
@@ -42,6 +43,30 @@ font-size: 14px;
 
 nav a:hover {
 color: #BD8067;
+}
+
+.language-switcher {
+display: flex;
+align-items: center;
+gap: 9px;
+color: #B5A895;
+}
+
+.lang-btn {
+border: none;
+background: transparent;
+color: #788365;
+font-family: Georgia, serif;
+font-size: 13px;
+cursor: pointer;
+padding: 5px;
+}
+
+.lang-btn.active {
+color: #BD8067;
+font-weight: bold;
+text-decoration: underline;
+text-underline-offset: 5px;
 }
 
 .hero {
@@ -121,7 +146,7 @@ border-color: #899477;
 transform: translateY(-3px);
 }
 
-.room span {
+.room span.author {
 display: block;
 color: #BD8067;
 letter-spacing: 3px;
@@ -149,6 +174,124 @@ border-top: 1px solid #D8CBB7;
 font-size: 13px;
 }
 
+#literary-quiz {
+padding: 75px 10%;
+background: #EAE2D3;
+color: #493B30;
+}
+
+.quiz-inner {
+max-width: 850px;
+margin: auto;
+}
+
+.quiz-subtitle {
+color: #899477;
+letter-spacing: 4px;
+font-size: 12px;
+text-align: center;
+}
+
+#literary-quiz h2 {
+text-align: center;
+font-size: 38px;
+font-weight: normal;
+margin: 18px 0;
+}
+
+.quiz-intro {
+text-align: center;
+color: #75685A;
+margin-bottom: 40px;
+line-height: 1.8;
+}
+
+.question {
+padding: 25px 0;
+border-top: 1px solid #D8CBB7;
+}
+
+.question h3 {
+font-size: 20px;
+font-weight: normal;
+margin-bottom: 18px;
+}
+
+.answers {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.answer {
+display: block;
+padding: 16px;
+border: 1px solid #CFC1AD;
+background: #F5F0E6;
+cursor: pointer;
+transition: 0.2s;
+font-size: 15px;
+line-height: 1.5;
+}
+
+.answer:hover {
+border-color: #899477;
+background: #F0EBDD;
+}
+
+.answer:has(input:checked) {
+border: 2px solid #899477;
+background: #E2E5D9;
+}
+
+.answer input {
+margin-right: 9px;
+accent-color: #788365;
+}
+
+.quiz-button {
+display: block;
+margin: 35px auto;
+padding: 16px 35px;
+background: #493B30;
+color: #F5F0E6;
+border: none;
+font-family: Georgia, serif;
+font-size: 16px;
+cursor: pointer;
+}
+
+.quiz-button:hover {
+background: #788365;
+}
+
+#quiz-result {
+display: none;
+padding: 35px;
+margin-top: 30px;
+background: #F5F0E6;
+border: 1px solid #D8CBB7;
+text-align: center;
+}
+
+#quiz-result h3 {
+font-size: 30px;
+font-weight: normal;
+margin: 15px 0;
+}
+
+#quiz-result p {
+color: #75685A;
+margin: 12px 0;
+line-height: 1.8;
+}
+
+#quiz-result a {
+display: inline-block;
+margin-top: 18px;
+color: #788365;
+}
+
 @media (max-width: 600px) {
 header {
 flex-direction: column;
@@ -169,6 +312,18 @@ padding: 55px 8%;
 
 .room {
 padding: 25px;
+}
+
+#literary-quiz {
+padding: 50px 7%;
+}
+
+#literary-quiz h2 {
+font-size: 29px;
+}
+
+.answers {
+grid-template-columns: 1fr;
 }
 }
 </style>
@@ -193,20 +348,19 @@ padding: 25px;
 </div>
 </header>
 
-
 <main>
 <div class="hero">
 <div class="subtitle">LITERARY MUSEUM · PSYCHOLOGY · SPACE</div>
-<h1>Пространство как зеркало души</h1>
-<p>
+<h1 data-i18n="heroTitle">Пространство как зеркало души</h1>
+<p data-i18n="heroText">
 Исследование внутреннего мира литературных героев
 через пространство, в котором они живут.
 </p>
 </div>
 
 <section id="about">
-<h2>О проекте</h2>
-<p>
+<h2 data-i18n="aboutTitle">О проекте</h2>
+<p data-i18n="aboutText">
 Каждая комната хранит историю своего владельца.
 Предметы, расположение вещей, освещение и атмосфера
 пространства могут отражать характер, привычки,
@@ -217,41 +371,44 @@ padding: 25px;
 </section>
 
 <section id="rooms" class="rooms">
-<h2>Литературные комнаты</h2>
-<p>
+<h2 data-i18n="roomsTitle">Литературные комнаты</h2>
+<p data-i18n="roomsText">
 Исследуйте пространство героев русской литературы
 и попробуйте увидеть за привычными предметами
 особенности их личности.
 </p>
 
 <a class="room" href="oblomov.html">
-<span>01 · ИВАН ГОНЧАРОВ</span>
-<h3>Комната Ильи Обломова</h3>
-<p>
+<span class="author">01 · ИВАН ГОНЧАРОВ</span>
+<h3 data-i18n="oblomovTitle">Комната Ильи Обломова</h3>
+<p data-i18n="oblomovText">
 Пространство, в котором отражаются привычки,
 образ жизни и внутреннее состояние героя.
 </p>
 </a>
-  <a class="room" href="raskolnikov.html">
-<span>02 · ФЁДОР ДОСТОЕВСКИЙ</span>
-<h3>Комната Родиона Раскольникова</h3>
-<p>
+
+<a class="room" href="raskolnikov.html">
+<span class="author">02 · ФЁДОР ДОСТОЕВСКИЙ</span>
+<h3 data-i18n="raskolnikovTitle">Комната Родиона Раскольникова</h3>
+<p data-i18n="raskolnikovText">
 Пространство, отражающее бедность,
 одиночество и внутреннее напряжение героя.
 </p>
 </a>
-  <a class="room" href="onegin.html">
-<span>03 · АЛЕКСАНДР ПУШКИН</span>
-<h3>Комната Евгения Онегина</h3>
-<p>
+
+<a class="room" href="onegin.html">
+<span class="author">03 · АЛЕКСАНДР ПУШКИН</span>
+<h3 data-i18n="oneginTitle">Комната Евгения Онегина</h3>
+<p data-i18n="oneginText">
 Интерьер молодого дворянина, отражающий
 светский образ жизни и внутреннюю отстранённость героя.
 </p>
 </a>
-  <a class="room" href="tatiana.html">
-<span>04 · АЛЕКСАНДР ПУШКИН</span>
-<h3>Комната Татьяны Лариной</h3>
-<p>
+
+<a class="room" href="tatiana.html">
+<span class="author">04 · АЛЕКСАНДР ПУШКИН</span>
+<h3 data-i18n="tatianaTitle">Комната Татьяны Лариной</h3>
+<p data-i18n="tatianaText">
 Личное пространство молодой дворянки,
 отражающее её мечтательность, любовь к литературе
 и богатый внутренний мир.
@@ -260,150 +417,13 @@ padding: 25px;
 </section>
 </main>
 
-<footer>
-INSIDE THE CHARACTER · 2026
-</footer>
-
-<style>
-#literary-quiz {
-padding: 75px 10%;
-background: #EAE2D3;
-color: #493B30;
-font-family: Georgia, serif;
-}
-
-#literary-quiz .quiz-inner {
-max-width: 850px;
-margin: auto;
-}
-
-#literary-quiz .quiz-subtitle {
-color: #899477;
-letter-spacing: 4px;
-font-size: 12px;
-text-align: center;
-}
-
-#literary-quiz h2 {
-text-align: center;
-font-size: 38px;
-font-weight: normal;
-margin: 18px 0;
-}
-
-#literary-quiz .quiz-intro {
-text-align: center;
-color: #75685A;
-margin-bottom: 40px;
-}
-
-#literary-quiz .question {
-padding: 25px 0;
-border-top: 1px solid #D8CBB7;
-}
-
-#literary-quiz .question h3 {
-font-size: 20px;
-font-weight: normal;
-margin-bottom: 18px;
-}
-
-#literary-quiz .answers {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 12px;
-}
-
-#literary-quiz .answer {
-display: block;
-padding: 16px;
-border: 1px solid #CFC1AD;
-background: #F5F0E6;
-cursor: pointer;
-transition: 0.2s;
-font-size: 15px;
-}
-
-#literary-quiz .answer:hover {
-border-color: #899477;
-background: #F0EBDD;
-}
-
-#literary-quiz .answer:has(input:checked) {
-border: 2px solid #899477;
-background: #E2E5D9;
-}
-
-#literary-quiz input {
-margin-right: 9px;
-accent-color: #788365;
-}
-
-#literary-quiz .quiz-button {
-display: block;
-margin: 35px auto;
-padding: 16px 35px;
-background: #493B30;
-color: #F5F0E6;
-border: none;
-font-family: Georgia, serif;
-font-size: 16px;
-cursor: pointer;
-}
-
-#literary-quiz .quiz-button:hover {
-background: #788365;
-}
-
-#literary-quiz #quiz-result {
-display: none;
-padding: 35px;
-margin-top: 30px;
-background: #F5F0E6;
-border: 1px solid #D8CBB7;
-text-align: center;
-}
-
-#literary-quiz #quiz-result h3 {
-font-size: 30px;
-font-weight: normal;
-margin: 15px 0;
-}
-
-#literary-quiz #quiz-result p {
-color: #75685A;
-margin: 12px 0;
-}
-
-#literary-quiz #quiz-result a {
-display: inline-block;
-margin-top: 18px;
-color: #788365;
-}
-
-@media(max-width:600px) {
-#literary-quiz {
-padding: 50px 7%;
-}
-
-#literary-quiz h2 {
-font-size: 29px;
-}
-
-#literary-quiz .answers {
-grid-template-columns: 1fr;
-}
-}
-</style>
-
 <section id="literary-quiz">
 <div class="quiz-inner">
-
 <div class="quiz-subtitle">DISCOVER YOURSELF THROUGH LITERATURE</div>
 
-<h2>Какая литературная комната отражает тебя?</h2>
+<h2 data-i18n="quizTitle">Какая литературная комната отражает тебя?</h2>
 
-<p class="quiz-intro">
+<p class="quiz-intro" data-i18n="quizIntro">
 Ответь на семь вопросов и узнай, с каким литературным героем
 у тебя больше общего.
 </p>
@@ -411,162 +431,92 @@ grid-template-columns: 1fr;
 <form id="character-test">
 
 <div class="question">
-<h3>01. Как ты предпочитаешь проводить свободное время?</h3>
+<h3 data-i18n="q1">01. Как ты предпочитаешь проводить свободное время?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q1" value="oblomov">В уюте, отдыхая и наслаждаясь тишиной</label>
-<label class="answer"><input type="radio" name="q1" value="tatiana">За книгой или собственными мыслями</label>
-<label class="answer"><input type="radio" name="q1" value="onegin">На прогулке или в новом месте</label>
-<label class="answer"><input type="radio" name="q1" value="raskolnikov">Размышляя над сложными вопросами</label>
+<label class="answer"><input type="radio" name="q1" value="oblomov"><span data-i18n="q1a">В уюте, отдыхая и наслаждаясь тишиной</span></label>
+<label class="answer"><input type="radio" name="q1" value="tatiana"><span data-i18n="q1b">За книгой или собственными мыслями</span></label>
+<label class="answer"><input type="radio" name="q1" value="onegin"><span data-i18n="q1c">На прогулке или в новом месте</span></label>
+<label class="answer"><input type="radio" name="q1" value="raskolnikov"><span data-i18n="q1d">Размышляя над сложными вопросами</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>02. Какой предмет ты бы выбрал для своей комнаты?</h3>
+<h3 data-i18n="q2">02. Какой предмет ты бы выбрал для своей комнаты?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q2" value="oblomov">Мягкое кресло и тёплый плед</label>
-<label class="answer"><input type="radio" name="q2" value="tatiana">Книжный шкаф и письменный стол</label>
-<label class="answer"><input type="radio" name="q2" value="onegin">Большое зеркало и изящный декор</label>
-<label class="answer"><input type="radio" name="q2" value="raskolnikov">Старый стол с бумагами и заметками</label>
+<label class="answer"><input type="radio" name="q2" value="oblomov"><span data-i18n="q2a">Мягкое кресло и тёплый плед</span></label>
+<label class="answer"><input type="radio" name="q2" value="tatiana"><span data-i18n="q2b">Книжный шкаф и письменный стол</span></label>
+<label class="answer"><input type="radio" name="q2" value="onegin"><span data-i18n="q2c">Большое зеркало и изящный декор</span></label>
+<label class="answer"><input type="radio" name="q2" value="raskolnikov"><span data-i18n="q2d">Старый стол с бумагами и заметками</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>03. Что для тебя важнее всего в личном пространстве?</h3>
+<h3 data-i18n="q3">03. Что для тебя важнее всего в личном пространстве?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q3" value="oblomov">Комфорт и чувство безопасности</label>
-<label class="answer"><input type="radio" name="q3" value="tatiana">Тишина и возможность мечтать</label>
-<label class="answer"><input type="radio" name="q3" value="onegin">Свобода и независимость</label>
-<label class="answer"><input type="radio" name="q3" value="raskolnikov">Место для размышлений и работы</label>
+<label class="answer"><input type="radio" name="q3" value="oblomov"><span data-i18n="q3a">Комфорт и чувство безопасности</span></label>
+<label class="answer"><input type="radio" name="q3" value="tatiana"><span data-i18n="q3b">Тишина и возможность мечтать</span></label>
+<label class="answer"><input type="radio" name="q3" value="onegin"><span data-i18n="q3c">Свобода и независимость</span></label>
+<label class="answer"><input type="radio" name="q3" value="raskolnikov"><span data-i18n="q3d">Место для размышлений и работы</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>04. Как ты обычно принимаешь важные решения?</h3>
+<h3 data-i18n="q4">04. Как ты обычно принимаешь важные решения?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q4" value="oblomov">Не тороплюсь и обдумываю всё постепенно</label>
-<label class="answer"><input type="radio" name="q4" value="tatiana">Прислушиваюсь к своим чувствам</label>
-<label class="answer"><input type="radio" name="q4" value="onegin">Стараюсь сохранять независимость</label>
-<label class="answer"><input type="radio" name="q4" value="raskolnikov">Анализирую ситуацию со всех сторон</label>
+<label class="answer"><input type="radio" name="q4" value="oblomov"><span data-i18n="q4a">Не тороплюсь и обдумываю всё постепенно</span></label>
+<label class="answer"><input type="radio" name="q4" value="tatiana"><span data-i18n="q4b">Прислушиваюсь к своим чувствам</span></label>
+<label class="answer"><input type="radio" name="q4" value="onegin"><span data-i18n="q4c">Стараюсь сохранять независимость</span></label>
+<label class="answer"><input type="radio" name="q4" value="raskolnikov"><span data-i18n="q4d">Анализирую ситуацию со всех сторон</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>05. Какое описание тебе ближе?</h3>
+<h3 data-i18n="q5">05. Какое описание тебе ближе?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q5" value="oblomov">Я ценю простые радости жизни</label>
-<label class="answer"><input type="radio" name="q5" value="tatiana">У меня богатый внутренний мир</label>
-<label class="answer"><input type="radio" name="q5" value="onegin">Мне важно идти собственным путём</label>
-<label class="answer"><input type="radio" name="q5" value="raskolnikov">Я часто ищу скрытый смысл вещей</label>
+<label class="answer"><input type="radio" name="q5" value="oblomov"><span data-i18n="q5a">Я ценю простые радости жизни</span></label>
+<label class="answer"><input type="radio" name="q5" value="tatiana"><span data-i18n="q5b">У меня богатый внутренний мир</span></label>
+<label class="answer"><input type="radio" name="q5" value="onegin"><span data-i18n="q5c">Мне важно идти собственным путём</span></label>
+<label class="answer"><input type="radio" name="q5" value="raskolnikov"><span data-i18n="q5d">Я часто ищу скрытый смысл вещей</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>06. Какую атмосферу ты выберешь?</h3>
+<h3 data-i18n="q6">06. Какую атмосферу ты выберешь?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q6" value="oblomov">Тёплый вечер дома</label>
-<label class="answer"><input type="radio" name="q6" value="tatiana">Снег за окном и книга при свечах</label>
-<label class="answer"><input type="radio" name="q6" value="onegin">Элегантный интерьер большого города</label>
-<label class="answer"><input type="radio" name="q6" value="raskolnikov">Тихая комната, полная записей и мыслей</label>
+<label class="answer"><input type="radio" name="q6" value="oblomov"><span data-i18n="q6a">Тёплый вечер дома</span></label>
+<label class="answer"><input type="radio" name="q6" value="tatiana"><span data-i18n="q6b">Снег за окном и книга при свечах</span></label>
+<label class="answer"><input type="radio" name="q6" value="onegin"><span data-i18n="q6c">Элегантный интерьер большого города</span></label>
+<label class="answer"><input type="radio" name="q6" value="raskolnikov"><span data-i18n="q6d">Тихая комната, полная записей и мыслей</span></label>
 </div>
 </div>
 
 <div class="question">
-<h3>07. Что ты больше всего ценишь в людях?</h3>
+<h3 data-i18n="q7">07. Что ты больше всего ценишь в людях?</h3>
 <div class="answers">
-<label class="answer"><input type="radio" name="q7" value="oblomov">Доброту и душевное тепло</label>
-<label class="answer"><input type="radio" name="q7" value="tatiana">Искренность и чуткость</label>
-<label class="answer"><input type="radio" name="q7" value="onegin">Самостоятельность и чувство юмора</label>
-<label class="answer"><input type="radio" name="q7" value="raskolnikov">Умение мыслить глубоко</label>
+<label class="answer"><input type="radio" name="q7" value="oblomov"><span data-i18n="q7a">Доброту и душевное тепло</span></label>
+<label class="answer"><input type="radio" name="q7" value="tatiana"><span data-i18n="q7b">Искренность и чуткость</span></label>
+<label class="answer"><input type="radio" name="q7" value="onegin"><span data-i18n="q7c">Самостоятельность и чувство юмора</span></label>
+<label class="answer"><input type="radio" name="q7" value="raskolnikov"><span data-i18n="q7d">Умение мыслить глубоко</span></label>
 </div>
 </div>
 
-<button type="submit" class="quiz-button">
+<button type="submit" class="quiz-button" data-i18n="quizButton">
 Узнать свой результат
 </button>
-
 </form>
 
 <div id="quiz-result" aria-live="polite">
-<div class="quiz-subtitle">YOUR LITERARY MATCH</div>
+<div class="quiz-subtitle" data-i18n="resultSubtitle">YOUR LITERARY MATCH</div>
 <h3 id="result-title"></h3>
 <p id="result-description"></p>
-<a id="result-link" href="#">Исследовать комнату →</a>
+<a id="result-link" href="#" data-i18n="resultLink">Исследовать комнату →</a>
 </div>
-
 </div>
 </section>
 
+<footer>INSIDE THE CHARACTER · 2026</footer>
+
 <script>
-(function () {
-const form = document.getElementById("character-test");
-if (!form) return;
-
-const characters = {
-oblomov: {
-title: "Ты — Илья Обломов",
-description: "Ты ценишь уют, душевное тепло и спокойствие. Для тебя важно иметь место, где можно отдохнуть от внешнего мира и почувствовать себя дома.",
-link: "oblomov.html"
-},
-tatiana: {
-title: "Ты — Татьяна Ларина",
-description: "Ты ценишь искренность, книги и уединение. Твой внутренний мир наполнен мыслями, чувствами и воображением.",
-link: "tatiana.html"
-},
-onegin: {
-title: "Ты — Евгений Онегин",
-description: "Ты ценишь независимость, личное пространство и возможность самостоятельно выбирать свой путь.",
-link: "onegin.html"
-},
-raskolnikov: {
-title: "Ты — Родион Раскольников",
-description: "Ты любишь анализировать, задавать вопросы и искать смысл даже в самых сложных ситуациях.",
-link: "raskolnikov.html"
-}
-};
-
-form.addEventListener("submit", function (event) {
-event.preventDefault();
-
-const answers = new FormData(form);
-const scores = {
-oblomov: 0,
-tatiana: 0,
-onegin: 0,
-raskolnikov: 0
-};
-
-for (let i = 1; i <= 7; i++) {
-const answer = answers.get("q" + i);
-
-if (!answer) {
-alert("Пожалуйста, ответь на все семь вопросов.");
-return;
-}
-
-scores[answer]++;
-}
-
-const winner = Object.keys(scores).sort(
-(a, b) => scores[b] - scores[a]
-)[0];
-
-const result = characters[winner];
-
-document.getElementById("result-title").textContent = result.title;
-document.getElementById("result-description").textContent = result.description;
-document.getElementById("result-link").href = result.link;
-
-const resultBox = document.getElementById("quiz-result");
-resultBox.style.display = "block";
-
-resultBox.scrollIntoView({
-behavior: "smooth",
-block: "center"
-});
-});
-})();
-</script>  
-  <script>
 const translations = {
 ru: {
 navAbout: "О проекте",
@@ -584,7 +534,54 @@ raskolnikovText: "Пространство, отражающее бедност�
 oneginTitle: "Комната Евгения Онегина",
 oneginText: "Интерьер молодого дворянина, отражающий светский образ жизни и внутреннюю отстранённость героя.",
 tatianaTitle: "Комната Татьяны Лариной",
-tatianaText: "Личное пространство молодой дворянки, отражающее её мечтательность, любовь к литературе и богатый внутренний мир."
+tatianaText: "Личное пространство молодой дворянки, отражающее её мечтательность, любовь к литературе и богатый внутренний мир.",
+quizTitle: "Какая литературная комната отражает тебя?",
+quizIntro: "Ответь на семь вопросов и узнай, с каким литературным героем у тебя больше общего.",
+q1: "01. Как ты предпочитаешь проводить свободное время?",
+q1a: "В уюте, отдыхая и наслаждаясь тишиной",
+q1b: "За книгой или собственными мыслями",
+q1c: "На прогулке или в новом месте",
+q1d: "Размышляя над сложными вопросами",
+q2: "02. Какой предмет ты бы выбрал для своей комнаты?",
+q2a: "Мягкое кресло и тёплый плед",
+q2b: "Книжный шкаф и письменный стол",
+q2c: "Большое зеркало и изящный декор",
+q2d: "Старый стол с бумагами и заметками",
+q3: "03. Что для тебя важнее всего в личном пространстве?",
+q3a: "Комфорт и чувство безопасности",
+q3b: "Тишина и возможность мечтать",
+q3c: "Свобода и независимость",
+q3d: "Место для размышлений и работы",
+q4: "04. Как ты обычно принимаешь важные решения?",
+q4a: "Не тороплюсь и обдумываю всё постепенно",
+q4b: "Прислушиваюсь к своим чувствам",
+q4c: "Стараюсь сохранять независимость",
+q4d: "Анализирую ситуацию со всех сторон",
+q5: "05. Какое описание тебе ближе?",
+q5a: "Я ценю простые радости жизни",
+q5b: "У меня богатый внутренний мир",
+q5c: "Мне важно идти собственным путём",
+q5d: "Я часто ищу скрытый смысл вещей",
+q6: "06. Какую атмосферу ты выберешь?",
+q6a: "Тёплый вечер дома",
+q6b: "Снег за окном и книга при свечах",
+q6c: "Элегантный интерьер большого города",
+q6d: "Тихая комната, полная записей и мыслей",
+q7: "07. Что ты больше всего ценишь в людях?",
+q7a: "Доброту и душевное тепло",
+q7b: "Искренность и чуткость",
+q7c: "Самостоятельность и чувство юмора",
+q7d: "Умение мыслить глубоко",
+quizButton: "Узнать свой результат",
+resultSubtitle: "ТВОЁ ЛИТЕРАТУРНОЕ СОВПАДЕНИЕ",
+resultLink: "Исследовать комнату →",
+allQuestions: "Пожалуйста, ответь на все семь вопросов.",
+results: {
+oblomov: ["Ты — Илья Обломов", "Ты ценишь уют, душевное тепло и спокойствие. Для тебя важно иметь место, где можно отдохнуть от внешнего мира и почувствовать себя дома."],
+tatiana: ["Ты — Татьяна Ларина", "Ты ценишь искренность, книги и уединение. Твой внутренний мир наполнен мыслями, чувствами и воображением."],
+onegin: ["Ты — Евгений Онегин", "Ты ценишь независимость, личное пространство и возможность самостоятельно выбирать свой путь."],
+raskolnikov: ["Ты — Родион Раскольников", "Ты любишь анализировать, задавать вопросы и искать смысл даже в самых сложных ситуациях."]
+}
 },
 
 en: {
@@ -603,7 +600,54 @@ raskolnikovText: "A space reflecting the character's poverty, isolation and inne
 oneginTitle: "Eugene Onegin's Room",
 oneginText: "The interior of a young aristocrat, reflecting his social lifestyle and emotional detachment.",
 tatianaTitle: "Tatyana Larina's Room",
-tatianaText: "The personal space of a young noblewoman, reflecting her imagination, love of literature and rich inner world."
+tatianaText: "The personal space of a young noblewoman, reflecting her imagination, love of literature and rich inner world.",
+quizTitle: "Which Literary Room Reflects You?",
+quizIntro: "Answer seven questions and discover which literary character you have the most in common with.",
+q1: "01. How do you prefer to spend your free time?",
+q1a: "Relaxing in a cosy and peaceful place",
+q1b: "Reading a book or exploring my thoughts",
+q1c: "Going for a walk or visiting somewhere new",
+q1d: "Thinking about complex questions",
+q2: "02. Which object would you choose for your room?",
+q2a: "A comfortable armchair and a warm blanket",
+q2b: "A bookshelf and a writing desk",
+q2c: "A large mirror and elegant decorations",
+q2d: "An old desk covered with papers and notes",
+q3: "03. What matters most in your personal space?",
+q3a: "Comfort and a sense of security",
+q3b: "Silence and room to dream",
+q3c: "Freedom and independence",
+q3d: "A place for thinking and working",
+q4: "04. How do you usually make important decisions?",
+q4a: "I take my time and think things through",
+q4b: "I listen to my feelings",
+q4c: "I try to remain independent",
+q4d: "I analyse the situation from every angle",
+q5: "05. Which description feels most like you?",
+q5a: "I appreciate the simple joys of life",
+q5b: "I have a rich inner world",
+q5c: "It is important for me to follow my own path",
+q5d: "I often look for hidden meanings",
+q6: "06. Which atmosphere would you choose?",
+q6a: "A warm evening at home",
+q6b: "Snow outside the window and a book by candlelight",
+q6c: "An elegant interior in a big city",
+q6d: "A quiet room filled with notes and thoughts",
+q7: "07. What do you value most in people?",
+q7a: "Kindness and warmth",
+q7b: "Sincerity and sensitivity",
+q7c: "Independence and a sense of humour",
+q7d: "The ability to think deeply",
+quizButton: "Discover My Result",
+resultSubtitle: "YOUR LITERARY MATCH",
+resultLink: "Explore the room →",
+allQuestions: "Please answer all seven questions.",
+results: {
+oblomov: ["You are Ilya Oblomov", "You value comfort, warmth and peace. Having a place to rest from the outside world and feel at home matters to you."],
+tatiana: ["You are Tatyana Larina", "You value sincerity, books and solitude. Your inner world is filled with thoughts, feelings and imagination."],
+onegin: ["You are Eugene Onegin", "You value independence, personal space and the freedom to choose your own path."],
+raskolnikov: ["You are Rodion Raskolnikov", "You enjoy analysing, asking questions and searching for meaning, even in difficult situations."]
+}
 },
 
 mn: {
@@ -622,31 +666,145 @@ raskolnikovText: "Баатрын ядуурал, ганцаардал болон
 oneginTitle: "Евгений Онегины өрөө",
 oneginText: "Залуу язгууртны нийгмийн амьдралын хэв маяг болон дотоод хөндий байдлыг илэрхийлэх интерьер.",
 tatianaTitle: "Татьяна Ларинагийн өрөө",
-tatianaText: "Залуу язгууртан бүсгүйн мөрөөдөмтгий зан, уран зохиолд дурлах сэтгэл болон баялаг дотоод ертөнцийг илэрхийлэх хувийн орон зай."
+tatianaText: "Залуу язгууртан бүсгүйн мөрөөдөмтгий зан, уран зохиолд дурлах сэтгэл болон баялаг дотоод ертөнцийг илэрхийлэх хувийн орон зай.",
+quizTitle: "Чамайг аль уран зохиолын өрөө илэрхийлэх вэ?",
+quizIntro: "Долоон асуултад хариулж, аль уран зохиолын баатартай илүү төстэйгээ олж мэдээрэй.",
+q1: "01. Чөлөөт цагаа хэрхэн өнгөрүүлэх дуртай вэ?",
+q1a: "Тав тухтай орчинд амарч, нам гүмийг мэдрэх",
+q1b: "Ном унших эсвэл өөрийн бодолд автах",
+q1c: "Салхинд гарах эсвэл шинэ газар очих",
+q1d: "Нарийн төвөгтэй асуудлын талаар эргэцүүлэх",
+q2: "02. Өрөөндөө ямар эд зүйл байлгахыг хүсэх вэ?",
+q2a: "Зөөлөн сандал, дулаан хөнжил",
+q2b: "Номын тавиур, бичгийн ширээ",
+q2c: "Том толь, гоёмсог чимэглэл",
+q2d: "Цаас, тэмдэглэлээр дүүрэн хуучин ширээ",
+q3: "03. Хувийн орон зайд юу хамгийн чухал вэ?",
+q3a: "Тав тух, аюулгүй байдлын мэдрэмж",
+q3b: "Нам гүм байдал, мөрөөдөх боломж",
+q3c: "Эрх чөлөө, бие даасан байдал",
+q3d: "Бодож тунгаах, ажиллах орон зай",
+q4: "04. Чухал шийдвэрийг хэрхэн гаргадаг вэ?",
+q4a: "Яаралгүй, бүхнийг тайван бодож үздэг",
+q4b: "Өөрийн мэдрэмжийг дагадаг",
+q4c: "Бие даасан байдлаа хадгалахыг хичээдэг",
+q4d: "Нөхцөл байдлыг бүх талаас нь шинжилдэг",
+q5: "05. Аль тодорхойлолт чамд илүү тохирох вэ?",
+q5a: "Би амьдралын энгийн баяр баяслыг эрхэмлэдэг",
+q5b: "Миний дотоод ертөнц баялаг",
+q5c: "Өөрийн замаар явах нь надад чухал",
+q5d: "Би аливаа зүйлийн далд утгыг эрэлхийлдэг",
+q6: "06. Ямар уур амьсгалыг сонгох вэ?",
+q6a: "Гэртээ өнгөрүүлэх дулаан үдэш",
+q6b: "Цонхны цаана цас орж, лааны гэрэлд ном унших",
+q6c: "Том хотын дэгжин интерьер",
+q6d: "Тэмдэглэл, бодлоор дүүрэн нам гүм өрөө",
+q7: "07. Хүмүүсийн ямар зан чанарыг хамгийн их эрхэмлэдэг вэ?",
+q7a: "Сайхан сэтгэл, халуун дулаан байдал",
+q7b: "Чин сэтгэл, мэдрэмжтэй байдал",
+q7c: "Бие даасан байдал, хошин мэдрэмж",
+q7d: "Гүн гүнзгий сэтгэх чадвар",
+quizButton: "Үр дүнгээ харах",
+resultSubtitle: "ЧАМТАЙ ТОХИРОХ УРАН ЗОХИОЛЫН БААТАР",
+resultLink: "Өрөөг судлах →",
+allQuestions: "Бүх долоон асуултад хариулна уу.",
+results: {
+oblomov: ["Чи бол Илья Обломов", "Чи тав тух, халуун дулаан уур амьсгал, амар тайван байдлыг эрхэмлэдэг. Гадаад ертөнцөөс түр холдож, гэртээ байгаа мэт мэдрэмж авах орон зай чамд чухал."],
+tatiana: ["Чи бол Татьяна Ларина", "Чи чин сэтгэл, ном унших, ганцаараа байхыг эрхэмлэдэг. Чиний дотоод ертөнц бодол, мэдрэмж, төсөөллөөр баялаг."],
+onegin: ["Чи бол Евгений Онегин", "Чи бие даасан байдал, хувийн орон зай, өөрийн замыг сонгох эрх чөлөөг эрхэмлэдэг."],
+raskolnikov: ["Чи бол Родион Раскольников", "Чи аливааг шинжлэх, асуулт тавих, хүнд нөхцөлд ч утга учрыг эрэлхийлэх дуртай."]
+}
 }
 };
 
 function setLanguage(lang) {
 const dictionary = translations[lang];
-
-if (!dictionary) {
-console.log("Language not found:", lang);
-return;
-}
+if (!dictionary) return;
 
 document.documentElement.lang = lang;
 
-document.addEventListener("DOMContentLoaded", function () {
-document.querySelectorAll(".lang-btn").forEach(function (button) {
-button.addEventListener("click", function () {
-setLanguage(button.getAttribute("data-lang"));
+document.querySelectorAll("[data-i18n]").forEach(function(element) {
+const key = element.getAttribute("data-i18n");
+if (dictionary[key] !== undefined) {
+element.textContent = dictionary[key];
+}
+});
+
+document.querySelectorAll(".lang-btn").forEach(function(button) {
+button.classList.toggle("active", button.dataset.lang === lang);
+});
+
+try {
+localStorage.setItem("preferredLanguage", lang);
+} catch (error) {
+// Language selection still works if local storage is unavailable.
+}
+}
+
+document.querySelectorAll(".lang-btn").forEach(function(button) {
+button.addEventListener("click", function() {
+setLanguage(button.dataset.lang);
 });
 });
 
-const savedLanguage = localStorage.getItem("preferredLanguage") || "ru";
-setLanguage(savedLanguage);
+let currentLanguage = "ru";
+
+try {
+currentLanguage = localStorage.getItem("preferredLanguage") || "ru";
+} catch (error) {}
+
+setLanguage(currentLanguage);
+
+const form = document.getElementById("character-test");
+
+const characterLinks = {
+oblomov: "oblomov.html",
+tatiana: "tatiana.html",
+onegin: "onegin.html",
+raskolnikov: "raskolnikov.html"
+};
+
+form.addEventListener("submit", function(event) {
+event.preventDefault();
+
+const answers = new FormData(form);
+const scores = {
+oblomov: 0,
+tatiana: 0,
+onegin: 0,
+raskolnikov: 0
+};
+
+for (let i = 1; i <= 7; i++) {
+const answer = answers.get("q" + i);
+
+if (!answer) {
+alert(translations[currentLanguage].allQuestions);
+return;
+}
+
+scores[answer]++;
+}
+
+const winner = Object.keys(scores).sort(function(a, b) {
+return scores[b] - scores[a];
+})[0];
+
+const result = translations[currentLanguage].results[winner];
+
+document.getElementById("result-title").textContent = result[0];
+document.getElementById("result-description").textContent = result[1];
+document.getElementById("result-link").href = characterLinks[winner];
+
+const resultBox = document.getElementById("quiz-result");
+resultBox.style.display = "block";
+
+resultBox.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
 });
 </script>
-  
+
 </body>
 </html>
