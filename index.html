@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="style.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inside the Character — Rooms of the Soul</title>
+<link rel="stylesheet" href="style.css">
+
 <style>
 * {
 margin: 0;
@@ -19,33 +20,38 @@ font-family: Georgia, serif;
 }
 
 header {
-padding: 30px 8%;
+padding: 25px 8%;
 display: flex;
 justify-content: space-between;
 align-items: center;
-border-bottom: 1px solid #494437;
+border-bottom: 1px solid #DED3C1;
 }
 
 .logo {
-font-size: 18px;
-letter-spacing: 2px;
+font-size: 19px;
+letter-spacing: 3px;
+color: #493B30;
 }
 
 nav a {
-color: #c9b995;
-text-decoration: none;
 margin-left: 25px;
+color: #788365;
+text-decoration: none;
 font-size: 14px;
 }
 
+nav a:hover {
+color: #BD8067;
+}
+
 .hero {
-min-height: 75vh;
+min-height: 70vh;
+padding: 90px 12%;
 display: flex;
 flex-direction: column;
 justify-content: center;
-padding: 80px 12%;
 background:
-linear-gradient(90deg, #F5F0E6f2, #F5F0E6aa),
+linear-gradient(90deg, #F5F0E6F2, #F5F0E6A8),
 url('https://images.unsplash.com/photo-1507842217343-583bb7270b66');
 background-size: cover;
 background-position: center;
@@ -60,75 +66,114 @@ margin-bottom: 25px;
 }
 
 h1 {
-font-size: clamp(42px, 7vw, 82px);
-font-weight: normal;
-line-height: 1.1;
 max-width: 850px;
+font-size: clamp(38px, 6vw, 76px);
+line-height: 1.15;
+font-weight: normal;
+color: #493B30;
 }
 
-.description {
-color: #c5bdad;
+.hero p {
 max-width: 570px;
-line-height: 1.8;
-margin-top: 30px;
+margin-top: 25px;
+line-height: 1.9;
+color: #75685A;
 font-size: 17px;
 }
 
-.button {
-display: inline-block;
-margin-top: 35px;
-padding: 15px 28px;
-border: 1px solid #b89a67;
-color: #e6d4b1;
-text-decoration: none;
-width: fit-content;
-letter-spacing: 1px;
+section {
+padding: 75px 12%;
 }
 
-.section {
-padding: 80px 12%;
-}
-
-.section h2 {
+h2 {
 font-size: 36px;
 font-weight: normal;
-margin-bottom: 20px;
+margin-bottom: 25px;
+color: #493B30;
 }
 
-.section p {
-color: #c5bdad;
-line-height: 1.8;
-max-width: 650px;
+section > p {
+max-width: 750px;
+line-height: 1.9;
+color: #75685A;
+}
+
+.rooms {
+background: #EAE2D3;
 }
 
 .room {
-margin-top: 40px;
+display: block;
+max-width: 650px;
 padding: 35px;
-border: 1px solid #514936;
-max-width: 500px;
+margin-top: 35px;
+background: #F5F0E6;
+border: 1px solid #D8CBB7;
+border-radius: 5px;
+color: #493B30;
+text-decoration: none;
+transition: 0.25s ease;
+}
+
+.room:hover {
+background: #E2E8DA;
+border-color: #899477;
+transform: translateY(-3px);
+}
+
+.room span {
+display: block;
+color: #BD8067;
+letter-spacing: 3px;
+font-size: 12px;
+margin-bottom: 15px;
 }
 
 .room h3 {
-font-size: 25px;
+font-size: 27px;
 font-weight: normal;
 margin-bottom: 12px;
 }
 
-.room span {
-color: #c3a878;
-font-size: 13px;
-letter-spacing: 2px;
+.room p {
+color: #75685A;
+line-height: 1.7;
 }
 
 footer {
 padding: 30px;
 text-align: center;
-border-top: 1px solid #494437;
-color: #948a78;
+background: #E8E0D2;
+color: #75685A;
+border-top: 1px solid #D8CBB7;
 font-size: 13px;
+}
+
+@media (max-width: 600px) {
+header {
+flex-direction: column;
+gap: 18px;
+}
+
+nav a {
+margin: 0 8px;
+}
+
+.hero {
+padding: 65px 8%;
+}
+
+section {
+padding: 55px 8%;
+}
+
+.room {
+padding: 25px;
+}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -140,41 +185,48 @@ font-size: 13px;
 </header>
 
 <main>
-<section class="hero">
-<div class="subtitle">A Literary 3D Museum</div>
-<h1>Пространство<br>как зеркало души</h1>
-<p class="description">
-У каждой комнаты есть своя история.
-Исследуйте мир литературных героев через предметы,
-детали интерьера и пространство, в котором отражается их внутренний мир.
+<div class="hero">
+<div class="subtitle">LITERARY MUSEUM · PSYCHOLOGY · SPACE</div>
+<h1>Пространство как зеркало души</h1>
+<p>
+Исследование внутреннего мира литературных героев
+через пространство, в котором они живут.
 </p>
-<a href="#rooms" class="button">ИССЛЕДОВАТЬ МУЗЕЙ →</a>
-</section>
+</div>
 
-<section class="section" id="about">
+<section id="about">
 <h2>О проекте</h2>
 <p>
-Inside the Character — интерактивный литературный музей,
-в котором пространство становится способом понять личность героя.
-Каждая деталь комнаты помогает увидеть характер, привычки,
-ценности и внутренние противоречия персонажа.
+Каждая комната хранит историю своего владельца.
+Предметы, расположение вещей, освещение и атмосфера
+пространства могут отражать характер, привычки,
+эмоциональное состояние и внутренний мир человека.
+Этот проект предлагает взглянуть на литературных
+героев через пространство их комнат.
 </p>
 </section>
 
-<section class="section" id="rooms">
+<section id="rooms" class="rooms">
 <h2>Литературные комнаты</h2>
-<p>Выберите комнату, чтобы начать исследование.</p>
+<p>
+Исследуйте пространство героев русской литературы
+и попробуйте увидеть за привычными предметами
+особенности их личности.
+</p>
 
-<a href="oblomov.html" class="room">
-<span>01 — ИВАН ГОНЧАРОВ</span>
+<a class="room" href="oblomov.html">
+<span>01 · ИВАН ГОНЧАРОВ</span>
 <h3>Комната Ильи Обломова</h3>
-<p>Исследуйте пространство героя романа «Обломов».</p>
+<p>
+Пространство, в котором отражаются привычки,
+образ жизни и внутреннее состояние героя.
+</p>
 </a>
 </section>
 </main>
 
 <footer>
-INSIDE THE CHARACTER — ROOMS OF THE SOUL
+INSIDE THE CHARACTER · 2026
 </footer>
 
 </body>
