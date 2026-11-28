@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Комната Ильи Обломова</title>
 
-<link rel="stylesheet" href="style.css">
-
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js">
+</script>
 
 <style>
 * {
@@ -23,127 +23,62 @@ font-family: Georgia, serif;
 
 header {
 padding: 25px 8%;
-border-bottom: 1px solid #DED3C1;
+border-bottom: 1px solid #D8CBB7;
 }
 
 header a {
-color: #788365;
+color: #493B30;
 text-decoration: none;
-letter-spacing: 1px;
-}
-
-header a:hover {
-color: #BD8067;
 }
 
 main {
 max-width: 1200px;
 margin: auto;
-padding: 55px 30px 80px;
+padding: 55px 7%;
 }
 
 .subtitle {
-color: #BD8067;
+color: #899477;
 letter-spacing: 4px;
-text-transform: uppercase;
 font-size: 12px;
-margin-bottom: 20px;
+margin-bottom: 18px;
 }
 
 h1 {
-font-size: clamp(36px, 5vw, 62px);
+font-size: clamp(34px, 5vw, 55px);
 font-weight: normal;
 margin: 0 0 20px;
-line-height: 1.2;
+}
+
+h2 {
+font-size: 32px;
+font-weight: normal;
 }
 
 .intro {
-max-width: 750px;
 color: #75685A;
-line-height: 1.9;
-font-size: 16px;
-}
-
-.viewer {
-margin-top: 40px;
-background: #EAE2D3;
-border: 1px solid #D8CBB7;
-border-radius: 5px;
-overflow: hidden;
+line-height: 1.8;
+max-width: 750px;
+margin-bottom: 35px;
 }
 
 model-viewer {
-display: block;
 width: 100%;
 height: 650px;
 background: #EAE2D3;
---poster-color: #EAE2D3;
-}
-
-.note {
-text-align: center;
-padding: 18px;
-color: #75685A;
-font-size: 14px;
-line-height: 1.7;
-}
-
-.analysis {
-margin-top: 65px;
-padding: 35px;
-background: #EAE2D3;
-border-left: 3px solid #899477;
-}
-
-.analysis h2 {
-font-size: 29px;
-font-weight: normal;
-margin: 0 0 18px;
-}
-
-.analysis p {
-color: #75685A;
-line-height: 1.9;
-}
-
-footer {
-padding: 30px;
-text-align: center;
-background: #E8E0D2;
-color: #75685A;
-border-top: 1px solid #D8CBB7;
-}
-
-@media (max-width: 600px) {
-main {
-padding: 40px 20px 60px;
-}
-
-model-viewer {
-height: 430px;
-}
-
-.analysis {
-padding: 25px;
-}
-}
-  .objects {
-margin-top: 65px;
-padding: 40px;
-background: #F5F0E6;
 border: 1px solid #D8CBB7;
 }
 
-.objects h2 {
-font-size: 32px;
-font-weight: normal;
-margin-bottom: 15px;
+.objects {
+margin-top: 65px;
+padding: 35px;
+background: #F5F0E6;
+border: 1px solid #D8CBB7;
 }
 
 .objects > p {
 color: #75685A;
 line-height: 1.8;
-margin-bottom: 25px;
 }
 
 .object-list {
@@ -164,17 +99,16 @@ color: #493B30;
 font-family: Georgia, serif;
 font-size: 17px;
 cursor: pointer;
-transition: 0.2s ease;
+text-align: left;
+}
+
+.object-card:hover {
+background: #E2E8DA;
 }
 
 .object-card span {
 color: #BD8067;
 font-size: 12px;
-}
-
-.object-card:hover {
-background: #E2E8DA;
-border-color: #899477;
 }
 
 .object-info {
@@ -189,15 +123,48 @@ line-height: 1.8;
 .object-info h3 {
 font-weight: normal;
 font-size: 24px;
-margin-bottom: 12px;
+margin-top: 0;
 }
 
 .object-info p {
 color: #75685A;
 }
 
+.close-button {
+margin-top: 12px;
+padding: 10px 18px;
+border: 1px solid #899477;
+background: transparent;
+color: #493B30;
+cursor: pointer;
+font-family: Georgia, serif;
+}
+
+.analysis {
+margin-top: 65px;
+padding: 35px;
+background: #EAE2D3;
+line-height: 1.8;
+}
+
+footer {
+padding: 30px;
+text-align: center;
+color: #75685A;
+border-top: 1px solid #D8CBB7;
+}
+
 @media (max-width: 600px) {
-.objects {
+main {
+padding: 35px 5%;
+}
+
+model-viewer {
+height: 430px;
+}
+
+.objects,
+.analysis {
 padding: 22px;
 }
 
@@ -211,109 +178,128 @@ grid-template-columns: 1fr;
 <body>
 
 <header>
-<a href="index.html">← НАЗАД К ЛИТЕРАТУРНЫМ КОМНАТАМ</a>
+<a href="index.html">← Вернуться в литературный музей</a>
 </header>
 
 <main>
-<div class="subtitle">01 · ИВАН ГОНЧАРОВ · ОБЛОМОВ</div>
 
-<h1>Комната Ильи Ильича Обломова</h1>
+<div class="subtitle">LITERARY ROOM №01</div>
+
+<h1>Комната Ильи Обломова</h1>
 
 <p class="intro">
-Пространство главного героя романа Ивана Гончарова
-«Обломов». Исследуйте комнату, рассмотрите её детали
-и попробуйте понять, что они могут рассказать
-о характере и внутреннем мире владельца.
+Пространство, в котором раскрывается внутренний мир героя
+романа Ивана Александровича Гончарова «Обломов».
+Рассмотрите комнату и изучите значение отдельных предметов.
 </p>
 
-<div class="viewer">
 <model-viewer
 src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/oblomov_room.glb?download=true"
+alt="Трёхмерная модель комнаты Ильи Обломова"
 camera-controls
 auto-rotate
 shadow-intensity="1"
-exposure="1"
-environment-image="neutral"
-alt="Трёхмерная реконструкция комнаты Ильи Обломова">
-
-<div slot="poster" class="loading">
-Комната готовится к осмотру...
-</div>
-
-<div slot="progress-bar" class="progress">
-Загрузка 3D-комнаты...
-</div>
-
+exposure="1">
 </model-viewer>
 
-<div class="note">
-Вращайте модель, чтобы рассмотреть комнату со всех сторон.
-</div>
-</div>
-
 <section class="objects">
+
 <div class="subtitle">EXPLORE THE ROOM</div>
+
 <h2>Предметы и их значение</h2>
-<p>Выберите предмет, чтобы узнать, что он может рассказать о внутреннем мире Обломова.</p>
+
+<p>
+Выберите предмет, чтобы узнать, что он может рассказать
+о внутреннем мире Обломова.
+</p>
 
 <div class="object-list">
-<button class="object-card" onclick="showObject('sofa')">Диван <span>01</span></button>
-<button class="object-card" onclick="showObject('robe')">Халат <span>02</span></button>
-<button class="object-card" onclick="showObject('desk')">Письменный стол <span>03</span></button>
-<button class="object-card" onclick="showObject('bed')">Кровать <span>04</span></button>
+
+<button class="object-card" onclick="showObject('sofa')">
+Диван <span>01</span>
+</button>
+
+<button class="object-card" onclick="showObject('robe')">
+Халат <span>02</span>
+</button>
+
+<button class="object-card" onclick="showObject('desk')">
+Письменный стол <span>03</span>
+</button>
+
+<button class="object-card" onclick="showObject('bed')">
+Кровать <span>04</span>
+</button>
+
 </div>
 
 <div class="object-info" id="object-info">
-<p>Выберите предмет выше, чтобы открыть его описание.</p>
+<h3 id="object-title"></h3>
+<p id="object-text"></p>
+<button class="close-button" onclick="closeObject()">
+Закрыть
+</button>
 </div>
+
 </section>
+
+<section class="analysis">
+
+<div class="subtitle">PSYCHOLOGICAL ANALYSIS</div>
+
 <h2>Пространство как отражение личности</h2>
+
 <p>
-Комната Обломова позволяет рассмотреть связь
-между окружающим пространством и образом жизни героя.
-Обстановка, предметы и общее состояние помещения
-становятся своеобразными подсказками для анализа
-его характера, привычек и внутреннего состояния.
+Комната Обломова помогает понять особенности его характера,
+привычки и отношение к окружающему миру. Обстановка становится
+своеобразным продолжением внутреннего состояния героя.
 </p>
+
 </section>
+
 </main>
 
 <footer>
-INSIDE THE CHARACTER · 2026
+INSIDE THE CHARACTER · Литературный музей
 </footer>
 
-  <script>
+<script>
 const objectDescriptions = {
 sofa: {
 title: "Диван",
-text: "Диван — один из центральных предметов в описании комнаты Обломова. Он связан с привычным для героя образом жизни, стремлением к покою и нежеланием менять сложившийся порядок. Через этот предмет раскрывается его пассивность."
+text: "Диван занимает важное место в описании комнаты Обломова. Он связан с привычным образом жизни героя, стремлением к покою и нежеланием менять сложившийся порядок. В интерпретации проекта этот предмет символизирует пассивность Обломова."
 },
+
 robe: {
 title: "Халат",
-text: "Халат становится символом домашнего уюта и замкнутого мира Обломова. Герой воспринимает его как привычную часть своей жизни. Постепенно халат приобретает символическое значение: он отражает привязанность героя к покою и нежелание выходить за пределы привычного."
+text: "Халат становится символом домашнего уюта и замкнутого мира Обломова. Герой воспринимает его как привычную часть своей жизни. Он отражает привязанность героя к покою и нежелание выходить за пределы привычного."
 },
+
 desk: {
 title: "Письменный стол",
-text: "Письменный стол связан с мыслями, планами и намерениями Обломова. Контраст между размышлениями героя и его неспособностью перейти к действиям помогает понять внутренний конфликт персонажа."
+text: "Письменный стол можно связать с мыслями, планами и намерениями Обломова. Контраст между размышлениями героя и его неспособностью перейти к действиям помогает понять внутренний конфликт персонажа."
 },
+
 bed: {
 title: "Кровать",
-text: "Кровать подчёркивает важную роль сна и отдыха в повседневной жизни героя. Она помогает раскрыть его стремление избегать напряжения и активного участия в окружающей жизни."
+text: "Кровать подчёркивает важную роль сна и отдыха в повседневной жизни героя. В интерпретации проекта она помогает раскрыть стремление Обломова избегать напряжения и активного участия в окружающей жизни."
 }
 };
 
 function showObject(name) {
 const object = objectDescriptions[name];
-const info = document.getElementById("object-info");
 
-info.innerHTML = `
-<h3>${object.title}</h3>
-<p>${object.text}</p>
-`;
+if (!object) return;
 
-info.style.display = "block";
-info.scrollIntoView({ behavior: "smooth", block: "nearest" });
+document.getElementById("object-title").textContent = object.title;
+document.getElementById("object-text").textContent = object.text;
+document.getElementById("object-info").style.display = "block";
+}
+
+function closeObject() {
+document.getElementById("object-info").style.display = "none";
 }
 </script>
+
 </body>
 </html>
