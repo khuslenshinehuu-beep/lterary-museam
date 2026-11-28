@@ -1,65 +1,131 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="style.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Комната Ильи Обломова</title>
 
+<link rel="stylesheet" href="style.css">
+
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+box-sizing: border-box;
+}
 
 body {
 margin: 0;
-background: #171510;
-color: #e8dcc6;
+background: #F5F0E6;
+color: #493B30;
 font-family: Georgia, serif;
 }
 
 header {
-padding: 25px 7%;
-border-bottom: 1px solid #514535;
+padding: 25px 8%;
+border-bottom: 1px solid #DED3C1;
 }
 
-a { color: #c9a878; }
+header a {
+color: #788365;
+text-decoration: none;
+letter-spacing: 1px;
+}
+
+header a:hover {
+color: #BD8067;
+}
 
 main {
-max-width: 1100px;
+max-width: 1200px;
 margin: auto;
-padding: 45px 24px;
+padding: 55px 30px 80px;
+}
+
+.subtitle {
+color: #BD8067;
+letter-spacing: 4px;
+text-transform: uppercase;
+font-size: 12px;
+margin-bottom: 20px;
 }
 
 h1 {
-font-size: clamp(32px, 5vw, 56px);
+font-size: clamp(36px, 5vw, 62px);
 font-weight: normal;
+margin: 0 0 20px;
+line-height: 1.2;
 }
 
-p {
-color: #c5b9a5;
-line-height: 1.8;
+.intro {
+max-width: 750px;
+color: #75685A;
+line-height: 1.9;
+font-size: 16px;
 }
 
 .viewer {
-margin-top: 35px;
-border: 1px solid #756044;
-background: #211e18;
+margin-top: 40px;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+border-radius: 5px;
 overflow: hidden;
 }
 
 model-viewer {
+display: block;
 width: 100%;
-height: 600px;
-background: #211e18;
---poster-color: #211e18;
+height: 650px;
+background: #EAE2D3;
+--poster-color: #EAE2D3;
 }
 
 .note {
 text-align: center;
-padding: 15px;
-color: #a99a83;
+padding: 18px;
+color: #75685A;
 font-size: 14px;
+line-height: 1.7;
+}
+
+.analysis {
+margin-top: 65px;
+padding: 35px;
+background: #EAE2D3;
+border-left: 3px solid #899477;
+}
+
+.analysis h2 {
+font-size: 29px;
+font-weight: normal;
+margin: 0 0 18px;
+}
+
+.analysis p {
+color: #75685A;
+line-height: 1.9;
+}
+
+footer {
+padding: 30px;
+text-align: center;
+background: #E8E0D2;
+color: #75685A;
+border-top: 1px solid #D8CBB7;
+}
+
+@media (max-width: 600px) {
+main {
+padding: 40px 20px 60px;
+}
+
+model-viewer {
+height: 430px;
+}
+
+.analysis {
+padding: 25px;
+}
 }
 </style>
 </head>
@@ -67,17 +133,19 @@ font-size: 14px;
 <body>
 
 <header>
-<a href="index.html">← Вернуться в музей</a>
+<a href="index.html">← НАЗАД К ЛИТЕРАТУРНЫМ КОМНАТАМ</a>
 </header>
 
 <main>
-<p>ЛИТЕРАТУРНЫЕ КОМНАТЫ · ИВАН ГОНЧАРОВ</p>
+<div class="subtitle">01 · ИВАН ГОНЧАРОВ · ОБЛОМОВ</div>
 
 <h1>Комната Ильи Ильича Обломова</h1>
 
-<p>
-Пространство, отражающее образ жизни, привычки
-и внутренний мир главного героя романа «Обломов».
+<p class="intro">
+Пространство главного героя романа Ивана Гончарова
+«Обломов». Исследуйте комнату, рассмотрите её детали
+и попробуйте понять, что они могут рассказать
+о характере и внутреннем мире владельца.
 </p>
 
 <div class="viewer">
@@ -88,15 +156,29 @@ auto-rotate
 shadow-intensity="1"
 exposure="1"
 environment-image="neutral"
-alt="Трёхмерная комната Ильи Обломова">
+alt="Трёхмерная реконструкция комнаты Ильи Обломова">
 </model-viewer>
 
 <div class="note">
-Перетаскивайте мышью, чтобы вращать комнату.
-Используйте колесо мыши для приближения.
+Вращайте модель, чтобы рассмотреть комнату со всех сторон.
 </div>
 </div>
+
+<section class="analysis">
+<h2>Пространство как отражение личности</h2>
+<p>
+Комната Обломова позволяет рассмотреть связь
+между окружающим пространством и образом жизни героя.
+Обстановка, предметы и общее состояние помещения
+становятся своеобразными подсказками для анализа
+его характера, привычек и внутреннего состояния.
+</p>
+</section>
 </main>
+
+<footer>
+INSIDE THE CHARACTER · 2026
+</footer>
 
 </body>
 </html>
