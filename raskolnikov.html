@@ -3,173 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Комната Родиона Раскольникова</title>
+<title>Комната Родиона Раскольникова | Inside the Character</title>
 
 <script type="module"
-src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/raskolinikov_room.glb"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
 </script>
 
 <style>
 * {
+margin: 0;
+padding: 0;
 box-sizing: border-box;
 }
 
 body {
-margin: 0;
 background: #F5F0E6;
 color: #493B30;
 font-family: Georgia, serif;
+line-height: 1.7;
 }
 
 header {
 padding: 25px 8%;
 border-bottom: 1px solid #D8CBB7;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
 }
 
-header a {
+.logo {
+letter-spacing: 3px;
+font-size: 15px;
 color: #493B30;
 text-decoration: none;
+}
+
+header a.back {
+color: #75685A;
+text-decoration: none;
+font-size: 14px;
 }
 
 main {
 max-width: 1200px;
 margin: auto;
-padding: 55px 7%;
+padding: 65px 8%;
 }
 
-.subtitle {
+.author {
 color: #899477;
 letter-spacing: 4px;
 font-size: 12px;
-margin-bottom: 18px;
+margin-bottom: 15px;
 }
 
 h1 {
-font-size: clamp(34px, 5vw, 55px);
+font-size: clamp(32px, 5vw, 55px);
 font-weight: normal;
-margin: 0 0 20px;
-}
-
-h2 {
-font-size: 32px;
-font-weight: normal;
+line-height: 1.2;
+margin-bottom: 20px;
 }
 
 .intro {
+max-width: 720px;
 color: #75685A;
-line-height: 1.8;
-max-width: 750px;
-margin-bottom: 35px;
+margin-bottom: 45px;
+font-size: 17px;
+}
+
+.room-heading {
+font-size: 27px;
+font-weight: normal;
+margin-bottom: 15px;
+}
+
+.viewer {
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+padding: 15px;
 }
 
 model-viewer {
 width: 100%;
-height: 650px;
+height: 550px;
 background: #EAE2D3;
-border: 1px solid #D8CBB7;
+--poster-color: #EAE2D3;
+}
+
+.viewer-note {
+color: #75685A;
+font-size: 13px;
+margin-top: 12px;
 }
 
 .objects {
 margin-top: 65px;
-padding: 35px;
-background: #F5F0E6;
+padding: 40px;
+background: #EAE2D3;
 border: 1px solid #D8CBB7;
+}
+
+.objects h2,
+.analysis h2 {
+font-size: 30px;
+font-weight: normal;
+margin-bottom: 15px;
 }
 
 .objects > p {
 color: #75685A;
-line-height: 1.8;
+margin-bottom: 25px;
 }
 
-.object-list {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 14px;
-margin-top: 25px;
-}
-
-.object-card {
+.object-buttons {
 display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 22px;
-background: #EAE2D3;
-border: 1px solid #D8CBB7;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+button {
+background: #F5F0E6;
 color: #493B30;
+border: 1px solid #B8A891;
+padding: 12px 20px;
 font-family: Georgia, serif;
-font-size: 17px;
+font-size: 15px;
 cursor: pointer;
-text-align: left;
+transition: 0.2s;
 }
 
-.object-card:hover {
-background: #E2E8DA;
-}
-
-.object-card span {
-color: #BD8067;
-font-size: 12px;
-}
-
-.object-info {
-display: none;
-margin-top: 22px;
-padding: 25px;
-background: #EAE2D3;
-border-left: 3px solid #899477;
-line-height: 1.8;
-}
-
-.object-info h3 {
-font-weight: normal;
-font-size: 24px;
-margin-top: 0;
-}
-
-.object-info p {
-color: #75685A;
-}
-
-.close-button {
-margin-top: 12px;
-padding: 10px 18px;
-border: 1px solid #899477;
-background: transparent;
-color: #493B30;
-cursor: pointer;
-font-family: Georgia, serif;
+button:hover {
+background: #899477;
+color: white;
 }
 
 .analysis {
-margin-top: 65px;
-padding: 35px;
-background: #EAE2D3;
-line-height: 1.8;
+margin-top: 30px;
+padding: 30px;
+background: #F5F0E6;
+border-left: 4px solid #899477;
+min-height: 150px;
+}
+
+.analysis h2 {
+font-size: 23px;
+}
+
+.analysis p {
+color: #75685A;
 }
 
 footer {
-padding: 30px;
-text-align: center;
-color: #75685A;
+margin-top: 80px;
+padding: 30px 8%;
 border-top: 1px solid #D8CBB7;
+color: #75685A;
+font-size: 13px;
+text-align: center;
 }
 
 @media (max-width: 600px) {
 main {
-padding: 35px 5%;
+padding: 40px 5%;
 }
 
 model-viewer {
-height: 430px;
+height: 380px;
 }
 
-.objects,
-.analysis {
-padding: 22px;
+.objects {
+padding: 25px 18px;
 }
 
-.object-list {
-grid-template-columns: 1fr;
+header {
+padding: 20px 5%;
 }
 }
 </style>
@@ -178,128 +187,122 @@ grid-template-columns: 1fr;
 <body>
 
 <header>
-<a href="index.html">← Вернуться в литературный музей</a>
+<a class="logo" href="index.html">INSIDE THE CHARACTER</a>
+<a class="back" href="index.html">← Вернуться в музей</a>
 </header>
 
 <main>
 
-<div class="subtitle">LITERARY ROOM №02</div>
+<p class="author">ФЁДОР ДОСТОЕВСКИЙ · «ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ»</p>
 
 <h1>Комната Родиона Раскольникова</h1>
 
 <p class="intro">
-Пространство героя романа Фёдора Михайловича Достоевского
-«Преступление и наказание». Исследуйте комнату и попробуйте
-увидеть, как окружающая обстановка связана с внутренним
-состоянием персонажа.
+Пространство, отражающее бедность, одиночество
+и внутреннее напряжение героя. Исследуйте комнату
+и попробуйте увидеть, как окружающая обстановка
+связана с его внутренним состоянием.
 </p>
 
+<h2 class="room-heading">Исследуйте пространство</h2>
+
+<div class="viewer">
+
 <model-viewer
-src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/raskolnikov_room.glb?download=true"
-alt="Трёхмерная модель комнаты Родиона Раскольникова"
+src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/raskolinikov_room.glb"
+alt="Трёхмерная реконструкция комнаты Родиона Раскольникова"
 camera-controls
 auto-rotate
+auto-rotate-delay="3000"
+rotation-per-second="15deg"
 shadow-intensity="1"
-exposure="1">
+exposure="1"
+environment-image="neutral"
+interaction-prompt="auto"
+loading="eager">
 </model-viewer>
 
-<section class="objects">
+<p class="viewer-note">
+Используйте мышь или палец, чтобы вращать комнату.
+Приближайте и отдаляйте изображение.
+</p>
 
-<div class="subtitle">EXPLORE THE ROOM</div>
+</div>
+
+<section class="objects">
 
 <h2>Предметы и их значение</h2>
 
 <p>
-Выберите предмет, чтобы изучить его роль в пространстве
-и возможную связь с внутренним миром героя.
+Выберите предмет, чтобы узнать, какую роль он
+может играть в психологическом портрете героя.
 </p>
 
-<div class="object-list">
+<div class="object-buttons">
 
-<button class="object-card" onclick="showObject('sofa')">
-Диван <span>01</span>
-</button>
-
-<button class="object-card" onclick="showObject('window')">
-Окно <span>02</span>
-</button>
-
-<button class="object-card" onclick="showObject('table')">
-Стол <span>03</span>
-</button>
-
-<button class="object-card" onclick="showObject('walls')">
-Стены и потолок <span>04</span>
-</button>
+<button onclick="showObject('sofa')">Старый диван</button>
+<button onclick="showObject('window')">Окно</button>
+<button onclick="showObject('table')">Стол</button>
+<button onclick="showObject('walls')">Стены и теснота</button>
 
 </div>
 
-<div class="object-info" id="object-info">
-<h3 id="object-title"></h3>
-<p id="object-text"></p>
-<button class="close-button" onclick="closeObject()">
-Закрыть
-</button>
-</div>
+<div class="analysis" id="analysis">
 
-</section>
-
-<section class="analysis">
-
-<div class="subtitle">PSYCHOLOGICAL ANALYSIS</div>
-
-<h2>Пространство как отражение личности</h2>
+<h2>Начните исследование</h2>
 
 <p>
-Тесная каморка Раскольникова становится важной частью
-художественного мира романа. Её ограниченность и бедная
-обстановка помогают передать тяжёлые условия жизни героя,
-его одиночество и отчуждение от окружающего мира.
+Выберите один из предметов выше.
+Его значение будет раскрыто в контексте
+характера и внутреннего мира Раскольникова.
 </p>
+
+</div>
 
 </section>
 
 </main>
 
 <footer>
-INSIDE THE CHARACTER · Литературный музей
+INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ
 </footer>
 
 <script>
-const objectDescriptions = {
+function showObject(object) {
+
+const analysis = document.getElementById("analysis");
+
+const objects = {
+
 sofa: {
-title: "Диван",
-text: "Диван служит Раскольникову местом для сна и отдыха. В отличие от полноценной кровати, он подчёркивает скромность и бедность обстановки. Его присутствие помогает представить повседневные условия жизни героя."
+title: "Старый диван",
+text: "В романе Раскольников спит на старом диване, который служит ему местом отдыха. Этот предмет подчёркивает бедность героя и скромность его быта. Диван становится частью замкнутого пространства, в котором проходит значительная часть его жизни."
 },
 
 window: {
 title: "Окно",
-text: "Маленькое окно ограничивает доступ света в комнату. В интерпретации проекта оно может символизировать замкнутость пространства и оторванность героя от внешнего мира."
+text: "Окно можно рассматривать как символ границы между тесным личным пространством героя и внешним миром. Оно напоминает о существовании жизни за пределами комнаты, однако само по себе не избавляет Раскольникова от одиночества и внутренних противоречий."
 },
 
 table: {
 title: "Стол",
-text: "Стол — часть скромной обстановки комнаты. Он может рассматриваться как пространство повседневных занятий и размышлений героя."
+text: "Стол можно интерпретировать как часть повседневного пространства героя. В сочетании с бедной обстановкой он подчёркивает ограниченность бытовых условий, в которых живёт Раскольников."
 },
 
 walls: {
-title: "Стены и потолок",
-text: "Теснота комнаты и её низкий потолок создают ощущение ограниченности. Это пространство можно интерпретировать как отражение тяжёлого положения героя и его внутреннего напряжения."
+title: "Стены и теснота",
+text: "Комната Раскольникова описывается как очень маленькая, похожая на шкаф или каморку. Теснота пространства позволяет провести параллель с замкнутостью внутреннего мира героя, его одиночеством и психологическим напряжением."
 }
+
 };
 
-function showObject(name) {
-const object = objectDescriptions[name];
+const selected = objects[object];
 
-if (!object) return;
+analysis.innerHTML = `
+<h2>${selected.title}</h2>
+<p>${selected.text}</p>
+`;
 
-document.getElementById("object-title").textContent = object.title;
-document.getElementById("object-text").textContent = object.text;
-document.getElementById("object-info").style.display = "block";
-}
-
-function closeObject() {
-document.getElementById("object-info").style.display = "none";
 }
 </script>
 
