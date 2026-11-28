@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Комната Родиона Раскольникова</title>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js">
+</script>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #F5F0E6;
+color: #493B30;
+font-family: Georgia, serif;
+}
+
+header {
+padding: 25px 8%;
+border-bottom: 1px solid #D8CBB7;
+}
+
+header a {
+color: #493B30;
+text-decoration: none;
+}
+
+main {
+max-width: 1200px;
+margin: auto;
+padding: 55px 7%;
+}
+
+.subtitle {
+color: #899477;
+letter-spacing: 4px;
+font-size: 12px;
+margin-bottom: 18px;
+}
+
+h1 {
+font-size: clamp(34px, 5vw, 55px);
+font-weight: normal;
+margin: 0 0 20px;
+}
+
+h2 {
+font-size: 32px;
+font-weight: normal;
+}
+
+.intro {
+color: #75685A;
+line-height: 1.8;
+max-width: 750px;
+margin-bottom: 35px;
+}
+
+model-viewer {
+width: 100%;
+height: 650px;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+}
+
+.objects {
+margin-top: 65px;
+padding: 35px;
+background: #F5F0E6;
+border: 1px solid #D8CBB7;
+}
+
+.objects > p {
+color: #75685A;
+line-height: 1.8;
+}
+
+.object-list {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+margin-top: 25px;
+}
+
+.object-card {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 22px;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+color: #493B30;
+font-family: Georgia, serif;
+font-size: 17px;
+cursor: pointer;
+text-align: left;
+}
+
+.object-card:hover {
+background: #E2E8DA;
+}
+
+.object-card span {
+color: #BD8067;
+font-size: 12px;
+}
+
+.object-info {
+display: none;
+margin-top: 22px;
+padding: 25px;
+background: #EAE2D3;
+border-left: 3px solid #899477;
+line-height: 1.8;
+}
+
+.object-info h3 {
+font-weight: normal;
+font-size: 24px;
+margin-top: 0;
+}
+
+.object-info p {
+color: #75685A;
+}
+
+.close-button {
+margin-top: 12px;
+padding: 10px 18px;
+border: 1px solid #899477;
+background: transparent;
+color: #493B30;
+cursor: pointer;
+font-family: Georgia, serif;
+}
+
+.analysis {
+margin-top: 65px;
+padding: 35px;
+background: #EAE2D3;
+line-height: 1.8;
+}
+
+footer {
+padding: 30px;
+text-align: center;
+color: #75685A;
+border-top: 1px solid #D8CBB7;
+}
+
+@media (max-width: 600px) {
+main {
+padding: 35px 5%;
+}
+
+model-viewer {
+height: 430px;
+}
+
+.objects,
+.analysis {
+padding: 22px;
+}
+
+.object-list {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">← Вернуться в литературный музей</a>
+</header>
+
+<main>
+
+<div class="subtitle">LITERARY ROOM №02</div>
+
+<h1>Комната Родиона Раскольникова</h1>
+
+<p class="intro">
+Пространство героя романа Фёдора Михайловича Достоевского
+«Преступление и наказание». Исследуйте комнату и попробуйте
+увидеть, как окружающая обстановка связана с внутренним
+состоянием персонажа.
+</p>
+
+<model-viewer
+src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/raskolnikov_room.glb?download=true"
+alt="Трёхмерная модель комнаты Родиона Раскольникова"
+camera-controls
+auto-rotate
+shadow-intensity="1"
+exposure="1">
+</model-viewer>
+
+<section class="objects">
+
+<div class="subtitle">EXPLORE THE ROOM</div>
+
+<h2>Предметы и их значение</h2>
+
+<p>
+Выберите предмет, чтобы изучить его роль в пространстве
+и возможную связь с внутренним миром героя.
+</p>
+
+<div class="object-list">
+
+<button class="object-card" onclick="showObject('sofa')">
+Диван <span>01</span>
+</button>
+
+<button class="object-card" onclick="showObject('window')">
+Окно <span>02</span>
+</button>
+
+<button class="object-card" onclick="showObject('table')">
+Стол <span>03</span>
+</button>
+
+<button class="object-card" onclick="showObject('walls')">
+Стены и потолок <span>04</span>
+</button>
+
+</div>
+
+<div class="object-info" id="object-info">
+<h3 id="object-title"></h3>
+<p id="object-text"></p>
+<button class="close-button" onclick="closeObject()">
+Закрыть
+</button>
+</div>
+
+</section>
+
+<section class="analysis">
+
+<div class="subtitle">PSYCHOLOGICAL ANALYSIS</div>
+
+<h2>Пространство как отражение личности</h2>
+
+<p>
+Тесная каморка Раскольникова становится важной частью
+художественного мира романа. Её ограниченность и бедная
+обстановка помогают передать тяжёлые условия жизни героя,
+его одиночество и отчуждение от окружающего мира.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+INSIDE THE CHARACTER · Литературный музей
+</footer>
+
+<script>
+const objectDescriptions = {
+sofa: {
+title: "Диван",
+text: "Диван служит Раскольникову местом для сна и отдыха. В отличие от полноценной кровати, он подчёркивает скромность и бедность обстановки. Его присутствие помогает представить повседневные условия жизни героя."
+},
+
+window: {
+title: "Окно",
+text: "Маленькое окно ограничивает доступ света в комнату. В интерпретации проекта оно может символизировать замкнутость пространства и оторванность героя от внешнего мира."
+},
+
+table: {
+title: "Стол",
+text: "Стол — часть скромной обстановки комнаты. Он может рассматриваться как пространство повседневных занятий и размышлений героя."
+},
+
+walls: {
+title: "Стены и потолок",
+text: "Теснота комнаты и её низкий потолок создают ощущение ограниченности. Это пространство можно интерпретировать как отражение тяжёлого положения героя и его внутреннего напряжения."
+}
+};
+
+function showObject(name) {
+const object = objectDescriptions[name];
+
+if (!object) return;
+
+document.getElementById("object-title").textContent = object.title;
+document.getElementById("object-text").textContent = object.text;
+document.getElementById("object-info").style.display = "block";
+}
+
+function closeObject() {
+document.getElementById("object-info").style.display = "none";
+}
+</script>
+
+</body>
+</html>
