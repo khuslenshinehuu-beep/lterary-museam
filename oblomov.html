@@ -4,53 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Комната Ильи Обломова</title>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
 margin: 0;
 background: #171510;
 color: #e8dcc6;
 font-family: Georgia, serif;
 }
+
 header {
 padding: 25px 7%;
 border-bottom: 1px solid #514535;
 }
+
 a { color: #c9a878; }
-main { max-width: 1100px; margin: auto; padding: 55px 24px; }
-h1 { font-size: clamp(32px, 5vw, 56px); font-weight: normal; }
-p { color: #c5b9a5; line-height: 1.8; }
+
+main {
+max-width: 1100px;
+margin: auto;
+padding: 45px 24px;
+}
+
+h1 {
+font-size: clamp(32px, 5vw, 56px);
+font-weight: normal;
+}
+
+p {
+color: #c5b9a5;
+line-height: 1.8;
+}
+
 .viewer {
-min-height: 380px;
+margin-top: 35px;
 border: 1px solid #756044;
 background: #211e18;
-display: grid;
-place-items: center;
-text-align: center;
-padding: 30px;
-margin-top: 35px;
+overflow: hidden;
 }
-.note { font-size: 14px; color: #a99a83; }
+
+model-viewer {
+width: 100%;
+height: 600px;
+background: #211e18;
+--poster-color: #211e18;
+}
+
+.note {
+text-align: center;
+padding: 15px;
+color: #a99a83;
+font-size: 14px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <a href="index.html">← Вернуться в музей</a>
 </header>
+
 <main>
 <p>ЛИТЕРАТУРНЫЕ КОМНАТЫ · ИВАН ГОНЧАРОВ</p>
+
 <h1>Комната Ильи Ильича Обломова</h1>
+
 <p>
-Пространство, отражающее образ жизни, привычки и внутренний мир
-главного героя романа «Обломов».
+Пространство, отражающее образ жизни, привычки
+и внутренний мир главного героя романа «Обломов».
 </p>
+
 <div class="viewer">
-<div>
-<h2>3D-комната</h2>
-<p>Здесь будет размещена интерактивная модель комнаты.</p>
-<p class="note">Модель находится на этапе подготовки.</p>
+<model-viewer
+src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/oblomov_room.glb?download=true"
+camera-controls
+auto-rotate
+shadow-intensity="1"
+exposure="1"
+environment-image="neutral"
+alt="Трёхмерная комната Ильи Обломова">
+</model-viewer>
+
+<div class="note">
+Перетаскивайте мышью, чтобы вращать комнату.
+Используйте колесо мыши для приближения.
 </div>
 </div>
 </main>
+
 </body>
 </html>
