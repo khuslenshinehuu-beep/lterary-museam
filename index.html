@@ -566,5 +566,93 @@ block: "center"
 });
 })();
 </script>  
+  <script>
+const translations = {
+ru: {
+navAbout: "О проекте",
+navRooms: "Комнаты",
+heroTitle: "Пространство как зеркало души",
+heroText: "Исследование внутреннего мира литературных героев через пространство, в котором они живут.",
+aboutTitle: "О проекте",
+aboutText: "Каждая комната хранит историю своего владельца. Предметы, расположение вещей, освещение и атмосфера пространства могут отражать характер, привычки, эмоциональное состояние и внутренний мир человека. Этот проект предлагает взглянуть на литературных героев через пространство их комнат.",
+roomsTitle: "Литературные комнаты",
+roomsText: "Исследуйте пространство героев русской литературы и попробуйте увидеть за привычными предметами особенности их личности.",
+oblomovTitle: "Комната Ильи Обломова",
+oblomovText: "Пространство, в котором отражаются привычки, образ жизни и внутреннее состояние героя.",
+raskolnikovTitle: "Комната Родиона Раскольникова",
+raskolnikovText: "Пространство, отражающее бедность, одиночество и внутреннее напряжение героя.",
+oneginTitle: "Комната Евгения Онегина",
+oneginText: "Интерьер молодого дворянина, отражающий светский образ жизни и внутреннюю отстранённость героя.",
+tatianaTitle: "Комната Татьяны Лариной",
+tatianaText: "Личное пространство молодой дворянки, отражающее её мечтательность, любовь к литературе и богатый внутренний мир."
+},
+
+en: {
+navAbout: "About the Project",
+navRooms: "Rooms",
+heroTitle: "Space as a Reflection of the Soul",
+heroText: "Exploring the inner world of literary characters through the spaces they inhabit.",
+aboutTitle: "About the Project",
+aboutText: "Every room holds the story of its owner. Objects, the arrangement of furniture, lighting and atmosphere can reflect a person's character, habits, emotional state and inner world. This project invites visitors to explore literary characters through the spaces they inhabit.",
+roomsTitle: "Literary Rooms",
+roomsText: "Explore the spaces of Russian literary characters and discover the personality traits hidden behind familiar objects.",
+oblomovTitle: "Ilya Oblomov's Room",
+oblomovText: "A space reflecting the character's habits, lifestyle and inner state.",
+raskolnikovTitle: "Rodion Raskolnikov's Room",
+raskolnikovText: "A space reflecting the character's poverty, isolation and inner turmoil.",
+oneginTitle: "Eugene Onegin's Room",
+oneginText: "The interior of a young aristocrat, reflecting his social lifestyle and emotional detachment.",
+tatianaTitle: "Tatyana Larina's Room",
+tatianaText: "The personal space of a young noblewoman, reflecting her imagination, love of literature and rich inner world."
+},
+
+mn: {
+navAbout: "Төслийн тухай",
+navRooms: "Өрөөнүүд",
+heroTitle: "Орон зай бол сэтгэлийн тусгал",
+heroText: "Уран зохиолын баатруудын амьдарч буй орон зайгаар дамжуулан тэдний дотоод ертөнцийг судлах нь.",
+aboutTitle: "Төслийн тухай",
+aboutText: "Өрөө бүр эзнийхээ түүхийг хадгалдаг. Эд зүйлс, тавилгын байрлал, гэрэлтүүлэг болон орчны уур амьсгал нь хүний зан чанар, дадал зуршил, сэтгэл хөдлөл, дотоод ертөнцийг илэрхийлж болно. Энэхүү төсөл нь уран зохиолын баатруудыг тэдний өрөөний орон зайгаар дамжуулан танин мэдэхийг санал болгож байна.",
+roomsTitle: "Уран зохиолын баатруудын өрөөнүүд",
+roomsText: "Оросын уран зохиолын баатруудын орон зайтай танилцаж, энгийн эд зүйлсийн цаана нуугдах тэдний зан чанарын онцлогийг олж мэдээрэй.",
+oblomovTitle: "Илья Обломовын өрөө",
+oblomovText: "Баатрын дадал зуршил, амьдралын хэв маяг болон дотоод байдлыг илэрхийлэх орон зай.",
+raskolnikovTitle: "Родион Раскольниковын өрөө",
+raskolnikovText: "Баатрын ядуурал, ганцаардал болон дотоод зөрчлийг илэрхийлэх орон зай.",
+oneginTitle: "Евгений Онегины өрөө",
+oneginText: "Залуу язгууртны нийгмийн амьдралын хэв маяг болон дотоод хөндий байдлыг илэрхийлэх интерьер.",
+tatianaTitle: "Татьяна Ларинагийн өрөө",
+tatianaText: "Залуу язгууртан бүсгүйн мөрөөдөмтгий зан, уран зохиолд дурлах сэтгэл болон баялаг дотоод ертөнцийг илэрхийлэх хувийн орон зай."
+}
+};
+
+function setLanguage(lang) {
+const dictionary = translations[lang];
+if (!dictionary) return;
+
+document.documentElement.lang = lang;
+
+document.querySelectorAll("[data-i18n]").forEach(element => {
+const key = element.dataset.i18n;
+if (dictionary[key]) {
+element.textContent = dictionary[key];
+}
+});
+
+document.querySelectorAll(".lang-btn").forEach(button => {
+button.classList.toggle("active", button.dataset.lang === lang);
+});
+
+localStorage.setItem("preferredLanguage", lang);
+}
+
+document.querySelectorAll(".lang-btn").forEach(button => {
+button.addEventListener("click", () => {
+setLanguage(button.dataset.lang);
+});
+});
+
+setLanguage(localStorage.getItem("preferredLanguage") || "ru");
+</script>
 </body>
 </html>
