@@ -254,5 +254,307 @@ padding: 25px;
 INSIDE THE CHARACTER · 2026
 </footer>
 
+<style>
+#literary-quiz {
+padding: 75px 10%;
+background: #EAE2D3;
+color: #493B30;
+font-family: Georgia, serif;
+}
+
+#literary-quiz .quiz-inner {
+max-width: 850px;
+margin: auto;
+}
+
+#literary-quiz .quiz-subtitle {
+color: #899477;
+letter-spacing: 4px;
+font-size: 12px;
+text-align: center;
+}
+
+#literary-quiz h2 {
+text-align: center;
+font-size: 38px;
+font-weight: normal;
+margin: 18px 0;
+}
+
+#literary-quiz .quiz-intro {
+text-align: center;
+color: #75685A;
+margin-bottom: 40px;
+}
+
+#literary-quiz .question {
+padding: 25px 0;
+border-top: 1px solid #D8CBB7;
+}
+
+#literary-quiz .question h3 {
+font-size: 20px;
+font-weight: normal;
+margin-bottom: 18px;
+}
+
+#literary-quiz .answers {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+#literary-quiz .answer {
+display: block;
+padding: 16px;
+border: 1px solid #CFC1AD;
+background: #F5F0E6;
+cursor: pointer;
+transition: 0.2s;
+font-size: 15px;
+}
+
+#literary-quiz .answer:hover {
+border-color: #899477;
+background: #F0EBDD;
+}
+
+#literary-quiz .answer:has(input:checked) {
+border: 2px solid #899477;
+background: #E2E5D9;
+}
+
+#literary-quiz input {
+margin-right: 9px;
+accent-color: #788365;
+}
+
+#literary-quiz .quiz-button {
+display: block;
+margin: 35px auto;
+padding: 16px 35px;
+background: #493B30;
+color: #F5F0E6;
+border: none;
+font-family: Georgia, serif;
+font-size: 16px;
+cursor: pointer;
+}
+
+#literary-quiz .quiz-button:hover {
+background: #788365;
+}
+
+#literary-quiz #quiz-result {
+display: none;
+padding: 35px;
+margin-top: 30px;
+background: #F5F0E6;
+border: 1px solid #D8CBB7;
+text-align: center;
+}
+
+#literary-quiz #quiz-result h3 {
+font-size: 30px;
+font-weight: normal;
+margin: 15px 0;
+}
+
+#literary-quiz #quiz-result p {
+color: #75685A;
+margin: 12px 0;
+}
+
+#literary-quiz #quiz-result a {
+display: inline-block;
+margin-top: 18px;
+color: #788365;
+}
+
+@media(max-width:600px) {
+#literary-quiz {
+padding: 50px 7%;
+}
+
+#literary-quiz h2 {
+font-size: 29px;
+}
+
+#literary-quiz .answers {
+grid-template-columns: 1fr;
+}
+}
+</style>
+
+<section id="literary-quiz">
+<div class="quiz-inner">
+
+<div class="quiz-subtitle">DISCOVER YOURSELF THROUGH LITERATURE</div>
+
+<h2>Какая литературная комната отражает тебя?</h2>
+
+<p class="quiz-intro">
+Ответь на семь вопросов и узнай, с каким литературным героем
+у тебя больше общего.
+</p>
+
+<form id="character-test">
+
+<div class="question">
+<h3>01. Как ты предпочитаешь проводить свободное время?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q1" value="oblomov">В уюте, отдыхая и наслаждаясь тишиной</label>
+<label class="answer"><input type="radio" name="q1" value="tatiana">За книгой или собственными мыслями</label>
+<label class="answer"><input type="radio" name="q1" value="onegin">На прогулке или в новом месте</label>
+<label class="answer"><input type="radio" name="q1" value="raskolnikov">Размышляя над сложными вопросами</label>
+</div>
+</div>
+
+<div class="question">
+<h3>02. Какой предмет ты бы выбрал для своей комнаты?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q2" value="oblomov">Мягкое кресло и тёплый плед</label>
+<label class="answer"><input type="radio" name="q2" value="tatiana">Книжный шкаф и письменный стол</label>
+<label class="answer"><input type="radio" name="q2" value="onegin">Большое зеркало и изящный декор</label>
+<label class="answer"><input type="radio" name="q2" value="raskolnikov">Старый стол с бумагами и заметками</label>
+</div>
+</div>
+
+<div class="question">
+<h3>03. Что для тебя важнее всего в личном пространстве?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q3" value="oblomov">Комфорт и чувство безопасности</label>
+<label class="answer"><input type="radio" name="q3" value="tatiana">Тишина и возможность мечтать</label>
+<label class="answer"><input type="radio" name="q3" value="onegin">Свобода и независимость</label>
+<label class="answer"><input type="radio" name="q3" value="raskolnikov">Место для размышлений и работы</label>
+</div>
+</div>
+
+<div class="question">
+<h3>04. Как ты обычно принимаешь важные решения?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q4" value="oblomov">Не тороплюсь и обдумываю всё постепенно</label>
+<label class="answer"><input type="radio" name="q4" value="tatiana">Прислушиваюсь к своим чувствам</label>
+<label class="answer"><input type="radio" name="q4" value="onegin">Стараюсь сохранять независимость</label>
+<label class="answer"><input type="radio" name="q4" value="raskolnikov">Анализирую ситуацию со всех сторон</label>
+</div>
+</div>
+
+<div class="question">
+<h3>05. Какое описание тебе ближе?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q5" value="oblomov">Я ценю простые радости жизни</label>
+<label class="answer"><input type="radio" name="q5" value="tatiana">У меня богатый внутренний мир</label>
+<label class="answer"><input type="radio" name="q5" value="onegin">Мне важно идти собственным путём</label>
+<label class="answer"><input type="radio" name="q5" value="raskolnikov">Я часто ищу скрытый смысл вещей</label>
+</div>
+</div>
+
+<div class="question">
+<h3>06. Какую атмосферу ты выберешь?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q6" value="oblomov">Тёплый вечер дома</label>
+<label class="answer"><input type="radio" name="q6" value="tatiana">Снег за окном и книга при свечах</label>
+<label class="answer"><input type="radio" name="q6" value="onegin">Элегантный интерьер большого города</label>
+<label class="answer"><input type="radio" name="q6" value="raskolnikov">Тихая комната, полная записей и мыслей</label>
+</div>
+</div>
+
+<div class="question">
+<h3>07. Что ты больше всего ценишь в людях?</h3>
+<div class="answers">
+<label class="answer"><input type="radio" name="q7" value="oblomov">Доброту и душевное тепло</label>
+<label class="answer"><input type="radio" name="q7" value="tatiana">Искренность и чуткость</label>
+<label class="answer"><input type="radio" name="q7" value="onegin">Самостоятельность и чувство юмора</label>
+<label class="answer"><input type="radio" name="q7" value="raskolnikov">Умение мыслить глубоко</label>
+</div>
+</div>
+
+<button type="submit" class="quiz-button">
+Узнать свой результат
+</button>
+
+</form>
+
+<div id="quiz-result" aria-live="polite">
+<div class="quiz-subtitle">YOUR LITERARY MATCH</div>
+<h3 id="result-title"></h3>
+<p id="result-description"></p>
+<a id="result-link" href="#">Исследовать комнату →</a>
+</div>
+
+</div>
+</section>
+
+<script>
+(function () {
+const form = document.getElementById("character-test");
+if (!form) return;
+
+const characters = {
+oblomov: {
+title: "Ты — Илья Обломов",
+description: "Ты ценишь уют, душевное тепло и спокойствие. Для тебя важно иметь место, где можно отдохнуть от внешнего мира и почувствовать себя дома.",
+link: "oblomov.html"
+},
+tatiana: {
+title: "Ты — Татьяна Ларина",
+description: "Ты ценишь искренность, книги и уединение. Твой внутренний мир наполнен мыслями, чувствами и воображением.",
+link: "tatiana.html"
+},
+onegin: {
+title: "Ты — Евгений Онегин",
+description: "Ты ценишь независимость, личное пространство и возможность самостоятельно выбирать свой путь.",
+link: "onegin.html"
+},
+raskolnikov: {
+title: "Ты — Родион Раскольников",
+description: "Ты любишь анализировать, задавать вопросы и искать смысл даже в самых сложных ситуациях.",
+link: "raskolnikov.html"
+}
+};
+
+form.addEventListener("submit", function (event) {
+event.preventDefault();
+
+const answers = new FormData(form);
+const scores = {
+oblomov: 0,
+tatiana: 0,
+onegin: 0,
+raskolnikov: 0
+};
+
+for (let i = 1; i <= 7; i++) {
+const answer = answers.get("q" + i);
+
+if (!answer) {
+alert("Пожалуйста, ответь на все семь вопросов.");
+return;
+}
+
+scores[answer]++;
+}
+
+const winner = Object.keys(scores).sort(
+(a, b) => scores[b] - scores[a]
+)[0];
+
+const result = characters[winner];
+
+document.getElementById("result-title").textContent = result.title;
+document.getElementById("result-description").textContent = result.description;
+document.getElementById("result-link").href = result.link;
+
+const resultBox = document.getElementById("quiz-result");
+resultBox.style.display = "block";
+
+resultBox.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+});
+})();
+</script>  
 </body>
 </html>
