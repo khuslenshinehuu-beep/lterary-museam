@@ -46,6 +46,26 @@ text-decoration: none;
 font-size: 14px;
 }
 
+.languages {
+display: flex;
+gap: 8px;
+}
+
+.languages button {
+padding: 8px 13px;
+border: 1px solid #D8CBB7;
+background: transparent;
+color: #493B30;
+font-family: Georgia, serif;
+cursor: pointer;
+}
+
+.languages button.active {
+background: #899477;
+color: white;
+border-color: #899477;
+}
+
 main {
 max-width: 1200px;
 margin: auto;
@@ -187,18 +207,24 @@ padding: 20px 5%;
 
 <header>
 <a class="logo" href="index.html">INSIDE THE CHARACTER</a>
-<a class="back" href="index.html">← Вернуться в музей</a>
+<a class="back" href="index.html" data-i18n="back">← Вернуться в музей</a>
+
+<div class="languages">
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="mn">MN</button>
+</div>
 </header>
 
 <main>
 
-<p class="author">
+<p class="author" data-i18n="author">
 АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»
 </p>
 
-<h1>Комната Евгения Онегина</h1>
+<h1 data-i18n="title">Комната Евгения Онегина</h1>
 
-<p class="intro">
+<p class="intro" data-i18n="intro">
 Пространство молодого петербургского дворянина,
 в котором отражаются его привычки, образ жизни,
 стремление к комфорту и внутренняя отстранённость.
@@ -206,7 +232,7 @@ padding: 20px 5%;
 за ними особенности личности героя.
 </p>
 
-<h2 class="room-heading">Исследуйте пространство</h2>
+<h2 class="room-heading" data-i18n="roomHeading">Исследуйте пространство</h2>
 
 <div class="viewer">
 
@@ -223,7 +249,7 @@ environment-image="neutral"
 loading="eager">
 </model-viewer>
 
-<p class="viewer-note">
+<p class="viewer-note" data-i18n="viewerNote">
 Используйте мышь или палец, чтобы вращать комнату.
 Приближайте и отдаляйте изображение.
 </p>
@@ -232,27 +258,27 @@ loading="eager">
 
 <section class="objects">
 
-<h2>Предметы и их значение</h2>
+<h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
-<p>
+<p data-i18n="objectsIntro">
 Выберите предмет, чтобы узнать, какую роль он
 может играть в психологическом портрете героя.
 </p>
 
 <div class="object-buttons">
 
-<button onclick="showObject('desk')">Письменный стол</button>
-<button onclick="showObject('mirror')">Зеркало</button>
-<button onclick="showObject('books')">Книги</button>
-<button onclick="showObject('sofa')">Диван</button>
-<button onclick="showObject('letters')">Письма</button>
-<button onclick="showObject('gloves')">Перчатки</button>
+<button onclick="showObject('desk')" data-i18n="desk">Письменный стол</button>
+<button onclick="showObject('mirror')" data-i18n="mirror">Зеркало</button>
+<button onclick="showObject('books')" data-i18n="books">Книги</button>
+<button onclick="showObject('sofa')" data-i18n="sofa">Диван</button>
+<button onclick="showObject('letters')" data-i18n="letters">Письма</button>
+<button onclick="showObject('gloves')" data-i18n="gloves">Перчатки</button>
 
 </div>
 
 <div class="analysis" id="analysis">
-<h2>Начните исследование</h2>
-<p>
+<h2 data-i18n="startTitle">Начните исследование</h2>
+<p data-i18n="startText">
 Выберите предмет, чтобы изучить его символическое
 значение и связь с образом Евгения Онегина.
 </p>
@@ -262,57 +288,228 @@ loading="eager">
 
 </main>
 
-<footer>
+<footer data-i18n="footer">
 INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ
 </footer>
 
 <script>
-function showObject(object) {
+const translations = {
 
-const analysis = document.getElementById("analysis");
-
-const objects = {
-
+ru: {
+back: "← Вернуться в музей",
+author: "АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»",
+title: "Комната Евгения Онегина",
+intro: "Пространство молодого петербургского дворянина, в котором отражаются его привычки, образ жизни, стремление к комфорту и внутренняя отстранённость. Исследуйте предметы интерьера и попробуйте увидеть за ними особенности личности героя.",
+roomHeading: "Исследуйте пространство",
+viewerNote: "Используйте мышь или палец, чтобы вращать комнату. Приближайте и отдаляйте изображение.",
+objectsTitle: "Предметы и их значение",
+objectsIntro: "Выберите предмет, чтобы узнать, какую роль он может играть в психологическом портрете героя.",
+desk: "Письменный стол",
+mirror: "Зеркало",
+books: "Книги",
+sofa: "Диван",
+letters: "Письма",
+gloves: "Перчатки",
+startTitle: "Начните исследование",
+startText: "Выберите предмет, чтобы изучить его символическое значение и связь с образом Евгения Онегина.",
+footer: "INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ",
+descriptions: {
 desk: {
 title: "Письменный стол",
 text: "Письменный стол символизирует интеллектуальную и повседневную сторону жизни Онегина. Он напоминает о его образованности и принадлежности к дворянской культуре. Однако наличие письменных принадлежностей само по себе не означает, что герой находит в занятиях глубокий смысл."
 },
-
 mirror: {
 title: "Зеркало",
 text: "Зеркало можно интерпретировать как символ внимания Онегина к собственной внешности и светскому образу. Герой тщательно следит за своим обликом, что подчёркивает значение внешнего впечатления в его жизни."
 },
-
 books: {
 title: "Книги",
 text: "Книги напоминают об образованности Онегина и его знакомстве с литературой и философскими идеями. При этом его отношение к знаниям неоднозначно: накопленные впечатления не избавляют его от скуки и внутренней неудовлетворённости."
 },
-
 sofa: {
 title: "Диван",
 text: "Диван символизирует комфорт и привычку к удобствам. Пространство отдыха позволяет представить повседневную жизнь человека, привыкшего к достатку и не испытывающего необходимости бороться за бытовое благополучие."
 },
-
 letters: {
 title: "Письма",
 text: "Письма можно связать с отношениями Онегина с окружающими и его личной жизнью. Особенно важную роль переписка играет в развитии отношений с Татьяной. Этот предмет позволяет исследовать тему чувств, общения и эмоциональной сдержанности героя."
 },
-
 gloves: {
 title: "Перчатки",
 text: "Перчатки ассоциируются со светскими правилами, модой и вниманием к внешнему виду. Они подчёркивают принадлежность Онегина к дворянскому обществу, в котором манеры и внешний облик имели большое значение."
 }
+}
+},
+
+en: {
+back: "← Return to the Museum",
+author: "ALEXANDER PUSHKIN · EUGENE ONEGIN",
+title: "Eugene Onegin's Room",
+intro: "The private space of a young St. Petersburg nobleman, reflecting his habits, lifestyle, desire for comfort, and emotional detachment. Explore the interior objects and discover what they may reveal about the character.",
+roomHeading: "Explore the Space",
+viewerNote: "Use your mouse or finger to rotate the room. Zoom in and out to explore the interior.",
+objectsTitle: "Objects and Their Meaning",
+objectsIntro: "Select an object to discover the role it may play in the character's psychological portrait.",
+desk: "Writing Desk",
+mirror: "Mirror",
+books: "Books",
+sofa: "Sofa",
+letters: "Letters",
+gloves: "Gloves",
+startTitle: "Begin Your Exploration",
+startText: "Select an object to explore its symbolic meaning and connection to Eugene Onegin's character.",
+footer: "INSIDE THE CHARACTER · SPACE AS A MIRROR OF THE SOUL",
+descriptions: {
+desk: {
+title: "Writing Desk",
+text: "The writing desk represents the intellectual and everyday aspects of Onegin's life. It reminds us of his education and his place in noble society. However, the presence of writing materials does not necessarily mean that the character finds deep meaning in intellectual pursuits."
+},
+mirror: {
+title: "Mirror",
+text: "The mirror can be interpreted as a symbol of Onegin's attention to his appearance and public image. He carefully maintains his appearance, highlighting the importance of outward impressions in his life."
+},
+books: {
+title: "Books",
+text: "The books reflect Onegin's education and familiarity with literature and philosophical ideas. However, his relationship with knowledge is complicated: his accumulated experiences do not free him from boredom or inner dissatisfaction."
+},
+sofa: {
+title: "Sofa",
+text: "The sofa symbolizes comfort and a habit of convenience. This resting space helps us imagine the everyday life of someone accustomed to wealth and without the need to struggle for material well-being."
+},
+letters: {
+title: "Letters",
+text: "Letters can be connected with Onegin's relationships and personal life. Correspondence plays a particularly important role in the development of his relationship with Tatiana. This object invites us to explore feelings, communication, and the character's emotional restraint."
+},
+gloves: {
+title: "Gloves",
+text: "Gloves are associated with social conventions, fashion, and attention to appearance. They emphasize Onegin's place in noble society, where manners and outward presentation were highly valued."
+}
+}
+},
+
+mn: {
+back: "← Музей рүү буцах",
+author: "АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»",
+title: "Евгений Онегины өрөө",
+intro: "Санкт-Петербургийн залуу язгууртны хувийн орон зай. Энд түүний дадал зуршил, амьдралын хэв маяг, тав тухыг эрхэмлэх хүсэл болон дотоод хөндий байдлыг илэрхийлнэ. Өрөөний эд зүйлсийг судалж, баатрын зан чанарын онцлогийг олж хараарай.",
+roomHeading: "Орон зайг судлах",
+viewerNote: "Өрөөг эргүүлэхийн тулд хулгана эсвэл хуруугаа ашиглана уу. Томруулж, жижгэрүүлэн ажиглаарай.",
+objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
+objectsIntro: "Баатрын сэтгэл зүйн хөрөгт ямар үүрэгтэй байж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+desk: "Бичгийн ширээ",
+mirror: "Толь",
+books: "Номууд",
+sofa: "Буйдан",
+letters: "Захидлууд",
+gloves: "Бээлий",
+startTitle: "Судалгаагаа эхлүүлээрэй",
+startText: "Евгений Онегины дүртэй холбоотой эд зүйлийн бэлгэдлийн утгыг судлахын тулд нэгийг сонгоно уу.",
+footer: "INSIDE THE CHARACTER · СЭТГЭЛИЙН ТОЛЬ БОЛОХ ОРОН ЗАЙ",
+descriptions: {
+desk: {
+title: "Бичгийн ширээ",
+text: "Бичгийн ширээ нь Онегины оюуны болон өдөр тутмын амьдралын талыг бэлгэддэг. Энэ нь түүний боловсрол, язгууртны соёлд хамааралтай байдлыг сануулдаг. Гэхдээ бичгийн хэрэгсэл байгаа нь баатар аливаа оюуны үйл ажиллагаанаас гүн утга учир олдог гэсэн үг биш юм."
+},
+mirror: {
+title: "Толь",
+text: "Толийг Онегины гадаад төрх болон нийгэмд харагдах дүр төрхдөө анхаардаг байдлын бэлгэдэл гэж тайлбарлаж болно. Тэрээр гадаад төрхөө нямбай анхаардаг нь бусдад төрүүлэх сэтгэгдэл түүний амьдралд чухал байсныг харуулдаг."
+},
+books: {
+title: "Номууд",
+text: "Номууд нь Онегины боловсрол, уран зохиол болон философийн үзэл санаатай танил байдлыг илэрхийлдэг. Гэвч түүний мэдлэгтэй харилцах харилцаа хоёрдмол: хуримтлуулсан туршлага нь түүнийг уйтгар гуниг, дотоод сэтгэл ханамжгүй байдлаас ангижруулж чаддаггүй."
+},
+sofa: {
+title: "Буйдан",
+text: "Буйдан нь тав тух болон ая тухтай байдалд дассан байдлыг бэлгэддэг. Амрах орчин нь эд хөрөнгийн элбэг дэлбэг байдалд дассан, өдөр тутмын хэрэгцээгээ хангахын төлөө тэмцэх шаардлагагүй хүний амьдралыг төсөөлөхөд тусалдаг."
+},
+letters: {
+title: "Захидлууд",
+text: "Захидлуудыг Онегины бусад хүмүүстэй харилцах харилцаа болон хувийн амьдралтай холбон үзэж болно. Ялангуяа Татьянагийн харилцааны хөгжилд захидал чухал үүрэг гүйцэтгэдэг. Энэ эд зүйл нь мэдрэмж, харилцаа холбоо болон баатрын сэтгэл хөдлөлөө илэрхийлэхдээ баригдмал байдлыг судлах боломж олгодог."
+},
+gloves: {
+title: "Бээлий",
+text: "Бээлий нь нийгмийн ёс заншил, загвар болон гадаад төрхдөө анхаарах байдлыг илэрхийлдэг. Энэ нь биеэ авч явах байдал, гадаад төрх өндөр үнэлэгддэг язгууртны нийгэмд Онегин ямар байр суурь эзэлж байсныг харуулдаг."
+}
+}
+}
 
 };
 
-const selected = objects[object];
+let currentLanguage = "ru";
+let currentObject = null;
 
-analysis.innerHTML = `
-<h2>${selected.title}</h2>
-<p>${selected.text}</p>
-`;
+function showObject(object) {
+const selected = translations[currentLanguage].descriptions[object];
 
+if (!selected) return;
+
+currentObject = object;
+
+const analysis = document.getElementById("analysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h2");
+heading.textContent = selected.title;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = selected.text;
+
+analysis.append(heading, paragraph);
 }
+
+function setLanguage(lang) {
+if (!translations[lang]) return;
+
+currentLanguage = lang;
+document.documentElement.lang = lang;
+
+document.querySelectorAll("[data-i18n]").forEach(element => {
+const key = element.dataset.i18n;
+element.textContent = translations[lang][key];
+});
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.classList.toggle("active", button.dataset.lang === lang);
+});
+
+document.querySelector("model-viewer").alt =
+lang === "en"
+? "3D reconstruction of Eugene Onegin's room"
+: lang === "mn"
+? "Евгений Онегины өрөөний 3D загвар"
+: "Трёхмерная реконструкция комнаты Евгения Онегина";
+
+try {
+localStorage.setItem("preferredLanguage", lang);
+} catch (error) {
+// The page still works without local storage.
+}
+
+if (currentObject) {
+showObject(currentObject);
+} else {
+document.getElementById("analysis").innerHTML = `
+<h2>${translations[lang].startTitle}</h2>
+<p>${translations[lang].startText}</p>
+`;
+}
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.addEventListener("click", () => {
+setLanguage(button.dataset.lang);
+});
+});
+
+let savedLanguage = "ru";
+
+try {
+savedLanguage = localStorage.getItem("preferredLanguage") || "ru";
+} catch (error) {
+// Russian is the default language.
+}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
