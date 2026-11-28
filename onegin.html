@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Комната Евгения Онегина | Inside the Character</title>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+</script>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+background: #F5F0E6;
+color: #493B30;
+font-family: Georgia, serif;
+line-height: 1.7;
+}
+
+header {
+padding: 25px 8%;
+border-bottom: 1px solid #D8CBB7;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+letter-spacing: 3px;
+font-size: 15px;
+color: #493B30;
+text-decoration: none;
+}
+
+.back {
+color: #75685A;
+text-decoration: none;
+font-size: 14px;
+}
+
+main {
+max-width: 1200px;
+margin: auto;
+padding: 65px 8%;
+}
+
+.author {
+color: #899477;
+letter-spacing: 4px;
+font-size: 12px;
+margin-bottom: 15px;
+}
+
+h1 {
+font-size: clamp(32px, 5vw, 55px);
+font-weight: normal;
+line-height: 1.2;
+margin-bottom: 20px;
+}
+
+.intro {
+max-width: 720px;
+color: #75685A;
+margin-bottom: 45px;
+font-size: 17px;
+}
+
+.room-heading {
+font-size: 27px;
+font-weight: normal;
+margin-bottom: 15px;
+}
+
+.viewer {
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+padding: 15px;
+}
+
+model-viewer {
+width: 100%;
+height: 550px;
+background: #EAE2D3;
+}
+
+.viewer-note {
+color: #75685A;
+font-size: 13px;
+margin-top: 12px;
+}
+
+.objects {
+margin-top: 65px;
+padding: 40px;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+}
+
+.objects h2 {
+font-size: 30px;
+font-weight: normal;
+margin-bottom: 15px;
+}
+
+.objects > p {
+color: #75685A;
+margin-bottom: 25px;
+}
+
+.object-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+button {
+background: #F5F0E6;
+color: #493B30;
+border: 1px solid #B8A891;
+padding: 12px 20px;
+font-family: Georgia, serif;
+font-size: 15px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+button:hover {
+background: #899477;
+color: white;
+}
+
+.analysis {
+margin-top: 30px;
+padding: 30px;
+background: #F5F0E6;
+border-left: 4px solid #899477;
+min-height: 150px;
+}
+
+.analysis h2 {
+font-size: 23px;
+margin-bottom: 10px;
+}
+
+.analysis p {
+color: #75685A;
+}
+
+footer {
+margin-top: 80px;
+padding: 30px 8%;
+border-top: 1px solid #D8CBB7;
+color: #75685A;
+font-size: 13px;
+text-align: center;
+}
+
+@media (max-width: 600px) {
+main {
+padding: 40px 5%;
+}
+
+model-viewer {
+height: 380px;
+}
+
+.objects {
+padding: 25px 18px;
+}
+
+header {
+padding: 20px 5%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">INSIDE THE CHARACTER</a>
+<a class="back" href="index.html">← Вернуться в музей</a>
+</header>
+
+<main>
+
+<p class="author">
+АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»
+</p>
+
+<h1>Комната Евгения Онегина</h1>
+
+<p class="intro">
+Пространство молодого петербургского дворянина,
+в котором отражаются его привычки, образ жизни,
+стремление к комфорту и внутренняя отстранённость.
+Исследуйте предметы интерьера и попробуйте увидеть
+за ними особенности личности героя.
+</p>
+
+<h2 class="room-heading">Исследуйте пространство</h2>
+
+<div class="viewer">
+
+<model-viewer
+src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/onegin_room.glb"
+alt="Трёхмерная реконструкция комнаты Евгения Онегина"
+camera-controls
+auto-rotate
+auto-rotate-delay="3000"
+rotation-per-second="15deg"
+shadow-intensity="1"
+exposure="1"
+environment-image="neutral"
+loading="eager">
+</model-viewer>
+
+<p class="viewer-note">
+Используйте мышь или палец, чтобы вращать комнату.
+Приближайте и отдаляйте изображение.
+</p>
+
+</div>
+
+<section class="objects">
+
+<h2>Предметы и их значение</h2>
+
+<p>
+Выберите предмет, чтобы узнать, какую роль он
+может играть в психологическом портрете героя.
+</p>
+
+<div class="object-buttons">
+
+<button onclick="showObject('desk')">Письменный стол</button>
+<button onclick="showObject('mirror')">Зеркало</button>
+<button onclick="showObject('books')">Книги</button>
+<button onclick="showObject('sofa')">Диван</button>
+<button onclick="showObject('letters')">Письма</button>
+<button onclick="showObject('gloves')">Перчатки</button>
+
+</div>
+
+<div class="analysis" id="analysis">
+<h2>Начните исследование</h2>
+<p>
+Выберите предмет, чтобы изучить его символическое
+значение и связь с образом Евгения Онегина.
+</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ
+</footer>
+
+<script>
+function showObject(object) {
+
+const analysis = document.getElementById("analysis");
+
+const objects = {
+
+desk: {
+title: "Письменный стол",
+text: "Письменный стол символизирует интеллектуальную и повседневную сторону жизни Онегина. Он напоминает о его образованности и принадлежности к дворянской культуре. Однако наличие письменных принадлежностей само по себе не означает, что герой находит в занятиях глубокий смысл."
+},
+
+mirror: {
+title: "Зеркало",
+text: "Зеркало можно интерпретировать как символ внимания Онегина к собственной внешности и светскому образу. Герой тщательно следит за своим обликом, что подчёркивает значение внешнего впечатления в его жизни."
+},
+
+books: {
+title: "Книги",
+text: "Книги напоминают об образованности Онегина и его знакомстве с литературой и философскими идеями. При этом его отношение к знаниям неоднозначно: накопленные впечатления не избавляют его от скуки и внутренней неудовлетворённости."
+},
+
+sofa: {
+title: "Диван",
+text: "Диван символизирует комфорт и привычку к удобствам. Пространство отдыха позволяет представить повседневную жизнь человека, привыкшего к достатку и не испытывающего необходимости бороться за бытовое благополучие."
+},
+
+letters: {
+title: "Письма",
+text: "Письма можно связать с отношениями Онегина с окружающими и его личной жизнью. Особенно важную роль переписка играет в развитии отношений с Татьяной. Этот предмет позволяет исследовать тему чувств, общения и эмоциональной сдержанности героя."
+},
+
+gloves: {
+title: "Перчатки",
+text: "Перчатки ассоциируются со светскими правилами, модой и вниманием к внешнему виду. Они подчёркивают принадлежность Онегина к дворянскому обществу, в котором манеры и внешний облик имели большое значение."
+}
+
+};
+
+const selected = objects[object];
+
+analysis.innerHTML = `
+<h2>${selected.title}</h2>
+<p>${selected.text}</p>
+`;
+
+}
+</script>
+
+</body>
+</html>
