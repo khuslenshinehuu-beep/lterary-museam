@@ -628,12 +628,17 @@ tatianaText: "Залуу язгууртан бүсгүйн мөрөөдөмтг�
 
 function setLanguage(lang) {
 const dictionary = translations[lang];
-if (!dictionary) return;
+
+if (!dictionary) {
+console.log("Language not found:", lang);
+return;
+}
 
 document.documentElement.lang = lang;
 
 document.querySelectorAll("[data-i18n]").forEach(element => {
-const key = element.dataset.i18n;
+const key = element.getAttribute("data-i18n");
+
 if (dictionary[key]) {
 element.textContent = dictionary[key];
 }
