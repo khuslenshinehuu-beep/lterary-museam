@@ -46,6 +46,26 @@ text-decoration: none;
 font-size: 14px;
 }
 
+.languages {
+display: flex;
+gap: 8px;
+}
+
+.languages button {
+padding: 8px 13px;
+border: 1px solid #D8CBB7;
+background: transparent;
+color: #493B30;
+font-family: Georgia, serif;
+cursor: pointer;
+}
+
+.languages button.active {
+background: #899477;
+color: white;
+border-color: #899477;
+}
+
 main {
 max-width: 1200px;
 margin: auto;
@@ -188,23 +208,31 @@ padding: 20px 5%;
 
 <header>
 <a class="logo" href="index.html">INSIDE THE CHARACTER</a>
-<a class="back" href="index.html">← Вернуться в музей</a>
+<a class="back" href="index.html" data-i18n="back">← Вернуться в музей</a>
+
+<div class="languages">
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="mn">MN</button>
+</div>
 </header>
 
 <main>
 
-<p class="author">ФЁДОР ДОСТОЕВСКИЙ · «ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ»</p>
+<p class="author" data-i18n="author">
+ФЁДОР ДОСТОЕВСКИЙ · «ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ»
+</p>
 
-<h1>Комната Родиона Раскольникова</h1>
+<h1 data-i18n="title">Комната Родиона Раскольникова</h1>
 
-<p class="intro">
+<p class="intro" data-i18n="intro">
 Пространство, отражающее бедность, одиночество
 и внутреннее напряжение героя. Исследуйте комнату
 и попробуйте увидеть, как окружающая обстановка
 связана с его внутренним состоянием.
 </p>
 
-<h2 class="room-heading">Исследуйте пространство</h2>
+<h2 class="room-heading" data-i18n="roomHeading">Исследуйте пространство</h2>
 
 <div class="viewer">
 
@@ -222,7 +250,7 @@ interaction-prompt="auto"
 loading="eager">
 </model-viewer>
 
-<p class="viewer-note">
+<p class="viewer-note" data-i18n="viewerNote">
 Используйте мышь или палец, чтобы вращать комнату.
 Приближайте и отдаляйте изображение.
 </p>
@@ -231,27 +259,27 @@ loading="eager">
 
 <section class="objects">
 
-<h2>Предметы и их значение</h2>
+<h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
-<p>
+<p data-i18n="objectsIntro">
 Выберите предмет, чтобы узнать, какую роль он
 может играть в психологическом портрете героя.
 </p>
 
 <div class="object-buttons">
 
-<button onclick="showObject('sofa')">Старый диван</button>
-<button onclick="showObject('window')">Окно</button>
-<button onclick="showObject('table')">Стол</button>
-<button onclick="showObject('walls')">Стены и теснота</button>
+<button onclick="showObject('sofa')" data-i18n="sofa">Старый диван</button>
+<button onclick="showObject('window')" data-i18n="window">Окно</button>
+<button onclick="showObject('table')" data-i18n="table">Стол</button>
+<button onclick="showObject('walls')" data-i18n="walls">Стены и теснота</button>
 
 </div>
 
 <div class="analysis" id="analysis">
 
-<h2>Начните исследование</h2>
+<h2 data-i18n="startTitle">Начните исследование</h2>
 
-<p>
+<p data-i18n="startText">
 Выберите один из предметов выше.
 Его значение будет раскрыто в контексте
 характера и внутреннего мира Раскольникова.
@@ -263,47 +291,204 @@ loading="eager">
 
 </main>
 
-<footer>
+<footer data-i18n="footer">
 INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ
 </footer>
 
 <script>
-function showObject(object) {
+const translations = {
 
-const analysis = document.getElementById("analysis");
-
-const objects = {
-
+ru: {
+back: "← Вернуться в музей",
+author: "ФЁДОР ДОСТОЕВСКИЙ · «ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ»",
+title: "Комната Родиона Раскольникова",
+intro: "Пространство, отражающее бедность, одиночество и внутреннее напряжение героя. Исследуйте комнату и попробуйте увидеть, как окружающая обстановка связана с его внутренним состоянием.",
+roomHeading: "Исследуйте пространство",
+viewerNote: "Используйте мышь или палец, чтобы вращать комнату. Приближайте и отдаляйте изображение.",
+objectsTitle: "Предметы и их значение",
+objectsIntro: "Выберите предмет, чтобы узнать, какую роль он может играть в психологическом портрете героя.",
+sofa: "Старый диван",
+window: "Окно",
+table: "Стол",
+walls: "Стены и теснота",
+startTitle: "Начните исследование",
+startText: "Выберите один из предметов выше. Его значение будет раскрыто в контексте характера и внутреннего мира Раскольникова.",
+footer: "INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ",
+descriptions: {
 sofa: {
 title: "Старый диван",
 text: "В романе Раскольников спит на старом диване, который служит ему местом отдыха. Этот предмет подчёркивает бедность героя и скромность его быта. Диван становится частью замкнутого пространства, в котором проходит значительная часть его жизни."
 },
-
 window: {
 title: "Окно",
 text: "Окно можно рассматривать как символ границы между тесным личным пространством героя и внешним миром. Оно напоминает о существовании жизни за пределами комнаты, однако само по себе не избавляет Раскольникова от одиночества и внутренних противоречий."
 },
-
 table: {
 title: "Стол",
 text: "Стол можно интерпретировать как часть повседневного пространства героя. В сочетании с бедной обстановкой он подчёркивает ограниченность бытовых условий, в которых живёт Раскольников."
 },
-
 walls: {
 title: "Стены и теснота",
 text: "Комната Раскольникова описывается как очень маленькая, похожая на шкаф или каморку. Теснота пространства позволяет провести параллель с замкнутостью внутреннего мира героя, его одиночеством и психологическим напряжением."
 }
+}
+},
+
+en: {
+back: "← Return to the Museum",
+author: "FYODOR DOSTOEVSKY · CRIME AND PUNISHMENT",
+title: "Rodion Raskolnikov's Room",
+intro: "A space reflecting the character's poverty, isolation, and inner tension. Explore the room and consider how its surroundings relate to his emotional state.",
+roomHeading: "Explore the Space",
+viewerNote: "Use your mouse or finger to rotate the room. Zoom in and out to explore the interior.",
+objectsTitle: "Objects and Their Meaning",
+objectsIntro: "Select an object to discover the role it may play in the character's psychological portrait.",
+sofa: "Old Sofa",
+window: "Window",
+table: "Table",
+walls: "Walls and Confinement",
+startTitle: "Begin Your Exploration",
+startText: "Choose one of the objects above. Its meaning will be explored in the context of Raskolnikov's character and inner world.",
+footer: "INSIDE THE CHARACTER · SPACE AS A MIRROR OF THE SOUL",
+descriptions: {
+sofa: {
+title: "Old Sofa",
+text: "In the novel, Raskolnikov sleeps on an old sofa that serves as his place of rest. This object emphasizes the character's poverty and modest living conditions. The sofa becomes part of the confined space in which a large part of his life unfolds."
+},
+window: {
+title: "Window",
+text: "The window can be interpreted as a symbol of the boundary between the character's cramped personal space and the outside world. It reminds us that life exists beyond his room, but it does not, by itself, free Raskolnikov from loneliness or inner conflict."
+},
+table: {
+title: "Table",
+text: "The table can be interpreted as part of the character's everyday surroundings. Together with the modest interior, it emphasizes the limited living conditions in which Raskolnikov exists."
+},
+walls: {
+title: "Walls and Confinement",
+text: "Raskolnikov's room is described as very small, resembling a cupboard or a narrow little room. Its confined space invites a comparison with the character's inward isolation, loneliness, and psychological tension."
+}
+}
+},
+
+mn: {
+back: "← Музей рүү буцах",
+author: "ФЁДОР ДОСТОЕВСКИЙ · «ГЭМ ЗЭМ»",
+title: "Родион Раскольниковын өрөө",
+intro: "Баатрын ядуурал, ганцаардал болон дотоод сэтгэлийн түгшүүрийг илэрхийлсэн орон зай. Өрөөг судалж, хүрээлэн буй орчин нь түүний дотоод байдалтай хэрхэн холбогдож байгааг ажиглаарай.",
+roomHeading: "Орон зайг судлах",
+viewerNote: "Өрөөг эргүүлэхийн тулд хулгана эсвэл хуруугаа ашиглана уу. Томруулж, жижгэрүүлэн ажиглаарай.",
+objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
+objectsIntro: "Баатрын сэтгэл зүйн хөрөгт ямар үүрэгтэй байж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+sofa: "Хуучин буйдан",
+window: "Цонх",
+table: "Ширээ",
+walls: "Хана ба давчуу орон зай",
+startTitle: "Судалгаагаа эхлүүлээрэй",
+startText: "Дээрх эд зүйлсээс нэгийг сонгоно уу. Түүний утга учрыг Раскольниковын зан чанар болон дотоод ертөнцтэй холбон тайлбарлана.",
+footer: "INSIDE THE CHARACTER · СЭТГЭЛИЙН ТОЛЬ БОЛОХ ОРОН ЗАЙ",
+descriptions: {
+sofa: {
+title: "Хуучин буйдан",
+text: "Зохиолд Раскольников амрахдаа хуучин буйдан дээр унтдаг. Энэ эд зүйл нь баатрын ядуурал, амьдралын даруухан нөхцөлийг тодотгодог. Буйдан нь түүний амьдралын ихэнх хэсэг өнгөрдөг хаалттай орчны нэг хэсэг болдог."
+},
+window: {
+title: "Цонх",
+text: "Цонхыг баатрын давчуу хувийн орон зай болон гадаад ертөнцийн хоорондох заагийн бэлгэдэл гэж үзэж болно. Энэ нь өрөөний гадна амьдрал үргэлжилж байгааг сануулдаг ч Раскольниковыг ганцаардал, дотоод зөрчлөөс нь өөрөө салгаж чаддаггүй."
+},
+table: {
+title: "Ширээ",
+text: "Ширээг баатрын өдөр тутмын амьдрах орчны нэг хэсэг гэж тайлбарлаж болно. Даруухан тавилгатай хамт энэ нь Раскольниковын амьдарч буй хязгаарлагдмал ахуйн нөхцөлийг тодотгодог."
+},
+walls: {
+title: "Хана ба давчуу орон зай",
+text: "Раскольниковын өрөөг шүүгээ эсвэл жижиг тасалгаатай төстэй маш давчуу гэж дүрсэлдэг. Энэ орон зайн давчуу байдал нь баатрын дотоод хаалттай байдал, ганцаардал болон сэтгэл зүйн түгшүүртэй зүйрлэн ойлгох боломж олгодог."
+}
+}
+}
 
 };
 
-const selected = objects[object];
+let currentLanguage = "ru";
+let currentObject = null;
 
-analysis.innerHTML = `
-<h2>${selected.title}</h2>
-<p>${selected.text}</p>
-`;
+function showObject(object) {
+const selected = translations[currentLanguage].descriptions[object];
 
+if (!selected) return;
+
+currentObject = object;
+
+const analysis = document.getElementById("analysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h2");
+heading.textContent = selected.title;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = selected.text;
+
+analysis.append(heading, paragraph);
 }
+
+function setLanguage(lang) {
+if (!translations[lang]) return;
+
+currentLanguage = lang;
+document.documentElement.lang = lang;
+
+document.querySelectorAll("[data-i18n]").forEach(element => {
+const key = element.dataset.i18n;
+element.textContent = translations[lang][key];
+});
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.classList.toggle("active", button.dataset.lang === lang);
+});
+
+document.querySelector("model-viewer").alt =
+lang === "en"
+? "3D reconstruction of Rodion Raskolnikov's room"
+: lang === "mn"
+? "Родион Раскольниковын өрөөний 3D загвар"
+: "Трёхмерная реконструкция комнаты Родиона Раскольникова";
+
+try {
+localStorage.setItem("preferredLanguage", lang);
+} catch (error) {
+// The page still works without local storage.
+}
+
+if (currentObject) {
+showObject(currentObject);
+} else {
+const analysis = document.getElementById("analysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h2");
+heading.textContent = translations[lang].startTitle;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = translations[lang].startText;
+
+analysis.append(heading, paragraph);
+}
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+button.addEventListener("click", () => {
+setLanguage(button.dataset.lang);
+});
+});
+
+let savedLanguage = "ru";
+
+try {
+savedLanguage = localStorage.getItem("preferredLanguage") || "ru";
+} catch (error) {
+// Russian is the default language.
+}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
