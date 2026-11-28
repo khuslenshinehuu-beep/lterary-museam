@@ -1,0 +1,121 @@
+/* ОСНОВНАЯ ПАЛИТРА */
+:root {
+--cream: #F5F0E6;
+--paper: #EAE2D3;
+--brown: #493B30;
+--olive: #899477;
+--blue: #A8B9C4;
+--terracotta: #BD8067;
+--gold: #C5A66B;
+}
+
+/* ОБЩИЕ НАСТРОЙКИ */
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: var(--cream);
+color: var(--brown);
+font-family: Georgia, serif;
+}
+
+header {
+background: var(--cream);
+border-bottom: 1px solid #DED3C1;
+}
+
+main {
+background: var(--cream);
+}
+
+h1, h2, h3 {
+color: var(--brown);
+font-weight: normal;
+}
+
+h1 {
+line-height: 1.15;
+}
+
+p {
+color: #75685A;
+line-height: 1.8;
+}
+
+a {
+color: #788365;
+text-decoration: none;
+}
+
+a:hover {
+color: var(--terracotta);
+}
+
+/* КАРТОЧКИ КОМНАТ */
+.room {
+display: block;
+padding: 28px;
+margin: 20px 0;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+border-radius: 5px;
+color: var(--brown);
+transition: 0.25s ease;
+}
+
+.room:hover {
+background: #E2E8DA;
+border-color: var(--olive);
+transform: translateY(-3px);
+}
+
+.room span {
+color: var(--terracotta);
+letter-spacing: 2px;
+font-size: 12px;
+}
+
+/* РАЗДЕЛЫ */
+section {
+padding-top: 35px;
+padding-bottom: 35px;
+}
+
+/* 3D-КОМНАТА */
+.viewer {
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+border-radius: 5px;
+overflow: hidden;
+}
+
+model-viewer {
+background: #EAE2D3;
+}
+
+/* ПОДВАЛ */
+footer {
+background: #E8E0D2;
+color: #75685A;
+padding: 30px;
+text-align: center;
+border-top: 1px solid #D8CBB7;
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА */
+@media (max-width: 600px) {
+main {
+padding-left: 20px;
+padding-right: 20px;
+}
+
+.room {
+padding: 20px;
+}
+
+model-viewer {
+height: 420px;
+}
+}
