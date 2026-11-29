@@ -16,6 +16,10 @@ padding: 0;
 box-sizing: border-box;
 }
 
+html {
+scroll-behavior: smooth;
+}
+
 body {
 background: #F5F0E6;
 color: #493B30;
@@ -118,6 +122,21 @@ font-size: 13px;
 margin-top: 12px;
 }
 
+.analysis-link {
+display: inline-block;
+margin-top: 25px;
+padding: 12px 22px;
+background: #899477;
+color: white;
+text-decoration: none;
+font-size: 15px;
+transition: 0.2s;
+}
+
+.analysis-link:hover {
+background: #6F7C60;
+}
+
 .objects {
 margin-top: 65px;
 padding: 40px;
@@ -126,7 +145,8 @@ border: 1px solid #D8CBB7;
 }
 
 .objects h2,
-.analysis h2 {
+.analysis h2,
+.room-analysis h2 {
 font-size: 30px;
 font-weight: normal;
 margin-bottom: 15px;
@@ -154,7 +174,7 @@ cursor: pointer;
 transition: 0.2s;
 }
 
-button:hover {
+.object-buttons button:hover {
 background: #899477;
 color: white;
 }
@@ -173,6 +193,49 @@ font-size: 23px;
 
 .analysis p {
 color: #75685A;
+}
+
+.room-analysis {
+margin-top: 75px;
+padding-top: 45px;
+border-top: 1px solid #D8CBB7;
+}
+
+.room-analysis h2 {
+font-size: 32px;
+margin-bottom: 25px;
+}
+
+.room-analysis h3 {
+font-size: 21px;
+font-weight: normal;
+margin: 30px 0 10px;
+color: #6F7C60;
+}
+
+.room-analysis p {
+color: #75685A;
+margin-bottom: 16px;
+}
+
+.room-analysis blockquote {
+margin: 25px 0;
+padding: 20px 25px;
+background: #EAE2D3;
+border-left: 3px solid #899477;
+color: #493B30;
+font-style: italic;
+}
+
+.conclusion {
+margin-top: 35px;
+padding: 30px;
+background: #EAE2D3;
+border-left: 4px solid #899477;
+}
+
+.conclusion h3 {
+margin-top: 0;
 }
 
 footer {
@@ -200,6 +263,14 @@ padding: 25px 18px;
 header {
 padding: 20px 5%;
 }
+
+.room-analysis h2 {
+font-size: 27px;
+}
+
+.analysis {
+padding: 22px;
+}
 }
 </style>
 </head>
@@ -226,13 +297,15 @@ padding: 20px 5%;
 <h1 data-i18n="title">Комната Родиона Раскольникова</h1>
 
 <p class="intro" data-i18n="intro">
-Пространство, отражающее бедность, одиночество
-и внутреннее напряжение героя. Исследуйте комнату
-и попробуйте увидеть, как окружающая обстановка
-связана с его внутренним состоянием.
+Крошечная комната Раскольникова отражает его бедность,
+одиночество и внутреннее напряжение. Её теснота и
+унылая обстановка становятся не просто бытовыми
+деталями, а важной частью психологического портрета героя.
 </p>
 
-<h2 class="room-heading" data-i18n="roomHeading">Исследуйте пространство</h2>
+<h2 class="room-heading" data-i18n="roomHeading">
+Исследуйте пространство
+</h2>
 
 <div class="viewer">
 
@@ -257,21 +330,44 @@ loading="eager">
 
 </div>
 
+<a href="#roomAnalysis" class="analysis-link" data-i18n="analysisLink">
+Описание комнаты
+</a>
+
 <section class="objects">
 
 <h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
 <p data-i18n="objectsIntro">
-Выберите предмет, чтобы узнать, какую роль он
-может играть в психологическом портрете героя.
+Выберите предмет, чтобы узнать, как он связан
+с жизнью и внутренним состоянием Раскольникова.
 </p>
 
 <div class="object-buttons">
 
-<button onclick="showObject('sofa')" data-i18n="sofa">Старый диван</button>
-<button onclick="showObject('window')" data-i18n="window">Окно</button>
-<button onclick="showObject('table')" data-i18n="table">Стол</button>
-<button onclick="showObject('walls')" data-i18n="walls">Стены и теснота</button>
+<button type="button" onclick="showObject('sofa')" data-i18n="sofa">
+Софа
+</button>
+
+<button type="button" onclick="showObject('chairs')" data-i18n="chairs">
+Три старых стула
+</button>
+
+<button type="button" onclick="showObject('desk')" data-i18n="desk">
+Письменный стол
+</button>
+
+<button type="button" onclick="showObject('smallTable')" data-i18n="smallTable">
+Маленький столик
+</button>
+
+<button type="button" onclick="showObject('window')" data-i18n="window">
+Окно
+</button>
+
+<button type="button" onclick="showObject('walls')" data-i18n="walls">
+Жёлтые стены
+</button>
 
 </div>
 
@@ -289,6 +385,81 @@ loading="eager">
 
 </section>
 
+<section class="room-analysis" id="roomAnalysis">
+
+<h2 data-i18n="fullTitle">Психологический анализ пространства</h2>
+
+<p data-i18n="fullIntro">
+В романе Ф. М. Достоевского комната Раскольникова —
+это не просто место его проживания. Её устройство,
+цвета и предметы помогают раскрыть состояние героя.
+</p>
+
+<h3 data-i18n="sizeTitle">1. Теснота и замкнутость</h3>
+
+<p data-i18n="sizeText">
+Автор описывает комнату как «крошечную клетушку,
+шагов в шесть длиной». Она находится под самой крышей,
+имеет низкий потолок и напоминает шкаф или каморку.
+Такое пространство создаёт ощущение изоляции и давления.
+</p>
+
+<blockquote data-i18n="sizeQuote">
+«А знаешь ли, Соня, что низкие потолки и тесные комнаты
+душу и ум теснят! О, как ненавидел я эту конуру!»
+</blockquote>
+
+<p data-i18n="sizeExtra">
+Эти слова особенно важны: сам Раскольников связывает
+тесноту комнаты с угнетённым состоянием своего сознания.
+Пространство становится отражением его внутреннего кризиса.
+</p>
+
+<h3 data-i18n="colorTitle">2. Символика жёлтого цвета</h3>
+
+<p data-i18n="colorText">
+Грязно-жёлтые, местами отставшие обои создают впечатление
+запущенности и уныния. В контексте романа этот цвет можно
+связать с болезненностью, бедностью и душевным неблагополучием.
+Это не единственное значение жёлтого цвета, а одна из
+возможных интерпретаций художественной детали.
+</p>
+
+<h3 data-i18n="furnitureTitle">3. Мебель и быт героя</h3>
+
+<p data-i18n="furnitureText">
+Старая софа служит Раскольникову постелью, рядом находятся
+три старых стула и столы. Скромная и изношенная обстановка
+подчёркивает его материальные трудности. Пыльные книги
+и тетради напоминают об интеллектуальной жизни героя,
+которая продолжается даже в условиях бедности.
+</p>
+
+<h3 data-i18n="windowTitle">4. Окно и внешний мир</h3>
+
+<p data-i18n="windowText">
+Окно выходит в унылый двор. Оно связывает комнату
+с внешним миром, но не создаёт ощущения свободы.
+Напротив, вид за окном усиливает впечатление однообразия
+и замкнутости окружающей среды.
+</p>
+
+<div class="conclusion">
+<h3 data-i18n="conclusionTitle">Вывод</h3>
+
+<p data-i18n="conclusionText">
+Комната Раскольникова становится пространственным
+отражением его внутреннего состояния. Теснота,
+низкий потолок, грязно-жёлтые обои и бедная мебель
+передают атмосферу одиночества и психологического
+напряжения. Однако интерьер не объясняет характер
+героя полностью, а помогает глубже понять его
+переживания и внутренний конфликт.
+</p>
+</div>
+
+</section>
+
 </main>
 
 <footer data-i18n="footer">
@@ -302,34 +473,60 @@ ru: {
 back: "← Вернуться в музей",
 author: "ФЁДОР ДОСТОЕВСКИЙ · «ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ»",
 title: "Комната Родиона Раскольникова",
-intro: "Пространство, отражающее бедность, одиночество и внутреннее напряжение героя. Исследуйте комнату и попробуйте увидеть, как окружающая обстановка связана с его внутренним состоянием.",
+intro: "Крошечная комната Раскольникова отражает его бедность, одиночество и внутреннее напряжение. Её теснота и унылая обстановка становятся не просто бытовыми деталями, а важной частью психологического портрета героя.",
 roomHeading: "Исследуйте пространство",
 viewerNote: "Используйте мышь или палец, чтобы вращать комнату. Приближайте и отдаляйте изображение.",
+analysisLink: "Описание комнаты",
 objectsTitle: "Предметы и их значение",
-objectsIntro: "Выберите предмет, чтобы узнать, какую роль он может играть в психологическом портрете героя.",
-sofa: "Старый диван",
+objectsIntro: "Выберите предмет, чтобы узнать, как он связан с жизнью и внутренним состоянием Раскольникова.",
+sofa: "Софа",
+chairs: "Три старых стула",
+desk: "Письменный стол",
+smallTable: "Маленький столик",
 window: "Окно",
-table: "Стол",
-walls: "Стены и теснота",
+walls: "Жёлтые стены",
 startTitle: "Начните исследование",
 startText: "Выберите один из предметов выше. Его значение будет раскрыто в контексте характера и внутреннего мира Раскольникова.",
+fullTitle: "Психологический анализ пространства",
+fullIntro: "В романе Ф. М. Достоевского комната Раскольникова — это не просто место его проживания. Её устройство, цвета и предметы помогают раскрыть состояние героя.",
+sizeTitle: "1. Теснота и замкнутость",
+sizeText: "Автор описывает комнату как «крошечную клетушку, шагов в шесть длиной». Она находится под самой крышей, имеет низкий потолок и напоминает шкаф или каморку. Такое пространство создаёт ощущение изоляции и давления.",
+sizeQuote: "«А знаешь ли, Соня, что низкие потолки и тесные комнаты душу и ум теснят! О, как ненавидел я эту конуру!»",
+sizeExtra: "Эти слова особенно важны: сам Раскольников связывает тесноту комнаты с угнетённым состоянием своего сознания. Пространство становится отражением его внутреннего кризиса.",
+colorTitle: "2. Символика жёлтого цвета",
+colorText: "Грязно-жёлтые, местами отставшие обои создают впечатление запущенности и уныния. В контексте романа этот цвет можно связать с болезненностью, бедностью и душевным неблагополучием. Это не единственное значение жёлтого цвета, а одна из возможных интерпретаций художественной детали.",
+furnitureTitle: "3. Мебель и быт героя",
+furnitureText: "Старая софа служит Раскольникову постелью, рядом находятся три старых стула и столы. Скромная и изношенная обстановка подчёркивает его материальные трудности. Пыльные книги и тетради напоминают об интеллектуальной жизни героя, которая продолжается даже в условиях бедности.",
+windowTitle: "4. Окно и внешний мир",
+windowText: "Окно выходит в унылый двор. Оно связывает комнату с внешним миром, но не создаёт ощущения свободы. Напротив, вид за окном усиливает впечатление однообразия и замкнутости окружающей среды.",
+conclusionTitle: "Вывод",
+conclusionText: "Комната Раскольникова становится пространственным отражением его внутреннего состояния. Теснота, низкий потолок, грязно-жёлтые обои и бедная мебель передают атмосферу одиночества и психологического напряжения. Однако интерьер не объясняет характер героя полностью, а помогает глубже понять его переживания и внутренний конфликт.",
 footer: "INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ",
+
 descriptions: {
 sofa: {
-title: "Старый диван",
-text: "В романе Раскольников спит на старом диване, который служит ему местом отдыха. Этот предмет подчёркивает бедность героя и скромность его быта. Диван становится частью замкнутого пространства, в котором проходит значительная часть его жизни."
+title: "Софа",
+text: "Большая неуклюжая софа служит Раскольникову постелью. Он спит на ней, укрываясь старым пальто. Этот предмет подчёркивает бедность героя и показывает, насколько скромны его бытовые условия."
+},
+chairs: {
+title: "Три старых стула",
+text: "Три старых, не совсем исправных стула дополняют бедную обстановку комнаты. Их изношенность подчёркивает отсутствие у Раскольникова средств на комфорт и обновление своего жилья."
+},
+desk: {
+title: "Письменный стол",
+text: "На столе находятся пыльные книги и тетради. Они напоминают об образовании и интеллектуальной жизни Раскольникова. Даже в бедной и неуютной комнате сохраняется пространство для размышлений."
+},
+smallTable: {
+title: "Маленький столик",
+text: "Небольшой столик — одна из деталей скромного интерьера. Вместе с остальной мебелью он помогает представить тесный и небогатый быт героя."
 },
 window: {
 title: "Окно",
-text: "Окно можно рассматривать как символ границы между тесным личным пространством героя и внешним миром. Оно напоминает о существовании жизни за пределами комнаты, однако само по себе не избавляет Раскольникова от одиночества и внутренних противоречий."
-},
-table: {
-title: "Стол",
-text: "Стол можно интерпретировать как часть повседневного пространства героя. В сочетании с бедной обстановкой он подчёркивает ограниченность бытовых условий, в которых живёт Раскольников."
+text: "Окно выходит в унылый двор. Оно обозначает границу между тесной комнатой и внешним миром, но окружающий вид не приносит ощущения свободы или перемен."
 },
 walls: {
-title: "Стены и теснота",
-text: "Комната Раскольникова описывается как очень маленькая, похожая на шкаф или каморку. Теснота пространства позволяет провести параллель с замкнутостью внутреннего мира героя, его одиночеством и психологическим напряжением."
+title: "Жёлтые стены",
+text: "Грязно-жёлтые обои, местами отставшие от стен, создают ощущение запущенности. Их цвет можно интерпретировать как символ уныния, болезненности и внутреннего неблагополучия героя."
 }
 }
 },
@@ -338,34 +535,60 @@ en: {
 back: "← Return to the Museum",
 author: "FYODOR DOSTOEVSKY · CRIME AND PUNISHMENT",
 title: "Rodion Raskolnikov's Room",
-intro: "A space reflecting the character's poverty, isolation, and inner tension. Explore the room and consider how its surroundings relate to his emotional state.",
+intro: "Raskolnikov's tiny room reflects his poverty, loneliness, and inner tension. Its cramped and gloomy atmosphere is more than a simple detail of everyday life: it becomes an important part of the character's psychological portrait.",
 roomHeading: "Explore the Space",
 viewerNote: "Use your mouse or finger to rotate the room. Zoom in and out to explore the interior.",
+analysisLink: "Room Description",
 objectsTitle: "Objects and Their Meaning",
-objectsIntro: "Select an object to discover the role it may play in the character's psychological portrait.",
-sofa: "Old Sofa",
+objectsIntro: "Select an object to discover how it relates to Raskolnikov's life and inner state.",
+sofa: "Sofa",
+chairs: "Three Old Chairs",
+desk: "Writing Desk",
+smallTable: "Small Table",
 window: "Window",
-table: "Table",
-walls: "Walls and Confinement",
+walls: "Yellow Walls",
 startTitle: "Begin Your Exploration",
 startText: "Choose one of the objects above. Its meaning will be explored in the context of Raskolnikov's character and inner world.",
+fullTitle: "Psychological Analysis of the Space",
+fullIntro: "In Fyodor Dostoevsky's novel, Raskolnikov's room is more than just a place to live. Its layout, colors, and objects help reveal the character's inner state.",
+sizeTitle: "1. Confinement and Isolation",
+sizeText: "The author describes the room as a tiny space, about six steps long. It is located under the roof, has a low ceiling, and resembles a cupboard or a narrow little room. Such surroundings create a feeling of isolation and pressure.",
+sizeQuote: "\"Do you know, Sonya, that low ceilings and cramped rooms cramp the soul and the mind! Oh, how I hated that little room!\"",
+sizeExtra: "These words are especially important: Raskolnikov himself connects the cramped room with the oppressive state of his mind. The space becomes a reflection of his inner crisis.",
+colorTitle: "2. The Symbolism of Yellow",
+colorText: "The dirty yellow wallpaper, peeling in places, creates an impression of neglect and gloom. In the context of the novel, this color can be associated with illness, poverty, and emotional distress. This is one possible interpretation of the artistic detail, rather than its only meaning.",
+furnitureTitle: "3. Furniture and Everyday Life",
+furnitureText: "The old sofa serves as Raskolnikov's bed, while three old chairs and tables complete the interior. The modest and worn furniture emphasizes his financial difficulties. Dusty books and notebooks remind us of the character's intellectual life, which continues despite his poverty.",
+windowTitle: "4. The Window and the Outside World",
+windowText: "The window overlooks a gloomy courtyard. It connects the room with the outside world, but does not create a sense of freedom. Instead, the view reinforces the feeling of monotony and confinement.",
+conclusionTitle: "Conclusion",
+conclusionText: "Raskolnikov's room becomes a spatial reflection of his inner state. Its cramped dimensions, low ceiling, dirty yellow wallpaper, and poor furniture convey an atmosphere of loneliness and psychological tension. However, the interior does not fully explain the character; it helps us understand his experiences and inner conflict more deeply.",
 footer: "INSIDE THE CHARACTER · SPACE AS A MIRROR OF THE SOUL",
+
 descriptions: {
 sofa: {
-title: "Old Sofa",
-text: "In the novel, Raskolnikov sleeps on an old sofa that serves as his place of rest. This object emphasizes the character's poverty and modest living conditions. The sofa becomes part of the confined space in which a large part of his life unfolds."
+title: "Sofa",
+text: "The large, awkward sofa serves as Raskolnikov's bed. He sleeps on it, covering himself with an old coat. This object emphasizes his poverty and shows how modest his living conditions are."
+},
+chairs: {
+title: "Three Old Chairs",
+text: "Three old, partly broken chairs add to the poor condition of the room. Their worn appearance emphasizes Raskolnikov's lack of money to improve or renew his surroundings."
+},
+desk: {
+title: "Writing Desk",
+text: "Dusty books and notebooks lie on the desk. They remind us of Raskolnikov's education and intellectual life. Even in a poor and uncomfortable room, there is still space for thought."
+},
+smallTable: {
+title: "Small Table",
+text: "The small table is one of the details of the modest interior. Together with the other furniture, it helps us imagine the cramped and limited everyday life of the character."
 },
 window: {
 title: "Window",
-text: "The window can be interpreted as a symbol of the boundary between the character's cramped personal space and the outside world. It reminds us that life exists beyond his room, but it does not, by itself, free Raskolnikov from loneliness or inner conflict."
-},
-table: {
-title: "Table",
-text: "The table can be interpreted as part of the character's everyday surroundings. Together with the modest interior, it emphasizes the limited living conditions in which Raskolnikov exists."
+text: "The window overlooks a gloomy courtyard. It marks the boundary between the cramped room and the outside world, but the view offers no sense of freedom or change."
 },
 walls: {
-title: "Walls and Confinement",
-text: "Raskolnikov's room is described as very small, resembling a cupboard or a narrow little room. Its confined space invites a comparison with the character's inward isolation, loneliness, and psychological tension."
+title: "Yellow Walls",
+text: "The dirty yellow wallpaper, peeling in places, creates an impression of neglect. Its color can be interpreted as a symbol of gloom, illness, and the character's inner distress."
 }
 }
 },
@@ -374,34 +597,60 @@ mn: {
 back: "← Музей рүү буцах",
 author: "ФЁДОР ДОСТОЕВСКИЙ · «ГЭМ ЗЭМ»",
 title: "Родион Раскольниковын өрөө",
-intro: "Баатрын ядуурал, ганцаардал болон дотоод сэтгэлийн түгшүүрийг илэрхийлсэн орон зай. Өрөөг судалж, хүрээлэн буй орчин нь түүний дотоод байдалтай хэрхэн холбогдож байгааг ажиглаарай.",
+intro: "Раскольниковын жижигхэн өрөө нь түүний ядуурал, ганцаардал болон дотоод түгшүүрийг илэрхийлдэг. Давчуу, гунигтай орчин нь энгийн ахуйн дүрслэлээс илүүтэйгээр баатрын сэтгэл зүйн хөргийн чухал хэсэг болдог.",
 roomHeading: "Орон зайг судлах",
 viewerNote: "Өрөөг эргүүлэхийн тулд хулгана эсвэл хуруугаа ашиглана уу. Томруулж, жижгэрүүлэн ажиглаарай.",
+analysisLink: "Өрөөний тайлбар",
 objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
-objectsIntro: "Баатрын сэтгэл зүйн хөрөгт ямар үүрэгтэй байж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+objectsIntro: "Раскольниковын амьдрал болон дотоод байдалтай хэрхэн холбогдож байгааг мэдэхийн тулд эд зүйлсээс сонгоно уу.",
 sofa: "Хуучин буйдан",
+chairs: "Гурван хуучин сандал",
+desk: "Бичгийн ширээ",
+smallTable: "Жижиг ширээ",
 window: "Цонх",
-table: "Ширээ",
-walls: "Хана ба давчуу орон зай",
+walls: "Шар хана",
 startTitle: "Судалгаагаа эхлүүлээрэй",
 startText: "Дээрх эд зүйлсээс нэгийг сонгоно уу. Түүний утга учрыг Раскольниковын зан чанар болон дотоод ертөнцтэй холбон тайлбарлана.",
+fullTitle: "Орон зайн сэтгэл зүйн шинжилгээ",
+fullIntro: "Фёдор Достоевскийн зохиолд Раскольниковын өрөө нь зөвхөн амьдрах газар биш юм. Түүний зохион байгуулалт, өнгө болон эд зүйлс нь баатрын дотоод байдлыг илэрхийлэхэд тусалдаг.",
+sizeTitle: "1. Давчуу байдал ба тусгаарлагдмал орчин",
+sizeText: "Зохиолч өрөөг зургаан алхам орчим урттай жижигхэн тасалгаа гэж дүрсэлдэг. Энэ өрөө дээврийн доор байрладаг бөгөөд намхан таазтай, шүүгээ эсвэл жижиг тасалгааг санагдуулдаг. Ийм орчин нь тусгаарлагдсан, дарамттай мэдрэмж төрүүлдэг.",
+sizeQuote: "«Соня, намхан тааз, давчуу өрөө сэтгэл ба оюуныг давчдуулдаг гэдгийг чи мэдэх үү! Би тэр өрөөг ямар их үзэн яддаг байсан гээч!»",
+sizeExtra: "Эдгээр үг онцгой ач холбогдолтой. Раскольников өөрөө өрөөний давчуу байдлыг сэтгэлийн дарамттайгаа холбон тайлбарладаг. Ийнхүү орон зай нь түүний дотоод хямралын тусгал болдог.",
+colorTitle: "2. Шар өнгөний бэлгэдэл",
+colorText: "Бохир шар өнгийн, зарим хэсгээрээ хууларсан ханын цаас нь орхигдсон, гунигтай байдлыг төрүүлдэг. Зохиолын хүрээнд энэ өнгийг өвчин эмгэг, ядуурал болон сэтгэлийн тавгүй байдалтай холбон тайлбарлаж болно. Энэ нь уран сайхны дүрслэлийн боломжит нэг тайлбар юм.",
+furnitureTitle: "3. Тавилга ба өдөр тутмын амьдрал",
+furnitureText: "Хуучин буйдан нь Раскольниковын ор болдог бөгөөд гурван хуучин сандал, ширээнүүд өрөөний тавилгыг бүрдүүлдэг. Даруухан, элэгдсэн тавилга нь түүний санхүүгийн бэрхшээлийг тодотгодог. Тоосонд дарагдсан ном, дэвтрүүд нь ядуу нөхцөлд ч үргэлжилж буй оюуны амьдралыг сануулдаг.",
+windowTitle: "4. Цонх ба гадаад ертөнц",
+windowText: "Цонхоор гунигтай хашаа харагддаг. Энэ нь өрөөг гадаад ертөнцтэй холбодог ч эрх чөлөөний мэдрэмж төрүүлдэггүй. Харин ч цонхны цаадах дүр зураг нэгэн хэвийн, хаалттай орчны сэтгэгдлийг нэмэгдүүлдэг.",
+conclusionTitle: "Дүгнэлт",
+conclusionText: "Раскольниковын өрөө нь түүний дотоод байдлын орон зайн тусгал болдог. Давчуу хэмжээ, намхан тааз, бохир шар ханын цаас, ядуу тавилга нь ганцаардал болон сэтгэл зүйн дарамтын уур амьсгалыг илэрхийлдэг. Гэхдээ өрөөний дүрслэл нь баатрын зан чанарыг бүхэлд нь тайлбарлахгүй, харин түүний шаналал болон дотоод зөрчлийг илүү гүн ойлгоход тусалдаг.",
 footer: "INSIDE THE CHARACTER · СЭТГЭЛИЙН ТОЛЬ БОЛОХ ОРОН ЗАЙ",
+
 descriptions: {
 sofa: {
 title: "Хуучин буйдан",
-text: "Зохиолд Раскольников амрахдаа хуучин буйдан дээр унтдаг. Энэ эд зүйл нь баатрын ядуурал, амьдралын даруухан нөхцөлийг тодотгодог. Буйдан нь түүний амьдралын ихэнх хэсэг өнгөрдөг хаалттай орчны нэг хэсэг болдог."
+text: "Том, эв хавгүй хуучин буйдан нь Раскольниковын ор болдог. Тэрээр хуучин пальтогоор хучиж унтдаг. Энэ эд зүйл нь түүний ядуурал болон амьдралын даруухан нөхцөлийг тодотгодог."
+},
+chairs: {
+title: "Гурван хуучин сандал",
+text: "Хуучин, бүрэн бүтэн биш гурван сандал нь өрөөний ядуу байдлыг улам тодотгодог. Эдгээр нь Раскольников орчноо шинэчлэх, тохижуулах боломжгүй байсныг харуулдаг."
+},
+desk: {
+title: "Бичгийн ширээ",
+text: "Ширээн дээр тоосонд дарагдсан ном, дэвтрүүд байдаг. Эдгээр нь Раскольниковын боловсрол болон оюуны амьдралыг сануулдаг. Ядуу, тухгүй өрөөнд ч бодох, эргэцүүлэх орон зай хэвээр байна."
+},
+smallTable: {
+title: "Жижиг ширээ",
+text: "Жижиг ширээ нь даруухан интерьерийн нэг хэсэг юм. Бусад тавилгатайгаа нийлж баатрын давчуу, хязгаарлагдмал амьдралын нөхцөлийг харуулдаг."
 },
 window: {
 title: "Цонх",
-text: "Цонхыг баатрын давчуу хувийн орон зай болон гадаад ертөнцийн хоорондох заагийн бэлгэдэл гэж үзэж болно. Энэ нь өрөөний гадна амьдрал үргэлжилж байгааг сануулдаг ч Раскольниковыг ганцаардал, дотоод зөрчлөөс нь өөрөө салгаж чаддаггүй."
-},
-table: {
-title: "Ширээ",
-text: "Ширээг баатрын өдөр тутмын амьдрах орчны нэг хэсэг гэж тайлбарлаж болно. Даруухан тавилгатай хамт энэ нь Раскольниковын амьдарч буй хязгаарлагдмал ахуйн нөхцөлийг тодотгодог."
+text: "Цонхоор гунигтай хашаа харагддаг. Энэ нь давчуу өрөө болон гадаад ертөнцийн хоорондох зааг боловч эрх чөлөө, өөрчлөлтийн мэдрэмж төрүүлдэггүй."
 },
 walls: {
-title: "Хана ба давчуу орон зай",
-text: "Раскольниковын өрөөг шүүгээ эсвэл жижиг тасалгаатай төстэй маш давчуу гэж дүрсэлдэг. Энэ орон зайн давчуу байдал нь баатрын дотоод хаалттай байдал, ганцаардал болон сэтгэл зүйн түгшүүртэй зүйрлэн ойлгох боломж олгодог."
+title: "Шар хана",
+text: "Бохир шар өнгийн, зарим хэсгээрээ хууларсан ханын цаас нь орхигдсон байдлыг илэрхийлдэг. Энэ өнгийг гуниг, өвчин эмгэг болон баатрын дотоод тавгүй байдалтай холбон тайлбарлаж болно."
 }
 }
 }
@@ -438,7 +687,11 @@ document.documentElement.lang = lang;
 
 document.querySelectorAll("[data-i18n]").forEach(element => {
 const key = element.dataset.i18n;
-element.textContent = translations[lang][key];
+const translatedText = translations[lang][key];
+
+if (translatedText !== undefined) {
+element.textContent = translatedText;
+}
 });
 
 document.querySelectorAll("[data-lang]").forEach(button => {
