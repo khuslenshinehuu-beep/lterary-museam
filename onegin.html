@@ -16,6 +16,10 @@ padding: 0;
 box-sizing: border-box;
 }
 
+html {
+scroll-behavior: smooth;
+}
+
 body {
 background: #F5F0E6;
 color: #493B30;
@@ -87,10 +91,25 @@ margin-bottom: 20px;
 }
 
 .intro {
-max-width: 720px;
+max-width: 760px;
 color: #75685A;
-margin-bottom: 45px;
+margin-bottom: 22px;
 font-size: 17px;
+}
+
+.description-button {
+display: inline-block;
+margin-bottom: 50px;
+padding: 12px 22px;
+background: #899477;
+color: white;
+text-decoration: none;
+border: 1px solid #899477;
+transition: 0.2s;
+}
+
+.description-button:hover {
+background: #6F7D60;
 }
 
 .room-heading {
@@ -168,10 +187,62 @@ min-height: 150px;
 .analysis h2 {
 font-size: 23px;
 margin-bottom: 10px;
+font-weight: normal;
 }
 
 .analysis p {
 color: #75685A;
+}
+
+.room-analysis {
+margin-top: 75px;
+padding: 40px;
+background: #EAE2D3;
+border: 1px solid #D8CBB7;
+scroll-margin-top: 25px;
+}
+
+.room-analysis h2 {
+font-size: 30px;
+font-weight: normal;
+margin-bottom: 20px;
+}
+
+.room-analysis h3 {
+font-size: 22px;
+font-weight: normal;
+margin: 30px 0 12px;
+}
+
+.room-analysis p {
+color: #75685A;
+margin-bottom: 16px;
+}
+
+.room-analysis ul {
+padding-left: 25px;
+color: #75685A;
+}
+
+.room-analysis li {
+margin-bottom: 13px;
+}
+
+.room-analysis blockquote {
+margin: 25px 0;
+padding: 20px 25px;
+border-left: 3px solid #899477;
+background: #F5F0E6;
+color: #493B30;
+font-style: italic;
+white-space: pre-line;
+}
+
+.conclusion {
+margin-top: 30px;
+padding-top: 22px;
+border-top: 1px solid #D8CBB7;
+color: #493B30 !important;
 }
 
 footer {
@@ -192,7 +263,8 @@ model-viewer {
 height: 380px;
 }
 
-.objects {
+.objects,
+.room-analysis {
 padding: 25px 18px;
 }
 
@@ -225,14 +297,21 @@ padding: 20px 5%;
 <h1 data-i18n="title">Комната Евгения Онегина</h1>
 
 <p class="intro" data-i18n="intro">
-Пространство молодого петербургского дворянина,
-в котором отражаются его привычки, образ жизни,
-стремление к комфорту и внутренняя отстранённость.
-Исследуйте предметы интерьера и попробуйте увидеть
-за ними особенности личности героя.
+Комната Евгения Онегина — это пространство молодого
+петербургского дворянина, в котором отражаются его
+привычка к роскоши, внимание к внешности и отстранённость
+от окружающего мира. За изысканной обстановкой скрывается
+не только светский образ жизни, но и внутренняя скука
+героя.
 </p>
 
-<h2 class="room-heading" data-i18n="roomHeading">Исследуйте пространство</h2>
+<a href="#roomAnalysis" class="description-button" data-i18n="descriptionButton">
+Описание комнаты
+</a>
+
+<h2 class="room-heading" data-i18n="roomHeading">
+Исследуйте пространство
+</h2>
 
 <div class="viewer">
 
@@ -261,28 +340,139 @@ loading="eager">
 <h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
 <p data-i18n="objectsIntro">
-Выберите предмет, чтобы узнать, какую роль он
-может играть в психологическом портрете героя.
+Выберите предмет, чтобы узнать, что он может рассказать
+о привычках, образе жизни и характере Онегина.
 </p>
 
 <div class="object-buttons">
 
 <button onclick="showObject('desk')" data-i18n="desk">Письменный стол</button>
 <button onclick="showObject('mirror')" data-i18n="mirror">Зеркало</button>
-<button onclick="showObject('books')" data-i18n="books">Книги</button>
-<button onclick="showObject('sofa')" data-i18n="sofa">Диван</button>
-<button onclick="showObject('letters')" data-i18n="letters">Письма</button>
+<button onclick="showObject('perfume')" data-i18n="perfume">Духи и одеколон</button>
+<button onclick="showObject('porcelain')" data-i18n="porcelain">Фарфор и бронза</button>
+<button onclick="showObject('amber')" data-i18n="amber">Янтарная трубка</button>
+<button onclick="showObject('grooming')" data-i18n="grooming">Предметы туалета</button>
 <button onclick="showObject('gloves')" data-i18n="gloves">Перчатки</button>
+<button onclick="showObject('window')" data-i18n="window">Окно</button>
 
 </div>
 
-<div class="analysis" id="analysis">
+<div class="analysis" id="objectAnalysis">
 <h2 data-i18n="startTitle">Начните исследование</h2>
 <p data-i18n="startText">
 Выберите предмет, чтобы изучить его символическое
 значение и связь с образом Евгения Онегина.
 </p>
 </div>
+
+</section>
+
+<section class="room-analysis" id="roomAnalysis">
+
+<h2 data-i18n="analysisTitle">Описание комнаты</h2>
+
+<p data-i18n="analysisIntro">
+Комната Евгения Онегина отражает образ жизни молодого
+дворянина, привыкшего к комфорту, моде и дорогим вещам.
+Её обстановка говорит о достатке, воспитании и стремлении
+соответствовать светским представлениям об элегантности.
+Однако за внешней привлекательностью интерьера постепенно
+обнаруживается другая сторона личности героя.
+</p>
+
+<blockquote data-i18n="quoteOne">
+«Всё, чем для прихоти обильной
+Торгует Лондон щепетильный
+И по Балтическим волнам
+За лес и сало возит нам...»
+</blockquote>
+
+<p data-i18n="luxuryText">
+Пушкин подчёркивает, что кабинет Онегина наполнен
+предметами, связанными с европейской торговлей и модой.
+В интерьере присутствуют дорогие вещи, привезённые из-за
+границы, изысканные материалы и предметы роскоши.
+Это подчёркивает материальное благополучие героя и его
+принадлежность к высшему светскому обществу.
+</p>
+
+<h3 data-i18n="characterTitle">Что говорит о характере героя</h3>
+
+<ul>
+<li data-i18n="appearanceText">
+<strong>Внимание к внешности и светским правилам.</strong>
+Зеркало, перчатки, духи, гребёнки и другие предметы туалета
+показывают, насколько важную роль в жизни Онегина играют
+уход за собой, мода и внешний образ.
+</li>
+
+<li data-i18n="comfortText">
+<strong>Привычка к роскоши и комфорту.</strong>
+Фарфор, бронза, янтарные изделия и дорогая мебель
+подчёркивают обеспеченность героя. Онегин с юности
+окружён вещами, которые делают его повседневную жизнь
+удобной и изысканной.
+</li>
+
+<li data-i18n="emptinessText">
+<strong>Внутренняя скука и неудовлетворённость.</strong>
+Несмотря на достаток, развлечения и внимание общества,
+Онегин постепенно теряет интерес к привычному образу жизни.
+Его внешнее благополучие не становится источником
+настоящего удовлетворения. За красивой обстановкой
+можно увидеть эмоциональную отстранённость и ощущение
+внутренней пустоты.
+</li>
+
+<li data-i18n="windowText">
+<strong>Окно как граница между внутренним и внешним миром.</strong>
+Окно можно рассматривать как символ связи героя
+с окружающей жизнью. Онегин находится в центре светского
+общества, но при этом нередко ощущает себя отстранённым
+от него. Эта деталь помогает передать его положение
+наблюдателя, который не всегда находит своё место
+в происходящем.
+</li>
+</ul>
+
+<h3 data-i18n="countryTitle">Изменения после переезда в деревню</h3>
+
+<p data-i18n="countryText">
+После переезда из Петербурга в деревню привычный образ
+жизни Онегина меняется. Светские развлечения и городская
+суета уступают место более спокойной обстановке.
+В его жизни появляются новые занятия, в том числе чтение:
+герой обращается к книгам, пытаясь найти интерес
+в интеллектуальной деятельности. Поэтому книги можно
+связать уже с другим этапом его жизни — попыткой
+изменить привычный уклад и найти новое содержание
+своего существования.
+</p>
+
+<blockquote data-i18n="quoteTwo">
+«Быть можно дельным человеком
+И думать о красе ногтей».
+</blockquote>
+
+<p data-i18n="quoteExplanation">
+Эти строки особенно точно передают противоречивость
+образа Онегина. Забота о внешности не исключает
+образованности и ума. Пушкин показывает, что внимание
+к красоте и внешнему виду может сочетаться с другими
+качествами человека. Поэтому предметы туалета в комнате
+Онегина не следует воспринимать только как признак
+поверхностности: они также отражают нормы и культуру
+дворянского общества того времени.
+</p>
+
+<p class="conclusion" data-i18n="conclusion">
+Таким образом, комната Онегина — это отражение его
+социального положения, привычек и внутреннего состояния.
+Дорогие вещи и предметы туалета подчёркивают внешнюю
+изысканность его жизни, а их контраст с внутренней скукой
+героя помогает увидеть противоречие между благополучием
+и отсутствием душевного удовлетворения.
+</p>
 
 </section>
 
@@ -299,44 +489,90 @@ ru: {
 back: "← Вернуться в музей",
 author: "АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»",
 title: "Комната Евгения Онегина",
-intro: "Пространство молодого петербургского дворянина, в котором отражаются его привычки, образ жизни, стремление к комфорту и внутренняя отстранённость. Исследуйте предметы интерьера и попробуйте увидеть за ними особенности личности героя.",
+
+intro: "Комната Евгения Онегина — это пространство молодого петербургского дворянина, в котором отражаются его привычка к роскоши, внимание к внешности и отстранённость от окружающего мира. За изысканной обстановкой скрывается не только светский образ жизни, но и внутренняя скука героя.",
+
+descriptionButton: "Описание комнаты",
 roomHeading: "Исследуйте пространство",
 viewerNote: "Используйте мышь или палец, чтобы вращать комнату. Приближайте и отдаляйте изображение.",
+
 objectsTitle: "Предметы и их значение",
-objectsIntro: "Выберите предмет, чтобы узнать, какую роль он может играть в психологическом портрете героя.",
+objectsIntro: "Выберите предмет, чтобы узнать, что он может рассказать о привычках, образе жизни и характере Онегина.",
+
 desk: "Письменный стол",
 mirror: "Зеркало",
-books: "Книги",
-sofa: "Диван",
-letters: "Письма",
+perfume: "Духи и одеколон",
+porcelain: "Фарфор и бронза",
+amber: "Янтарная трубка",
+grooming: "Предметы туалета",
 gloves: "Перчатки",
+window: "Окно",
+
 startTitle: "Начните исследование",
 startText: "Выберите предмет, чтобы изучить его символическое значение и связь с образом Евгения Онегина.",
+
+analysisTitle: "Описание комнаты",
+
+analysisIntro: "Комната Евгения Онегина отражает образ жизни молодого дворянина, привыкшего к комфорту, моде и дорогим вещам. Её обстановка говорит о достатке, воспитании и стремлении соответствовать светским представлениям об элегантности. Однако за внешней привлекательностью интерьера постепенно обнаруживается другая сторона личности героя.",
+
+quoteOne: "«Всё, чем для прихоти обильной\nТоргует Лондон щепетильный\nИ по Балтическим волнам\nЗа лес и сало возит нам...»",
+
+luxuryText: "Пушкин подчёркивает, что кабинет Онегина наполнен предметами, связанными с европейской торговлей и модой. В интерьере присутствуют дорогие вещи, привезённые из-за границы, изысканные материалы и предметы роскоши. Это подчёркивает материальное благополучие героя и его принадлежность к высшему светскому обществу.",
+
+characterTitle: "Что говорит о характере героя",
+
+appearanceText: "Внимание к внешности и светским правилам. Зеркало, перчатки, духи, гребёнки и другие предметы туалета показывают, насколько важную роль в жизни Онегина играют уход за собой, мода и внешний образ.",
+
+comfortText: "Привычка к роскоши и комфорту. Фарфор, бронза, янтарные изделия и дорогая мебель подчёркивают обеспеченность героя. Онегин с юности окружён вещами, которые делают его повседневную жизнь удобной и изысканной.",
+
+emptinessText: "Внутренняя скука и неудовлетворённость. Несмотря на достаток, развлечения и внимание общества, Онегин постепенно теряет интерес к привычному образу жизни. Его внешнее благополучие не становится источником настоящего удовлетворения. За красивой обстановкой можно увидеть эмоциональную отстранённость и ощущение внутренней пустоты.",
+
+windowText: "Окно как граница между внутренним и внешним миром. Окно можно рассматривать как символ связи героя с окружающей жизнью. Онегин находится в центре светского общества, но при этом нередко ощущает себя отстранённым от него. Эта деталь помогает передать его положение наблюдателя, который не всегда находит своё место в происходящем.",
+
+countryTitle: "Изменения после переезда в деревню",
+
+countryText: "После переезда из Петербурга в деревню привычный образ жизни Онегина меняется. Светские развлечения и городская суета уступают место более спокойной обстановке. В его жизни появляются новые занятия, в том числе чтение: герой обращается к книгам, пытаясь найти интерес в интеллектуальной деятельности. Поэтому книги можно связать уже с другим этапом его жизни — попыткой изменить привычный уклад и найти новое содержание своего существования.",
+
+quoteTwo: "«Быть можно дельным человеком\nИ думать о красе ногтей».",
+
+quoteExplanation: "Эти строки особенно точно передают противоречивость образа Онегина. Забота о внешности не исключает образованности и ума. Пушкин показывает, что внимание к красоте и внешнему виду может сочетаться с другими качествами человека. Поэтому предметы туалета в комнате Онегина не следует воспринимать только как признак поверхностности: они также отражают нормы и культуру дворянского общества того времени.",
+
+conclusion: "Таким образом, комната Онегина — это отражение его социального положения, привычек и внутреннего состояния. Дорогие вещи и предметы туалета подчёркивают внешнюю изысканность его жизни, а их контраст с внутренней скукой героя помогает увидеть противоречие между благополучием и отсутствием душевного удовлетворения.",
+
 footer: "INSIDE THE CHARACTER · ПРОСТРАНСТВО КАК ЗЕРКАЛО ДУШИ",
+
 descriptions: {
 desk: {
 title: "Письменный стол",
-text: "Письменный стол символизирует интеллектуальную и повседневную сторону жизни Онегина. Он напоминает о его образованности и принадлежности к дворянской культуре. Однако наличие письменных принадлежностей само по себе не означает, что герой находит в занятиях глубокий смысл."
+text: "Письменный стол напоминает об образовании и интеллектуальной стороне жизни Онегина. Однако сам по себе он не доказывает, что герой постоянно занимается литературой или наукой. Его интересы и занятия меняются на протяжении романа."
 },
 mirror: {
 title: "Зеркало",
-text: "Зеркало можно интерпретировать как символ внимания Онегина к собственной внешности и светскому образу. Герой тщательно следит за своим обликом, что подчёркивает значение внешнего впечатления в его жизни."
+text: "Зеркало символизирует внимание Онегина к собственной внешности. Герой привык тщательно следить за собой и соответствовать светским представлениям об элегантности. Внешний образ становится важной частью его общественной жизни."
 },
-books: {
-title: "Книги",
-text: "Книги напоминают об образованности Онегина и его знакомстве с литературой и философскими идеями. При этом его отношение к знаниям неоднозначно: накопленные впечатления не избавляют его от скуки и внутренней неудовлетворённости."
+perfume: {
+title: "Духи и одеколон",
+text: "Пушкин прямо упоминает духи в описании кабинета Онегина: «И, чувств изнеженных отрада, / Духи в граненом хрустале». Этот предмет подчёркивает изысканность быта героя, его привычку к комфорту и внимание к деталям внешнего облика."
 },
-sofa: {
-title: "Диван",
-text: "Диван символизирует комфорт и привычку к удобствам. Пространство отдыха позволяет представить повседневную жизнь человека, привыкшего к достатку и не испытывающего необходимости бороться за бытовое благополучие."
+porcelain: {
+title: "Фарфор и бронза",
+text: "В романе говорится: «Фарфор и бронза на столе». Эти предметы указывают на достаток и вкус хозяина комнаты. Они также отражают материальную культуру дворянского общества, в котором дорогие вещи были знаком положения и благополучия."
 },
-letters: {
-title: "Письма",
-text: "Письма можно связать с отношениями Онегина с окружающими и его личной жизнью. Особенно важную роль переписка играет в развитии отношений с Татьяной. Этот предмет позволяет исследовать тему чувств, общения и эмоциональной сдержанности героя."
+amber: {
+title: "Янтарная трубка",
+text: "Пушкин упоминает янтарь в описании кабинета: «Янтарь на трубках Цареграда». Такая деталь подчёркивает интерес к красивым и дорогим предметам, а также связь интерьера с европейской и восточной торговлей."
+},
+grooming: {
+title: "Предметы туалета",
+text: "Гребёнки, пилочки, ножницы и щётки — не случайные детали. Пушкин перечисляет их, показывая, насколько тщательно Онегин следит за своим внешним видом. Эти предметы отражают светскую культуру и нормы ухода за собой."
 },
 gloves: {
 title: "Перчатки",
-text: "Перчатки ассоциируются со светскими правилами, модой и вниманием к внешнему виду. Они подчёркивают принадлежность Онегина к дворянскому обществу, в котором манеры и внешний облик имели большое значение."
+text: "Перчатки связаны со светским этикетом, модой и правилами поведения. Они подчёркивают принадлежность Онегина к дворянскому обществу, где внешний вид и соблюдение условностей имели большое значение."
+},
+window: {
+title: "Окно",
+text: "Окно можно интерпретировать как границу между личным пространством и внешним миром. Оно напоминает о противоречии в положении Онегина: герой включён в светскую жизнь, но одновременно чувствует отчуждение и скуку."
 }
 }
 },
@@ -345,44 +581,90 @@ en: {
 back: "← Return to the Museum",
 author: "ALEXANDER PUSHKIN · EUGENE ONEGIN",
 title: "Eugene Onegin's Room",
-intro: "The private space of a young St. Petersburg nobleman, reflecting his habits, lifestyle, desire for comfort, and emotional detachment. Explore the interior objects and discover what they may reveal about the character.",
+
+intro: "Eugene Onegin's room is the private space of a young St. Petersburg nobleman. It reflects his taste for luxury, attention to appearance, and emotional distance from the world around him. Behind the elegant interior lies not only a fashionable lifestyle but also the character's inner boredom.",
+
+descriptionButton: "Room Description",
 roomHeading: "Explore the Space",
 viewerNote: "Use your mouse or finger to rotate the room. Zoom in and out to explore the interior.",
+
 objectsTitle: "Objects and Their Meaning",
-objectsIntro: "Select an object to discover the role it may play in the character's psychological portrait.",
+objectsIntro: "Select an object to discover what it may reveal about Onegin's habits, lifestyle, and character.",
+
 desk: "Writing Desk",
 mirror: "Mirror",
-books: "Books",
-sofa: "Sofa",
-letters: "Letters",
+perfume: "Perfume and Cologne",
+porcelain: "Porcelain and Bronze",
+amber: "Amber Pipe",
+grooming: "Grooming Items",
 gloves: "Gloves",
+window: "Window",
+
 startTitle: "Begin Your Exploration",
 startText: "Select an object to explore its symbolic meaning and connection to Eugene Onegin's character.",
+
+analysisTitle: "Room Description",
+
+analysisIntro: "Eugene Onegin's room reflects the lifestyle of a young nobleman accustomed to comfort, fashion, and expensive possessions. Its furnishings suggest wealth, education, and a desire to meet the social standards of elegance. However, behind the attractive appearance of the interior, another side of the character gradually becomes visible.",
+
+quoteOne: "«Всё, чем для прихоти обильной\nТоргует Лондон щепетильный\nИ по Балтическим волнам\nЗа лес и сало возит нам...»",
+
+luxuryText: "Pushkin emphasizes that Onegin's study is filled with objects connected to European trade and fashion. The interior contains expensive imported goods, refined materials, and luxury items. These details highlight the character's wealth and his place in high society.",
+
+characterTitle: "What the Room Reveals About the Character",
+
+appearanceText: "Attention to appearance and social conventions. The mirror, gloves, perfume, combs, and other grooming items show how important personal care, fashion, and outward appearance are in Onegin's life.",
+
+comfortText: "A habit of luxury and comfort. Porcelain, bronze, amber objects, and expensive furniture emphasize the character's wealth. From an early age, Onegin is surrounded by possessions that make his everyday life comfortable and refined.",
+
+emptinessText: "Inner boredom and dissatisfaction. Despite his wealth, entertainment, and social attention, Onegin gradually loses interest in his familiar lifestyle. His outward prosperity does not bring him genuine satisfaction. Behind the beautiful surroundings, we can see emotional detachment and a sense of inner emptiness.",
+
+windowText: "The window as a boundary between the inner and outer worlds. The window can be interpreted as a symbol of the character's connection with the world around him. Onegin is part of high society, yet often feels detached from it. This detail suggests the position of an observer who does not always find his place in what is happening.",
+
+countryTitle: "Changes After Moving to the Countryside",
+
+countryText: "After moving from St. Petersburg to the countryside, Onegin's familiar lifestyle changes. Social entertainment and the bustle of the city give way to a quieter environment. New activities enter his life, including reading: he turns to books in an attempt to find interest in intellectual pursuits. Books therefore belong to a different stage of his life — an attempt to change his routine and find new meaning in his existence.",
+
+quoteTwo: "«Быть можно дельным человеком\nИ думать о красе ногтей».",
+
+quoteExplanation: "These lines reveal the complexity of Onegin's character. Caring about one's appearance does not exclude intelligence or education. Pushkin shows that attention to beauty and outward presentation can coexist with other personal qualities. Therefore, grooming items in Onegin's room should not be viewed only as signs of superficiality: they also reflect the norms and culture of the noble society of that time.",
+
+conclusion: "Thus, Onegin's room reflects his social position, habits, and inner state. Expensive possessions and grooming items emphasize the elegance of his outward life, while their contrast with the character's inner boredom reveals the contradiction between material prosperity and the absence of emotional satisfaction.",
+
 footer: "INSIDE THE CHARACTER · SPACE AS A MIRROR OF THE SOUL",
+
 descriptions: {
 desk: {
 title: "Writing Desk",
-text: "The writing desk represents the intellectual and everyday aspects of Onegin's life. It reminds us of his education and his place in noble society. However, the presence of writing materials does not necessarily mean that the character finds deep meaning in intellectual pursuits."
+text: "The writing desk reminds us of Onegin's education and intellectual life. However, its presence alone does not prove that he constantly engages in literature or science. His interests and activities change throughout the novel."
 },
 mirror: {
 title: "Mirror",
-text: "The mirror can be interpreted as a symbol of Onegin's attention to his appearance and public image. He carefully maintains his appearance, highlighting the importance of outward impressions in his life."
+text: "The mirror symbolizes Onegin's attention to his appearance. He is used to taking care of himself and meeting society's expectations of elegance. His outward image becomes an important part of his social life."
 },
-books: {
-title: "Books",
-text: "The books reflect Onegin's education and familiarity with literature and philosophical ideas. However, his relationship with knowledge is complicated: his accumulated experiences do not free him from boredom or inner dissatisfaction."
+perfume: {
+title: "Perfume and Cologne",
+text: "Pushkin directly mentions perfume in his description of Onegin's study: «И, чувств изнеженных отрада, / Духи в граненом хрустале». This object emphasizes the refinement of his lifestyle, his taste for comfort, and his attention to appearance."
 },
-sofa: {
-title: "Sofa",
-text: "The sofa symbolizes comfort and a habit of convenience. This resting space helps us imagine the everyday life of someone accustomed to wealth and without the need to struggle for material well-being."
+porcelain: {
+title: "Porcelain and Bronze",
+text: "The novel mentions: «Фарфор и бронза на столе». These objects suggest wealth and the owner's taste. They also reflect the material culture of noble society, where expensive possessions were signs of status and prosperity."
 },
-letters: {
-title: "Letters",
-text: "Letters can be connected with Onegin's relationships and personal life. Correspondence plays a particularly important role in the development of his relationship with Tatiana. This object invites us to explore feelings, communication, and the character's emotional restraint."
+amber: {
+title: "Amber Pipe",
+text: "Pushkin mentions amber in his description of the study: «Янтарь на трубках Цареграда». This detail emphasizes an interest in beautiful and expensive objects, as well as the connection between the interior and European and Eastern trade."
+},
+grooming: {
+title: "Grooming Items",
+text: "Combs, nail files, scissors, and brushes are not random details. Pushkin lists them to show how carefully Onegin takes care of his appearance. These objects reflect fashionable society and its standards of personal grooming."
 },
 gloves: {
 title: "Gloves",
-text: "Gloves are associated with social conventions, fashion, and attention to appearance. They emphasize Onegin's place in noble society, where manners and outward presentation were highly valued."
+text: "Gloves are associated with social etiquette, fashion, and rules of conduct. They emphasize Onegin's place in noble society, where appearance and social conventions were highly valued."
+},
+window: {
+title: "Window",
+text: "The window can be interpreted as a boundary between private space and the outside world. It reminds us of the contradiction in Onegin's position: he is part of social life but also experiences alienation and boredom."
 }
 }
 },
@@ -391,44 +673,90 @@ mn: {
 back: "← Музей рүү буцах",
 author: "АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»",
 title: "Евгений Онегины өрөө",
-intro: "Санкт-Петербургийн залуу язгууртны хувийн орон зай. Энд түүний дадал зуршил, амьдралын хэв маяг, тав тухыг эрхэмлэх хүсэл болон дотоод хөндий байдлыг илэрхийлнэ. Өрөөний эд зүйлсийг судалж, баатрын зан чанарын онцлогийг олж хараарай.",
+
+intro: "Евгений Онегины өрөө бол Санкт-Петербургийн залуу язгууртны хувийн орон зай юм. Энд түүний тансаг хэрэглээнд дуртай байдал, гадаад төрхдөө анхаарах хандлага болон хүрээлэн буй ертөнцөөс хөндийрсөн байдал илэрдэг. Гоёмсог интерьерийн цаана зөвхөн нийгмийн амьдрал төдийгүй баатрын дотоод уйтгар гуниг нуугдаж байдаг.",
+
+descriptionButton: "Өрөөний тайлбар",
 roomHeading: "Орон зайг судлах",
 viewerNote: "Өрөөг эргүүлэхийн тулд хулгана эсвэл хуруугаа ашиглана уу. Томруулж, жижгэрүүлэн ажиглаарай.",
+
 objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
-objectsIntro: "Баатрын сэтгэл зүйн хөрөгт ямар үүрэгтэй байж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+objectsIntro: "Онегины дадал зуршил, амьдралын хэв маяг, зан чанарын талаар юу өгүүлж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+
 desk: "Бичгийн ширээ",
 mirror: "Толь",
-books: "Номууд",
-sofa: "Буйдан",
-letters: "Захидлууд",
+perfume: "Үнэртэй ус",
+porcelain: "Шаазан ба хүрэл",
+amber: "Хуван гаанс",
+grooming: "Ариун цэврийн хэрэглэл",
 gloves: "Бээлий",
+window: "Цонх",
+
 startTitle: "Судалгаагаа эхлүүлээрэй",
 startText: "Евгений Онегины дүртэй холбоотой эд зүйлийн бэлгэдлийн утгыг судлахын тулд нэгийг сонгоно уу.",
+
+analysisTitle: "Өрөөний тайлбар",
+
+analysisIntro: "Евгений Онегины өрөө нь тав тух, загвар, үнэтэй эд зүйлд дассан залуу язгууртны амьдралын хэв маягийг илэрхийлдэг. Өрөөний тохижилт нь түүний чинээлэг байдал, боловсрол, нийгмийн дэгжин байдлын шаардлагад нийцэх хүсэл эрмэлзлийг харуулдаг. Гэвч интерьерийн гоёмсог байдлын цаана баатрын зан чанарын өөр нэг тал аажмаар илэрдэг.",
+
+quoteOne: "«Всё, чем для прихоти обильной\nТоргует Лондон щепетильный\nИ по Балтическим волнам\nЗа лес и сало возит нам...»",
+
+luxuryText: "Пушкин Онегины өрөө Европын худалдаа, загвартай холбоотой эд зүйлсээр дүүрэн байгааг онцолдог. Интерьерт гадаадаас авчирсан үнэтэй эд зүйлс, нарийн хийцтэй материал, тансаг хэрэглээний зүйлс байдаг. Энэ нь баатрын чинээлэг байдал болон өндөр нийгмийн хүрээлэлд хамааралтайг харуулдаг.",
+
+characterTitle: "Өрөө баатрын зан чанарын талаар юу өгүүлдэг вэ",
+
+appearanceText: "Гадаад төрх болон нийгмийн ёс заншилд анхаарах байдал. Толь, бээлий, үнэртэй ус, сам болон бусад ариун цэврийн хэрэглэл нь Онегины амьдралд хувийн арчилгаа, загвар, гадаад төрх ямар чухал болохыг харуулдаг.",
+
+comfortText: "Тансаг байдал, тав тухад дассан байдал. Шаазан, хүрэл, хуван эдлэл болон үнэтэй тавилга нь баатрын чинээлэг байдлыг илэрхийлдэг. Онегин бага наснаасаа өдөр тутмын амьдралыг нь тав тухтай, тансаг болгодог эд зүйлсээр хүрээлүүлсэн байдаг.",
+
+emptinessText: "Дотоод уйтгар гуниг, сэтгэл ханамжгүй байдал. Хэдийгээр эд хөрөнгө, зугаа цэнгэл, нийгмийн анхаарал дунд амьдардаг ч Онегин дассан амьдралын хэв маягтаа сонирхолгүй болж эхэлдэг. Гадаад амжилт нь түүнд жинхэнэ сэтгэл ханамж авчирдаггүй. Гоёмсог орчны цаана сэтгэл хөдлөлийн хөндий байдал, дотоод хоосрол мэдрэгддэг.",
+
+windowText: "Цонх нь дотоод болон гадаад ертөнцийн зааг юм. Цонхыг баатрын хүрээлэн буй амьдралтай холбоотой байдлын бэлгэдэл гэж тайлбарлаж болно. Онегин нийгмийн амьдралын төвд байдаг ч түүнээс хөндийрсөн мэт мэдэрдэг. Энэ нь өөрийгөө болж буй үйл явдлын ажиглагч мэт мэдэрдэг байдлыг илэрхийлнэ.",
+
+countryTitle: "Хөдөө нутагт нүүсний дараах өөрчлөлт",
+
+countryText: "Санкт-Петербургээс хөдөө нутагт нүүсний дараа Онегины дассан амьдралын хэв маяг өөрчлөгддөг. Нийгмийн зугаа цэнгэл, хотын хөл хөдөлгөөн нам гүм орчноор солигдоно. Түүний амьдралд шинэ үйл ажиллагаа, тэр дундаа ном унших сонирхол гарч ирдэг. Баатар оюуны үйл ажиллагаанаас сонирхол олохыг хичээн номд ханддаг. Иймээс номуудыг түүний амьдралын өөр үе шат — өдөр тутмын хэв маягаа өөрчилж, амьдралдаа шинэ утга учир олох оролдлоготой холбон үзэж болно.",
+
+quoteTwo: "«Быть можно дельным человеком\nИ думать о красе ногтей».",
+
+quoteExplanation: "Эдгээр мөр Онегины дүрийн зөрчилтэй шинжийг тодорхой харуулдаг. Гадаад төрхдөө анхаарах нь боловсрол, оюун ухаантай байхыг үгүйсгэдэггүй. Пушкин гоо сайхан, гадаад төрхдөө анхаарах байдал бусад хүний чанартай зэрэгцэн оршиж болохыг харуулдаг. Тиймээс Онегины өрөөний ариун цэврийн хэрэгслийг зөвхөн өнгөц байдлын шинж гэж үзэж болохгүй. Эдгээр нь тухайн үеийн язгууртны нийгмийн соёл, хэм хэмжээг мөн илэрхийлдэг.",
+
+conclusion: "Ийнхүү Онегины өрөө нь түүний нийгмийн байр суурь, дадал зуршил, дотоод байдлын тусгал юм. Үнэтэй эд зүйлс болон ариун цэврийн хэрэглэл нь амьдралынх нь гадаад тансаг байдлыг онцолдог бол тэдгээрийн баатрын дотоод уйтгар гунигтай зөрчилдөх байдал нь материаллаг элбэг дэлбэг байдал болон сэтгэл ханамжгүй байдлын ялгааг харуулдаг.",
+
 footer: "INSIDE THE CHARACTER · СЭТГЭЛИЙН ТОЛЬ БОЛОХ ОРОН ЗАЙ",
+
 descriptions: {
 desk: {
 title: "Бичгийн ширээ",
-text: "Бичгийн ширээ нь Онегины оюуны болон өдөр тутмын амьдралын талыг бэлгэддэг. Энэ нь түүний боловсрол, язгууртны соёлд хамааралтай байдлыг сануулдаг. Гэхдээ бичгийн хэрэгсэл байгаа нь баатар аливаа оюуны үйл ажиллагаанаас гүн утга учир олдог гэсэн үг биш юм."
+text: "Бичгийн ширээ нь Онегины боловсрол, оюуны амьдралыг сануулдаг. Гэхдээ ширээ байгаа нь баатар үргэлж уран зохиол, шинжлэх ухаанаар хичээллэдэг гэсэн үг биш юм. Түүний сонирхол, үйл ажиллагаа романы туршид өөрчлөгддөг."
 },
 mirror: {
 title: "Толь",
-text: "Толийг Онегины гадаад төрх болон нийгэмд харагдах дүр төрхдөө анхаардаг байдлын бэлгэдэл гэж тайлбарлаж болно. Тэрээр гадаад төрхөө нямбай анхаардаг нь бусдад төрүүлэх сэтгэгдэл түүний амьдралд чухал байсныг харуулдаг."
+text: "Толь нь Онегины гадаад төрхдөө анхаардаг байдлыг бэлгэддэг. Тэрээр өөрийгөө нямбай арчилж, нийгмийн дэгжин байдлын шаардлагад нийцэхийг хичээдэг. Гадаад дүр төрх нь түүний нийгмийн амьдралын чухал хэсэг болдог."
 },
-books: {
-title: "Номууд",
-text: "Номууд нь Онегины боловсрол, уран зохиол болон философийн үзэл санаатай танил байдлыг илэрхийлдэг. Гэвч түүний мэдлэгтэй харилцах харилцаа хоёрдмол: хуримтлуулсан туршлага нь түүнийг уйтгар гуниг, дотоод сэтгэл ханамжгүй байдлаас ангижруулж чаддаггүй."
+perfume: {
+title: "Үнэртэй ус",
+text: "Пушкин Онегины өрөөний тухай бичихдээ үнэртэй усыг шууд дурдсан байдаг: «И, чувств изнеженных отрада, / Духи в граненом хрустале». Энэ эд зүйл нь түүний тансаг амьдралын хэв маяг, тав тухад дуртай байдал, гадаад төрхдөө анхаарах хандлагыг харуулдаг."
 },
-sofa: {
-title: "Буйдан",
-text: "Буйдан нь тав тух болон ая тухтай байдалд дассан байдлыг бэлгэддэг. Амрах орчин нь эд хөрөнгийн элбэг дэлбэг байдалд дассан, өдөр тутмын хэрэгцээгээ хангахын төлөө тэмцэх шаардлагагүй хүний амьдралыг төсөөлөхөд тусалдаг."
+porcelain: {
+title: "Шаазан ба хүрэл",
+text: "Романд «Фарфор и бронза на столе» гэж өгүүлдэг. Эдгээр зүйлс нь өрөөний эзний чинээлэг байдал, гоо зүйн мэдрэмжийг илэрхийлдэг. Мөн үнэтэй эд зүйлс нь нийгмийн байр суурь, чинээлэг байдлын тэмдэг байсан язгууртны соёлыг харуулдаг."
 },
-letters: {
-title: "Захидлууд",
-text: "Захидлуудыг Онегины бусад хүмүүстэй харилцах харилцаа болон хувийн амьдралтай холбон үзэж болно. Ялангуяа Татьянагийн харилцааны хөгжилд захидал чухал үүрэг гүйцэтгэдэг. Энэ эд зүйл нь мэдрэмж, харилцаа холбоо болон баатрын сэтгэл хөдлөлөө илэрхийлэхдээ баригдмал байдлыг судлах боломж олгодог."
+amber: {
+title: "Хуван гаанс",
+text: "Пушкин өрөөний тайлбартаа хувыг дурдсан байдаг: «Янтарь на трубках Цареграда». Энэ нь гоёмсог, үнэтэй эд зүйлд дуртай байдлыг болон интерьерийн Европ, Дорнын худалдаатай холбоотойг онцолдог."
+},
+grooming: {
+title: "Ариун цэврийн хэрэглэл",
+text: "Сам, хумсны хуурай, хайч, сойз зэрэг нь санамсаргүй дурдагдсан зүйлс биш юм. Пушкин эдгээрийг жагсааснаар Онегин гадаад төрхдөө хэр их анхаардгийг харуулдаг. Эдгээр эд зүйлс нь тухайн үеийн нийгмийн загвар, хувийн арчилгааны соёлыг илэрхийлдэг."
 },
 gloves: {
 title: "Бээлий",
-text: "Бээлий нь нийгмийн ёс заншил, загвар болон гадаад төрхдөө анхаарах байдлыг илэрхийлдэг. Энэ нь биеэ авч явах байдал, гадаад төрх өндөр үнэлэгддэг язгууртны нийгэмд Онегин ямар байр суурь эзэлж байсныг харуулдаг."
+text: "Бээлий нь нийгмийн ёс зүй, загвар, биеэ авч явах дүрэмтэй холбоотой. Энэ нь гадаад төрх, нийгмийн ёс заншлыг чухалчилдаг язгууртны нийгэмд Онегин ямар байр суурь эзэлж байсныг харуулдаг."
+},
+window: {
+title: "Цонх",
+text: "Цонхыг хувийн орон зай болон гадаад ертөнцийн хоорондох зааг гэж тайлбарлаж болно. Энэ нь Онегины байр суурийн зөрчлийг сануулдаг: тэр нийгмийн амьдралын нэг хэсэг боловч түүнээс хөндийрөл, уйтгар гуниг мэдэрдэг."
 }
 }
 }
@@ -445,7 +773,7 @@ if (!selected) return;
 
 currentObject = object;
 
-const analysis = document.getElementById("analysis");
+const analysis = document.getElementById("objectAnalysis");
 analysis.replaceChildren();
 
 const heading = document.createElement("h2");
@@ -465,7 +793,11 @@ document.documentElement.lang = lang;
 
 document.querySelectorAll("[data-i18n]").forEach(element => {
 const key = element.dataset.i18n;
-element.textContent = translations[lang][key];
+const value = translations[lang][key];
+
+if (value !== undefined) {
+element.textContent = value;
+}
 });
 
 document.querySelectorAll("[data-lang]").forEach(button => {
@@ -488,10 +820,16 @@ localStorage.setItem("preferredLanguage", lang);
 if (currentObject) {
 showObject(currentObject);
 } else {
-document.getElementById("analysis").innerHTML = `
-<h2>${translations[lang].startTitle}</h2>
-<p>${translations[lang].startText}</p>
-`;
+const analysis = document.getElementById("objectAnalysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h2");
+heading.textContent = translations[lang].startTitle;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = translations[lang].startText;
+
+analysis.append(heading, paragraph);
 }
 }
 
