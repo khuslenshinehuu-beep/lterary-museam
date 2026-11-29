@@ -14,6 +14,10 @@ src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.j
 box-sizing: border-box;
 }
 
+html {
+scroll-behavior: smooth;
+}
+
 body {
 margin: 0;
 background: #F5F0E6;
@@ -86,9 +90,27 @@ font-weight: normal;
 
 .intro {
 color: #75685A;
-line-height: 1.8;
-max-width: 750px;
+line-height: 1.9;
+max-width: 850px;
+margin-bottom: 28px;
+font-size: 17px;
+}
+
+.description-button {
+display: inline-block;
+padding: 13px 24px;
 margin-bottom: 35px;
+background: #899477;
+color: white;
+border: 1px solid #899477;
+text-decoration: none;
+font-family: Georgia, serif;
+font-size: 15px;
+transition: 0.2s;
+}
+
+.description-button:hover {
+background: #748263;
 }
 
 model-viewer {
@@ -171,9 +193,10 @@ font-family: Georgia, serif;
 
 .analysis {
 margin-top: 65px;
-padding: 35px;
+padding: 40px;
 background: #EAE2D3;
-line-height: 1.8;
+line-height: 1.9;
+scroll-margin-top: 25px;
 }
 
 .analysis p {
@@ -183,16 +206,27 @@ color: #75685A;
 .analysis h3 {
 font-weight: normal;
 font-size: 23px;
-margin-top: 28px;
+margin-top: 30px;
+margin-bottom: 12px;
 }
 
 .analysis ul {
-padding-left: 22px;
+padding-left: 24px;
 color: #75685A;
 }
 
 .analysis li {
-margin-bottom: 12px;
+margin-bottom: 18px;
+}
+
+.analysis strong {
+color: #493B30;
+}
+
+.conclusion {
+margin-top: 35px;
+padding-top: 20px;
+border-top: 1px solid #D8CBB7;
 }
 
 footer {
@@ -246,8 +280,12 @@ grid-template-columns: 1fr;
 <h1 data-i18n="title">Комната Ильи Обломова</h1>
 
 <p class="intro" data-i18n="intro">
-Комната Ильи Ильича Обломова в романе И. А. Гончарова отражает особенности характера, образ жизни и внутреннее состояние героя.
+Комната Ильи Ильича Обломова в романе И. А. Гончарова — это не просто помещение, а своеобразное зеркало, в котором отразились его характер, образ жизни и внутреннее состояние. Интерьер помогает понять апатию, бездействие и духовную стагнацию героя.
 </p>
+
+<a href="#analysis" class="description-button" data-i18n="descriptionButton">
+Читать описание комнаты →
+</a>
 
 <model-viewer
 src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/oblomov_room.glb?download=true"
@@ -286,12 +324,8 @@ exposure="1">
 <span data-i18n="inkwell">Чернильница</span><span>04</span>
 </button>
 
-<button class="object-card" onclick="showObject('mirror')">
-<span data-i18n="mirror">Зеркало</span><span>05</span>
-</button>
-
 <button class="object-card" onclick="showObject('slippers')">
-<span data-i18n="slippers">Тапочки</span><span>06</span>
+<span data-i18n="slippers">Тапочки</span><span>05</span>
 </button>
 
 </div>
@@ -306,13 +340,11 @@ exposure="1">
 
 </section>
 
-<section class="analysis">
+<section class="analysis" id="analysis">
 
 <div class="subtitle" data-i18n="analysisLabel">PSYCHOLOGICAL ANALYSIS</div>
 
-<h2 data-i18n="analysisTitle">Психологический анализ интерьера</h2>
-
-<h3 data-i18n="analysisIntroTitle">Противоречие внешнего вида и сути</h3>
+<h2 data-i18n="analysisTitle">Описание комнаты и психологический анализ</h2>
 
 <p data-i18n="analysisIntro">
 На первый взгляд комната кажется прекрасно убранной: бюро красного дерева, шёлковые диваны, ширмы, ковры, картины, бронза и фарфор. Однако это лишь видимость. При внимательном осмотре открывается картина запущенности и небрежности.
@@ -321,51 +353,39 @@ exposure="1">
 <h3 data-i18n="characterTitle">Что говорит о характере героя</h3>
 
 <ul>
+
 <li>
 <strong data-i18n="lazinessTitle">Лень и неопрятность.</strong>
-<span data-i18n="lazinessText">Пыль, паутина на стенах, пятна на коврах, забытое на диване полотенце и неубранная тарелка со вчерашнего ужина свидетельствуют о равнодушии Обломова к порядку и заботе о собственном быту. Даже слуга Захар относится к своим обязанностям пассивно.</span>
+<span data-i18n="lazinessText">
+Пыль, паутина на стенах, пятна на коврах, забытое на диване полотенце, неубранная тарелка со вчерашнего ужина — всё это свидетельствует о том, что Обломов равнодушен к порядку и не заботится о своём быту. Даже слуга Захар, который должен был поддерживать чистоту, относится к своим обязанностям пассивно.
+</span>
 </li>
 
 <li>
 <strong data-i18n="apathyTitle">Апатия и бездействие.</strong>
-<span data-i18n="apathyText">Запылённые книги, засохшая чернильница и прошлогодняя газета показывают, что герой давно забросил дела и не стремится что-либо менять. Диван и халат становятся символами его «обломовщины» — состояния покоя, пассивности и неспособности к активной жизни.</span>
+<span data-i18n="apathyText">
+Запылённые, пожелтевшие книги с развёрнутыми страницами, засохшая чернильница, прошлогодняя газета — эти детали показывают, что герой давно забросил дела, не способен и не хочет что-либо менять. Диван и халат становятся символами его «обломовщины» — состояния покоя, пассивности и неспособности к активной жизни.
+</span>
 </li>
 
 <li>
 <strong data-i18n="purposeTitle">Отсутствие цели.</strong>
-<span data-i18n="purposeText">Книги лежат раскрытыми, но страницы покрыты пылью. Эта деталь подчёркивает, что Обломов не проявляет настоящего интереса к чтению и интеллектуальной деятельности.</span>
+<span data-i18n="purposeText">
+Книги, которые лежат в комнате, раскрыты, но страницы покрыты пылью. Это свидетельствует о том, что Обломов не только не читает их, но и не стремится к интеллектуальной деятельности и новым занятиям.
+</span>
 </li>
 
-<li>
-<strong data-i18n="characterWeaknessTitle">Бесхарактерность.</strong>
-<span data-i18n="characterWeaknessText">Герой не пытается изменить свою жизнь, а постепенно приспосабливается к существующему положению вещей.</span>
-</li>
 </ul>
 
-<h3 data-i18n="symbolTitle">Символика деталей</h3>
-
-<ul>
-<li>
-<strong data-i18n="mirrorTitle">Зеркала.</strong>
-<span data-i18n="mirrorAnalysis">Запылённые зеркала, которые, по описанию автора, могли бы служить скорее для записывания заметок, чем для отражения предметов, символизируют отсутствие стремления Обломова взглянуть на себя со стороны и осмыслить собственную жизнь.</span>
-</li>
-
-<li>
-<strong data-i18n="sofaRobeTitle">Диван и халат.</strong>
-<span data-i18n="sofaRobeAnalysis">Эти предметы становятся неизменными спутниками героя. Они подчёркивают его привязанность к комфорту, привычному образу жизни и стремление избегать любых неудобств.</span>
-</li>
-
-<li>
-<strong data-i18n="inkwellTitle">Чернильница.</strong>
-<span data-i18n="inkwellAnalysis">Засохшие чернила символизируют заброшенные занятия, несостоявшиеся планы и отсутствие практической деятельности.</span>
-</li>
-</ul>
+<div class="conclusion">
 
 <h3 data-i18n="conclusionTitle">Вывод</h3>
 
 <p data-i18n="conclusionText">
-Таким образом, комната Обломова становится метафорой его внутреннего мира: здесь царит запустение, как и в его жизни, отсутствуют движение и развитие. Через интерьер Гончаров показывает трагедию человека, который постепенно отказывается от активной жизни, погружаясь в апатию и мечты.
+Таким образом, комната Обломова — это метафора его души: здесь царит запустение, как и в его жизни, отсутствуют движение и развитие. Через этот интерьер Гончаров показывает трагедию человека, который постепенно отказывается от активной жизни, погружаясь в апатию и мечты.
 </p>
+
+</div>
 
 </section>
 
@@ -376,50 +396,54 @@ INSIDE THE CHARACTER · Литературный музей
 </footer>
 
 <script>
+
 const translations = {
 
 ru: {
 back: "← Вернуться в литературный музей",
 title: "Комната Ильи Обломова",
-intro: "Комната Ильи Ильича Обломова в романе И. А. Гончарова отражает особенности характера, образ жизни и внутреннее состояние героя.",
+
+intro: "Комната Ильи Ильича Обломова в романе И. А. Гончарова — это не просто помещение, а своеобразное зеркало, в котором отразились его характер, образ жизни и внутреннее состояние. Интерьер помогает понять апатию, бездействие и духовную стагнацию героя.",
+
+descriptionButton: "Читать описание комнаты →",
+
 explore: "ИССЛЕДУЙТЕ КОМНАТУ",
 objectsTitle: "Предметы и их значение",
 objectsIntro: "Выберите предмет, чтобы узнать, что он может рассказать о внутреннем мире Обломова.",
+
 sofa: "Диван",
 robe: "Халат",
 desk: "Письменный стол",
 inkwell: "Чернильница",
-mirror: "Зеркало",
 slippers: "Тапочки",
+
 close: "Закрыть",
-analysisLabel: "ПСИХОЛОГИЧЕСКИЙ АНАЛИЗ",
-analysisTitle: "Психологический анализ интерьера",
-analysisIntroTitle: "Противоречие внешнего вида и сути",
+
+analysisLabel: "PSYCHOLOGICAL ANALYSIS",
+analysisTitle: "Описание комнаты и психологический анализ",
+
 analysisIntro: "На первый взгляд комната кажется прекрасно убранной: бюро красного дерева, шёлковые диваны, ширмы, ковры, картины, бронза и фарфор. Однако это лишь видимость. При внимательном осмотре открывается картина запущенности и небрежности.",
+
 characterTitle: "Что говорит о характере героя",
+
 lazinessTitle: "Лень и неопрятность.",
-lazinessText: "Пыль, паутина на стенах, пятна на коврах, забытое на диване полотенце и неубранная тарелка со вчерашнего ужина свидетельствуют о равнодушии Обломова к порядку и заботе о собственном быту. Даже слуга Захар относится к своим обязанностям пассивно.",
+lazinessText: "Пыль, паутина на стенах, пятна на коврах, забытое на диване полотенце, неубранная тарелка со вчерашнего ужина — всё это свидетельствует о том, что Обломов равнодушен к порядку и не заботится о своём быту. Даже слуга Захар, который должен был поддерживать чистоту, относится к своим обязанностям пассивно.",
+
 apathyTitle: "Апатия и бездействие.",
-apathyText: "Запылённые книги, засохшая чернильница и прошлогодняя газета показывают, что герой давно забросил дела и не стремится что-либо менять. Диван и халат становятся символами его «обломовщины» — состояния покоя, пассивности и неспособности к активной жизни.",
+apathyText: "Запылённые, пожелтевшие книги с развёрнутыми страницами, засохшая чернильница, прошлогодняя газета — эти детали показывают, что герой давно забросил дела, не способен и не хочет что-либо менять. Диван и халат становятся символами его «обломовщины» — состояния покоя, пассивности и неспособности к активной жизни.",
+
 purposeTitle: "Отсутствие цели.",
-purposeText: "Книги лежат раскрытыми, но страницы покрыты пылью. Эта деталь подчёркивает, что Обломов не проявляет настоящего интереса к чтению и интеллектуальной деятельности.",
-characterWeaknessTitle: "Бесхарактерность.",
-characterWeaknessText: "Герой не пытается изменить свою жизнь, а постепенно приспосабливается к существующему положению вещей.",
-symbolTitle: "Символика деталей",
-mirrorTitle: "Зеркала.",
-mirrorAnalysis: "Запылённые зеркала, которые, по описанию автора, могли бы служить скорее для записывания заметок, чем для отражения предметов, символизируют отсутствие стремления Обломова взглянуть на себя со стороны и осмыслить собственную жизнь.",
-sofaRobeTitle: "Диван и халат.",
-sofaRobeAnalysis: "Эти предметы становятся неизменными спутниками героя. Они подчёркивают его привязанность к комфорту, привычному образу жизни и стремление избегать любых неудобств.",
-inkwellTitle: "Чернильница.",
-inkwellAnalysis: "Засохшие чернила символизируют заброшенные занятия, несостоявшиеся планы и отсутствие практической деятельности.",
+purposeText: "Книги, которые лежат в комнате, раскрыты, но страницы покрыты пылью. Это свидетельствует о том, что Обломов не только не читает их, но и не стремится к интеллектуальной деятельности и новым занятиям.",
+
 conclusionTitle: "Вывод",
-conclusionText: "Таким образом, комната Обломова становится метафорой его внутреннего мира: здесь царит запустение, как и в его жизни, отсутствуют движение и развитие. Через интерьер Гончаров показывает трагедию человека, который постепенно отказывается от активной жизни, погружаясь в апатию и мечты.",
+conclusionText: "Таким образом, комната Обломова — это метафора его души: здесь царит запустение, как и в его жизни, отсутствуют движение и развитие. Через этот интерьер Гончаров показывает трагедию человека, который постепенно отказывается от активной жизни, погружаясь в апатию и мечты.",
+
 footer: "INSIDE THE CHARACTER · Литературный музей",
 
 descriptions: {
 sofa: {
 title: "Диван",
-text: "Диван занимает важное место в описании комнаты Обломова. Он связан с привычным образом жизни героя, стремлением к покою и нежеланием менять сложившийся порядок. Вместе с халатом он становится символом «обломовщины»."
+text: "Диван занимает важное место в описании комнаты Обломова. Он связан с привычным образом жизни героя, стремлением к покою и нежеланием менять сложившийся порядок. Диван становится одним из главных символов «обломовщины»."
 },
 robe: {
 title: "Халат",
@@ -427,19 +451,15 @@ text: "Халат становится символом домашнего ую�
 },
 desk: {
 title: "Письменный стол",
-text: "Письменный стол связан с мыслями, планами и намерениями Обломова. Однако пыль и небрежность окружающих его вещей подчёркивают противоречие между размышлениями героя и его неспособностью перейти к действиям."
+text: "Письменный стол связан с мыслями, планами и намерениями Обломова. Однако окружающая его запущенность подчёркивает противоречие между размышлениями героя и его неспособностью перейти к действиям."
 },
 inkwell: {
 title: "Чернильница",
-text: "Засохшая чернильница — одна из выразительных деталей интерьера. Она символизирует заброшенные дела, остановившуюся интеллектуальную деятельность и планы, которые так и не были воплощены в жизнь."
-},
-mirror: {
-title: "Зеркало",
-text: "Запылённое зеркало в комнате Обломова не выполняет даже своей обычной функции. Оно становится символом отсутствия стремления героя посмотреть на себя со стороны и задуматься о собственном положении."
+text: "Засохшая чернильница — выразительная деталь интерьера. Она символизирует заброшенные дела, остановившуюся интеллектуальную деятельность и планы, которые так и не были воплощены в жизнь."
 },
 slippers: {
 title: "Тапочки",
-text: "Тапочки связаны с домашним комфортом и привычкой Обломова оставаться в пределах знакомого пространства. Они дополняют образ человека, который стремится к покою и избегает активного образа жизни."
+text: "Тапочки связаны с домашним комфортом и привычкой Обломова оставаться в пределах знакомого пространства. Они дополняют образ человека, который стремится к покою и избегает активной жизни."
 }
 }
 },
@@ -447,45 +467,48 @@ text: "Тапочки связаны с домашним комфортом и �
 en: {
 back: "← Return to the Literary Museum",
 title: "Ilya Oblomov's Room",
-intro: "Ilya Oblomov's room in Ivan Goncharov's novel reflects his personality, lifestyle, and inner state.",
+
+intro: "Ilya Oblomov's room in Ivan Goncharov's novel is more than just a living space. It is a reflection of his personality, lifestyle, and inner state. The interior helps reveal the character's apathy, inactivity, and spiritual stagnation.",
+
+descriptionButton: "Read the Room Description →",
+
 explore: "EXPLORE THE ROOM",
 objectsTitle: "Objects and Their Meaning",
 objectsIntro: "Select an object to discover what it may reveal about Oblomov's inner world.",
+
 sofa: "Sofa",
 robe: "Dressing Gown",
 desk: "Writing Desk",
 inkwell: "Inkwell",
-mirror: "Mirror",
 slippers: "Slippers",
+
 close: "Close",
+
 analysisLabel: "PSYCHOLOGICAL ANALYSIS",
-analysisTitle: "Psychological Analysis of the Interior",
-analysisIntroTitle: "Appearance and Reality",
+analysisTitle: "Room Description and Psychological Analysis",
+
 analysisIntro: "At first glance, the room appears beautifully furnished: a mahogany writing cabinet, silk sofas, screens, carpets, paintings, bronze, and porcelain. However, this is only an illusion. A closer look reveals neglect and disorder.",
+
 characterTitle: "What the Interior Reveals About the Character",
+
 lazinessTitle: "Laziness and untidiness.",
-lazinessText: "Dust, cobwebs, stains on the carpets, a forgotten towel on the sofa, and an unwashed plate from the previous evening all reveal Oblomov's indifference to order and everyday responsibilities. Even his servant Zakhar performs his duties passively.",
+lazinessText: "Dust, cobwebs on the walls, stains on the carpets, a forgotten towel on the sofa, and an unwashed plate from the previous evening all reveal Oblomov's indifference to order and everyday responsibilities. Even his servant Zakhar performs his duties passively.",
+
 apathyTitle: "Apathy and inactivity.",
-apathyText: "Dusty books, dried-up ink, and an old newspaper show that the character has abandoned his activities and has no desire to change anything. The sofa and dressing gown become symbols of Oblomovism — a state of comfort, passivity, and inability to lead an active life.",
+apathyText: "Dusty, yellowed books with open pages, dried-up ink, and an old newspaper show that the character has abandoned his activities and has no desire to change anything. The sofa and dressing gown become symbols of Oblomovism — a state of comfort, passivity, and inability to lead an active life.",
+
 purposeTitle: "Lack of purpose.",
-purposeText: "The books lie open, but their pages are covered with dust. This detail emphasizes Oblomov's lack of genuine interest in reading and intellectual activity.",
-characterWeaknessTitle: "Lack of determination.",
-characterWeaknessText: "The character makes no attempt to change his life and gradually adapts to his existing circumstances.",
-symbolTitle: "Symbolism of Details",
-mirrorTitle: "Mirrors.",
-mirrorAnalysis: "The dusty mirrors, which according to the author's description could serve as surfaces for writing notes rather than reflecting objects, symbolize Oblomov's lack of desire to look at himself objectively and reflect on his life.",
-sofaRobeTitle: "The Sofa and Dressing Gown.",
-sofaRobeAnalysis: "These objects become the character's constant companions. They emphasize his attachment to comfort, familiar routines, and avoidance of discomfort.",
-inkwellTitle: "The Inkwell.",
-inkwellAnalysis: "The dried ink symbolizes abandoned activities, unrealized plans, and a lack of practical action.",
+purposeText: "The books in the room lie open, but their pages are covered with dust. This suggests that Oblomov neither reads them nor shows interest in intellectual activity or new pursuits.",
+
 conclusionTitle: "Conclusion",
-conclusionText: "Thus, Oblomov's room becomes a metaphor for his inner world: neglect dominates the space just as stagnation dominates his life. Through the interior, Goncharov portrays the tragedy of a person who gradually abandons active life, sinking into apathy and dreams.",
+conclusionText: "Thus, Oblomov's room is a metaphor for his soul: neglect dominates the space just as stagnation dominates his life. Through this interior, Goncharov portrays the tragedy of a person who gradually abandons active life, sinking into apathy and dreams.",
+
 footer: "INSIDE THE CHARACTER · Literary Museum",
 
 descriptions: {
 sofa: {
 title: "Sofa",
-text: "The sofa occupies an important place in the description of Oblomov's room. It is connected with his familiar lifestyle, desire for peace, and reluctance to change. Together with the dressing gown, it symbolizes Oblomovism."
+text: "The sofa occupies an important place in the description of Oblomov's room. It is connected with his familiar lifestyle, desire for peace, and reluctance to change. It becomes one of the main symbols of Oblomovism."
 },
 robe: {
 title: "Dressing Gown",
@@ -493,15 +516,11 @@ text: "The dressing gown symbolizes domestic comfort and Oblomov's closed world.
 },
 desk: {
 title: "Writing Desk",
-text: "The writing desk is associated with Oblomov's thoughts, plans, and intentions. However, dust and neglected objects emphasize the contrast between his reflections and his inability to take action."
+text: "The writing desk is associated with Oblomov's thoughts, plans, and intentions. However, the neglected surroundings emphasize the contrast between his reflections and his inability to take action."
 },
 inkwell: {
 title: "Inkwell",
 text: "The dried-up inkwell is an expressive detail of the interior. It symbolizes abandoned activities, interrupted intellectual work, and plans that were never realized."
-},
-mirror: {
-title: "Mirror",
-text: "The dusty mirror no longer performs even its ordinary function. It symbolizes Oblomov's lack of desire to look at himself objectively and reflect on his situation."
 },
 slippers: {
 title: "Slippers",
@@ -513,45 +532,48 @@ text: "The slippers are associated with domestic comfort and Oblomov's habit of 
 mn: {
 back: "← Уран зохиолын музей рүү буцах",
 title: "Илья Обломовын өрөө",
-intro: "Иван Гончаровын романы гол дүр Илья Обломовын өрөө нь түүний зан чанар, амьдралын хэв маяг, дотоод байдлыг илэрхийлдэг.",
+
+intro: "Иван Гончаровын романы гол дүр Илья Обломовын өрөө нь зүгээр нэг орон зай биш юм. Энэ нь түүний зан чанар, амьдралын хэв маяг, дотоод байдлын тусгал болдог. Өрөөний орчин нь баатрын идэвхгүй байдал, үл хөдөлгөөн, сэтгэл санааны зогсонги байдлыг ойлгоход тусалдаг.",
+
+descriptionButton: "Өрөөний тайлбарыг унших →",
+
 explore: "ӨРӨӨГ СУДЛАХ",
 objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
 objectsIntro: "Обломовын дотоод ертөнцийн талаар юу өгүүлж болохыг мэдэхийн тулд нэгэн эд зүйлийг сонгоно уу.",
+
 sofa: "Буйдан",
 robe: "Халат",
 desk: "Бичгийн ширээ",
 inkwell: "Бэхний сав",
-mirror: "Толь",
 slippers: "Углааш",
+
 close: "Хаах",
+
 analysisLabel: "СЭТГЭЛ ЗҮЙН ШИНЖИЛГЭЭ",
-analysisTitle: "Өрөөний сэтгэл зүйн шинжилгээ",
-analysisIntroTitle: "Гадаад төрх ба бодит байдал",
+analysisTitle: "Өрөөний тайлбар ба сэтгэл зүйн шинжилгээ",
+
 analysisIntro: "Анх харахад өрөө нь маш сайхан тохижуулсан мэт санагдана: зандан модон бичгийн шүүгээ, торгон буйдан, дэлгэц, хивс, зураг, хүрэл болон шаазан эдлэл. Гэвч энэ нь зөвхөн өнгөц сэтгэгдэл юм. Анхааралтай ажиглавал хайхрамжгүй байдал, эмх замбараагүй байдал илэрнэ.",
+
 characterTitle: "Өрөө ба баатрын зан чанар",
+
 lazinessTitle: "Залхуурал ба цэвэрч бус байдал.",
 lazinessText: "Тоос, ханан дээрх аалзны тор, хивсэн дээрх толбо, буйдан дээр мартагдсан алчуур, өчигдрийн хоолны угаагаагүй таваг зэрэг нь Обломовын эмх цэгцэд хайхрамжгүй ханддагийг харуулна. Түүний зарц Захар хүртэл үүргээ идэвхгүй биелүүлдэг.",
+
 apathyTitle: "Идэвхгүй байдал.",
-apathyText: "Тоосонд дарагдсан номууд, хатсан бэх, хуучин сонин зэрэг нь баатар ажлаа орхиж, юу ч өөрчлөх хүсэлгүй болсныг илтгэнэ. Буйдан болон халат нь түүний идэвхгүй амьдралын бэлгэдэл болдог.",
+apathyText: "Тоосонд дарагдсан шарласан номууд, хатсан бэх, хуучин сонин зэрэг нь баатар ажлаа орхиж, юу ч өөрчлөх хүсэлгүй болсныг илтгэнэ. Буйдан болон халат нь түүний идэвхгүй амьдралын бэлгэдэл болдог.",
+
 purposeTitle: "Зорилгогүй байдал.",
-purposeText: "Номууд нээлттэй боловч хуудсууд нь тоосонд дарагдсан байдаг. Энэ нь Обломов унших болон оюуны үйл ажиллагаанд жинхэнэ сонирхолгүй болсныг илтгэнэ.",
-characterWeaknessTitle: "Шийдэмгий бус байдал.",
-characterWeaknessText: "Баатар амьдралаа өөрчлөхийг оролддоггүй бөгөөд одоогийн нөхцөл байдалдаа аажмаар дасдаг.",
-symbolTitle: "Эд зүйлсийн бэлгэдэл",
-mirrorTitle: "Толь.",
-mirrorAnalysis: "Зохиолчийн дүрслэлээр тоосонд дарагдсан толь нь эд зүйлсийг тусгахаас илүүтэй тэмдэглэл бичих гадаргуу мэт болжээ. Энэ нь Обломов өөрийгөө гаднаас нь харах, амьдралаа эргэцүүлэх хүсэлгүй байгааг бэлгэддэг.",
-sofaRobeTitle: "Буйдан ба халат.",
-sofaRobeAnalysis: "Эдгээр зүйлс нь баатрын салшгүй дагалдагчид болдог. Тэдгээр нь тав тухтай байдалд дассан, өөрчлөлтөөс зайлсхийдэг занг нь илэрхийлдэг.",
-inkwellTitle: "Бэхний сав.",
-inkwellAnalysis: "Хатсан бэх нь орхигдсон ажил, биелээгүй төлөвлөгөө, идэвхгүй байдлыг бэлгэддэг.",
+purposeText: "Өрөөнд байгаа номууд нээлттэй боловч хуудсууд нь тоосонд дарагдсан байдаг. Энэ нь Обломов тэдгээрийг уншдаггүй төдийгүй оюуны үйл ажиллагаа болон шинэ зүйлд сонирхолгүй болсныг харуулдаг.",
+
 conclusionTitle: "Дүгнэлт",
-conclusionText: "Ийнхүү Обломовын өрөө нь түүний дотоод ертөнцийн зүйрлэл болдог. Түүний амьдралд ч, өрөөнд нь ч хөдөлгөөн, хөгжил дэвшил дутагдаж байна. Гончаров энэхүү орчноор дамжуулан идэвхтэй амьдралаас аажмаар татгалзаж, идэвхгүй байдал, мөрөөдөлдөө автсан хүний эмгэнэлийг харуулжээ.",
+conclusionText: "Ийнхүү Обломовын өрөө нь түүний сэтгэлийн зүйрлэл болдог. Түүний амьдралд ч, өрөөнд нь ч хөдөлгөөн, хөгжил дэвшил дутагдаж байна. Гончаров энэхүү орчноор дамжуулан идэвхтэй амьдралаас аажмаар татгалзаж, идэвхгүй байдал, мөрөөдөлдөө автсан хүний эмгэнэлийг харуулжээ.",
+
 footer: "INSIDE THE CHARACTER · Уран зохиолын музей",
 
 descriptions: {
 sofa: {
 title: "Буйдан",
-text: "Буйдан нь Обломовын өрөөний дүрслэлд чухал байр суурь эзэлдэг. Энэ нь баатрын дассан амьдралын хэв маяг, амар тайван байдлыг эрхэмлэх хүсэлтэй холбоотой. Халаттай хамт түүний идэвхгүй амьдралын бэлгэдэл болдог."
+text: "Буйдан нь Обломовын өрөөний дүрслэлд чухал байр суурь эзэлдэг. Энэ нь баатрын дассан амьдралын хэв маяг, амар тайван байдлыг эрхэмлэх хүсэлтэй холбоотой. «Обломовщина»-гийн гол бэлгэдлүүдийн нэг юм."
 },
 robe: {
 title: "Халат",
@@ -559,19 +581,15 @@ text: "Халат нь гэрийн тав тух болон Обломовын 
 },
 desk: {
 title: "Бичгийн ширээ",
-text: "Бичгийн ширээ нь Обломовын бодол санаа, төлөвлөгөөтэй холбоотой. Харин тоос болон орхигдсон эд зүйлс нь түүний бодол санаа болон үйлдэл хийх чадварын хоорондох зөрчлийг илэрхийлдэг."
+text: "Бичгийн ширээ нь Обломовын бодол санаа, төлөвлөгөөтэй холбоотой. Харин түүний эргэн тойрны эмх замбараагүй байдал нь бодол санаа болон үйлдэл хийх чадварын хоорондох зөрчлийг илэрхийлдэг."
 },
 inkwell: {
 title: "Бэхний сав",
 text: "Хатсан бэхний сав нь өрөөний онцгой бэлгэдэлт зүйлсийн нэг юм. Энэ нь орхигдсон ажил, тасалдсан оюуны үйл ажиллагаа, биелээгүй төлөвлөгөөг илэрхийлдэг."
 },
-mirror: {
-title: "Толь",
-text: "Тоосонд дарагдсан толь нь ердийн үүргээ ч биелүүлэхээ больжээ. Энэ нь Обломов өөрийгөө гаднаас нь харж, нөхцөл байдлаа эргэцүүлэх хүсэлгүй байгааг бэлгэддэг."
-},
 slippers: {
 title: "Углааш",
-text: "Углааш нь гэрийн тав тух, танил орчиндоо үлдэх зуршилтай холбоотой. Энэ нь амар тайван байдлыг эрхэмлэж, идэвхтэй амьдралаас зайлсхийдэг хүний дүрийг улам тодруулдаг."
+text: "Углааш нь гэрийн тав тух, танил орчиндоо үлдэх зуршилтай холбоотой. Энэ нь амар тайван байдлыг эрхэмлэж, идэвхтэй амьдралаас зайлсхийдэг хүний дүрийг тодруулдаг."
 }
 }
 }
@@ -618,8 +636,7 @@ showObject(currentObject);
 }
 
 function showObject(name) {
-const descriptions = translations[currentLanguage].descriptions;
-const object = descriptions[name];
+const object = translations[currentLanguage].descriptions[name];
 
 if (!object) return;
 
@@ -648,6 +665,7 @@ savedLanguage = localStorage.getItem("preferredLanguage") || "ru";
 } catch (error) {}
 
 setLanguage(savedLanguage);
+
 </script>
 
 </body>
