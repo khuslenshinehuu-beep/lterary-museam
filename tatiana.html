@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,6 +12,10 @@
 margin: 0;
 padding: 0;
 box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
 }
 
 body {
@@ -126,9 +129,28 @@ margin-top: 30px;
 }
 
 .object {
+display: block;
+width: 100%;
+text-align: left;
 background: #EAE2D3;
 padding: 24px;
 border: 1px solid #D8CBB7;
+font-family: Georgia, serif;
+color: #493B30;
+cursor: pointer;
+transition: 0.25s;
+}
+
+.object:hover {
+background: #E2DDCF;
+color: #493B30;
+border-color: #899477;
+transform: translateY(-3px);
+}
+
+.object.active {
+border: 1px solid #899477;
+background: #E2DDCF;
 }
 
 .object h3 {
@@ -140,6 +162,15 @@ margin-bottom: 10px;
 .object p {
 color: #75685A;
 font-size: 14px;
+line-height: 1.6;
+}
+
+.object-hint {
+display: block;
+margin-top: 15px;
+color: #899477;
+font-size: 12px;
+letter-spacing: 1px;
 }
 
 .analysis {
@@ -147,6 +178,7 @@ background: #EAE2D3;
 padding: 35px;
 margin-top: 25px;
 border-left: 3px solid #899477;
+scroll-margin-top: 30px;
 }
 
 .analysis h3 {
@@ -157,6 +189,42 @@ font-size: 23px;
 .analysis p {
 color: #75685A;
 margin-top: 12px;
+}
+
+.room-analysis {
+margin-top: 55px;
+}
+
+.room-analysis h3 {
+font-size: 21px;
+font-weight: normal;
+color: #6F7C60;
+margin: 30px 0 10px;
+}
+
+.room-analysis p {
+color: #75685A;
+margin-bottom: 15px;
+}
+
+.room-analysis blockquote {
+margin: 25px 0;
+padding: 20px 25px;
+background: #EAE2D3;
+border-left: 3px solid #899477;
+color: #493B30;
+font-style: italic;
+}
+
+.conclusion {
+background: #EAE2D3;
+padding: 30px;
+margin-top: 35px;
+border-left: 3px solid #899477;
+}
+
+.conclusion h3 {
+margin-top: 0;
 }
 
 footer {
@@ -183,6 +251,10 @@ padding: 50px 7% 40px;
 header {
 padding: 20px 5%;
 }
+
+.analysis {
+padding: 25px;
+}
 }
 </style>
 </head>
@@ -200,7 +272,9 @@ padding: 20px 5%;
 </header>
 
 <div class="hero">
-<div class="subtitle" data-i18n="subtitle">ALEXANDER PUSHKIN · EUGENE ONEGIN</div>
+<div class="subtitle" data-i18n="subtitle">
+АЛЕКСАНДР ПУШКИН · «ЕВГЕНИЙ ОНЕГИН»
+</div>
 
 <h1 data-i18n="title">Комната Татьяны Лариной</h1>
 
@@ -216,9 +290,13 @@ src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/tatiana_room.g
 alt="3D reconstruction of Tatiana Larina's room"
 camera-controls
 auto-rotate
+auto-rotate-delay="3000"
+rotation-per-second="15deg"
 shadow-intensity="1"
 exposure="1"
-environment-image="neutral">
+environment-image="neutral"
+interaction-prompt="auto"
+loading="eager">
 </model-viewer>
 
 <p class="viewer-note" data-i18n="viewerNote">
@@ -227,6 +305,7 @@ environment-image="neutral">
 </div>
 
 <section class="content">
+
 <h2 data-i18n="aboutTitle">О пространстве</h2>
 
 <p class="description" data-i18n="aboutText">
@@ -234,93 +313,149 @@ environment-image="neutral">
 личного пространства Татьяны Лариной — героини романа
 Александра Сергеевича Пушкина «Евгений Онегин».
 Интерьер вдохновлён эпохой, образом героини и её
-литературными особенностями. Книги, письма и окно
+литературными особенностями. Книги, письма и балкон
 становятся важными элементами визуального повествования.
 </p>
+
 </section>
 
 <section class="content">
+
 <h2 data-i18n="objectsTitle">Предметы и их значение</h2>
 
 <p class="description" data-i18n="objectsIntro">
 Каждый предмет позволяет рассмотреть отдельную сторону
-характера героини. Изучите карточки, чтобы узнать больше.
+характера героини. Нажмите на карточку, чтобы узнать больше.
 </p>
 
 <div class="objects">
 
-<div class="object">
-<h3 data-i18n="object1Title">01 · Письменный стол</h3>
+<button class="object" type="button" onclick="showObject('balcony')">
+<h3 data-i18n="object1Title">01 · Балкон</h3>
 <p data-i18n="object1Text">
-Письма, перо и чернильница напоминают о стремлении
-Татьяны выразить свои чувства. Стол становится
-символом её внутреннего мира.
+Пространство, связывающее Татьяну с природой и тишиной.
 </p>
-</div>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
 
-<div class="object">
+<button class="object" type="button" onclick="showObject('books')">
 <h3 data-i18n="object2Title">02 · Книги</h3>
 <p data-i18n="object2Text">
-Книги связаны с воображением Татьяны, её интересом
-к литературе и романтическим представлением о жизни.
+Источник её воображения, романтических представлений и размышлений.
 </p>
-</div>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
 
-<div class="object">
-<h3 data-i18n="object3Title">03 · Окно</h3>
+<button class="object" type="button" onclick="showObject('desk')">
+<h3 data-i18n="object3Title">03 · Письменный стол</h3>
 <p data-i18n="object3Text">
-Окно открывает вид на природу и символически
-связывает личное пространство героини с окружающим миром.
+Место, связанное с письмами, личными чувствами и уединением.
 </p>
-</div>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
 
-<div class="object">
-<h3 data-i18n="object4Title">04 · Зеркало</h3>
+<button class="object" type="button" onclick="showObject('window')">
+<h3 data-i18n="object4Title">04 · Окно</h3>
 <p data-i18n="object4Text">
-Зеркало может символизировать обращённость героини
-к собственным переживаниям и размышлениям.
+Символическая граница между личным пространством и природой.
 </p>
-</div>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
 
-<div class="object">
-<h3 data-i18n="object5Title">05 · Кровать</h3>
+<button class="object" type="button" onclick="showObject('bookshelf')">
+<h3 data-i18n="object5Title">05 · Книжная полка</h3>
 <p data-i18n="object5Text">
-Кровать обозначает наиболее личную часть комнаты —
-пространство отдыха, тишины и уединения.
+Отражение литературных интересов и внутреннего мира героини.
 </p>
-</div>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
 
-<div class="object">
-<h3 data-i18n="object6Title">06 · Рукоделие</h3>
+<button class="object" type="button" onclick="showObject('interior')">
+<h3 data-i18n="object6Title">06 · Простая обстановка</h3>
 <p data-i18n="object6Text">
-Рукоделие напоминает о повседневной жизни девушки
-дворянского общества начала XIX века.
+Отсутствие показной роскоши подчёркивает естественность Татьяны.
+</p>
+<span class="object-hint" data-i18n="cardHint">НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →</span>
+</button>
+
+</div>
+
+<div class="analysis" id="analysis">
+<h3 data-i18n="startTitle">Начните исследование</h3>
+<p data-i18n="startText">
+Выберите одну из карточек выше. Здесь появится
+подробное описание предмета и его значения.
 </p>
 </div>
 
-</div>
 </section>
 
-<section class="content">
+<section class="content room-analysis">
+
 <h2 data-i18n="analysisTitle">Психологический анализ</h2>
 
-<div class="analysis">
-<h3 data-i18n="analysisHeading">Комната как отражение внутреннего мира</h3>
+<h3 data-i18n="natureTitle">1. Близость к природе</h3>
 
-<p data-i18n="analysisText1">
-Интерьер построен на сочетании уединения, литературных
-предметов и связи с природой. Письменный стол и книги
-акцентируют внимание на воображении и эмоциональной
-жизни героини. Спокойная цветовая гамма и мягкое
-освещение создают атмосферу задумчивости.
+<p data-i18n="natureText">
+Одной из важных особенностей Татьяны является её связь
+с природой. Балкон становится местом наблюдения за
+окружающим миром и встречи с наступающим утром.
+Эта деталь подчёркивает её любовь к тишине,
+созерцанию и уединению.
 </p>
 
-<p data-i18n="analysisText2">
-Таким образом, пространство можно рассматривать
-как художественный способ представить внутренний мир
-Татьяны, её чувствительность и склонность к размышлениям.
+<blockquote data-i18n="natureQuote">
+«Она любила на балконе
+Предупреждать зари восход».
+</blockquote>
+
+<h3 data-i18n="booksTitle">2. Книги и воображение</h3>
+
+<p data-i18n="booksText">
+Литература занимает особое место в жизни Татьяны.
+Сентиментальные романы формируют её представления
+о любви, чувствах и человеческих отношениях.
+Через книжные сюжеты она пытается понять окружающий мир.
+</p>
+
+<blockquote data-i18n="booksQuote">
+«Ей рано нравились романы;
+Они ей заменяли всё».
+</blockquote>
+
+<h3 data-i18n="solitudeTitle">3. Уединение и внутренний мир</h3>
+
+<p data-i18n="solitudeText">
+Возможность писать в своей комнате подчёркивает
+потребность Татьяны в личном пространстве.
+Здесь она может оставаться наедине со своими мыслями,
+переживаниями и чувствами. Комната становится
+местом внутренней жизни героини.
+</p>
+
+<h3 data-i18n="simplicityTitle">4. Простота и естественность</h3>
+
+<p data-i18n="simplicityText">
+В отличие от вычурных интерьеров, связанных с
+демонстрацией богатства, пространство Татьяны
+представлено как спокойное и скромное. Такая
+обстановка соответствует её задумчивости,
+искренности и непохожести на окружающих.
+</p>
+
+<div class="conclusion">
+<h3 data-i18n="conclusionTitle">Вывод</h3>
+
+<p data-i18n="conclusionText">
+Комната Татьяны Лариной отражает её мечтательность,
+чувствительность, любовь к литературе и близость
+к природе. Балкон, книги и письменный стол помогают
+представить героиню как человека с богатым внутренним
+миром, для которого уединение и размышления имеют
+особое значение.
 </p>
 </div>
+
 </section>
 
 <footer data-i18n="footer">
@@ -337,26 +472,65 @@ title: "Комната Татьяны Лариной",
 intro: "Пространство молодой дворянки, в котором через книги, письма и окружающие предметы раскрывается её внутренний мир.",
 viewerNote: "Вращайте модель, чтобы исследовать комнату со всех сторон.",
 aboutTitle: "О пространстве",
-aboutText: "Комната представляет собой художественную реконструкцию личного пространства Татьяны Лариной — героини романа Александра Сергеевича Пушкина «Евгений Онегин». Интерьер вдохновлён эпохой, образом героини и её литературными особенностями. Книги, письма и окно становятся важными элементами визуального повествования.",
+aboutText: "Комната представляет собой художественную реконструкцию личного пространства Татьяны Лариной — героини романа Александра Сергеевича Пушкина «Евгений Онегин». Интерьер вдохновлён эпохой, образом героини и её литературными особенностями. Книги, письма и балкон становятся важными элементами визуального повествования.",
 objectsTitle: "Предметы и их значение",
-objectsIntro: "Каждый предмет позволяет рассмотреть отдельную сторону характера героини. Изучите карточки, чтобы узнать больше.",
-object1Title: "01 · Письменный стол",
-object1Text: "Письма, перо и чернильница напоминают о стремлении Татьяны выразить свои чувства. Стол становится символом её внутреннего мира.",
+objectsIntro: "Каждый предмет позволяет рассмотреть отдельную сторону характера героини. Нажмите на карточку, чтобы узнать больше.",
+cardHint: "НАЖМИТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ →",
+object1Title: "01 · Балкон",
+object1Text: "Пространство, связывающее Татьяну с природой и тишиной.",
 object2Title: "02 · Книги",
-object2Text: "Книги связаны с воображением Татьяны, её интересом к литературе и романтическим представлением о жизни.",
-object3Title: "03 · Окно",
-object3Text: "Окно открывает вид на природу и символически связывает личное пространство героини с окружающим миром.",
-object4Title: "04 · Зеркало",
-object4Text: "Зеркало может символизировать обращённость героини к собственным переживаниям и размышлениям.",
-object5Title: "05 · Кровать",
-object5Text: "Кровать обозначает наиболее личную часть комнаты — пространство отдыха, тишины и уединения.",
-object6Title: "06 · Рукоделие",
-object6Text: "Рукоделие напоминает о повседневной жизни девушки дворянского общества начала XIX века.",
+object2Text: "Источник её воображения, романтических представлений и размышлений.",
+object3Title: "03 · Письменный стол",
+object3Text: "Место, связанное с письмами, личными чувствами и уединением.",
+object4Title: "04 · Окно",
+object4Text: "Символическая граница между личным пространством и природой.",
+object5Title: "05 · Книжная полка",
+object5Text: "Отражение литературных интересов и внутреннего мира героини.",
+object6Title: "06 · Простая обстановка",
+object6Text: "Отсутствие показной роскоши подчёркивает естественность Татьяны.",
+startTitle: "Начните исследование",
+startText: "Выберите одну из карточек выше. Здесь появится подробное описание предмета и его значения.",
 analysisTitle: "Психологический анализ",
-analysisHeading: "Комната как отражение внутреннего мира",
-analysisText1: "Интерьер построен на сочетании уединения, литературных предметов и связи с природой. Письменный стол и книги акцентируют внимание на воображении и эмоциональной жизни героини. Спокойная цветовая гамма и мягкое освещение создают атмосферу задумчивости.",
-analysisText2: "Таким образом, пространство можно рассматривать как художественный способ представить внутренний мир Татьяны, её чувствительность и склонность к размышлениям.",
-footer: "INSIDE THE CHARACTER · LITERARY ROOMS PROJECT"
+natureTitle: "1. Близость к природе",
+natureText: "Одной из важных особенностей Татьяны является её связь с природой. Балкон становится местом наблюдения за окружающим миром и встречи с наступающим утром. Эта деталь подчёркивает её любовь к тишине, созерцанию и уединению.",
+natureQuote: "«Она любила на балконе Предупреждать зари восход».",
+booksTitle: "2. Книги и воображение",
+booksText: "Литература занимает особое место в жизни Татьяны. Сентиментальные романы формируют её представления о любви, чувствах и человеческих отношениях. Через книжные сюжеты она пытается понять окружающий мир.",
+booksQuote: "«Ей рано нравились романы; Они ей заменяли всё».",
+solitudeTitle: "3. Уединение и внутренний мир",
+solitudeText: "Возможность писать в своей комнате подчёркивает потребность Татьяны в личном пространстве. Здесь она может оставаться наедине со своими мыслями, переживаниями и чувствами. Комната становится местом внутренней жизни героини.",
+simplicityTitle: "4. Простота и естественность",
+simplicityText: "В отличие от вычурных интерьеров, связанных с демонстрацией богатства, пространство Татьяны представлено как спокойное и скромное. Такая обстановка соответствует её задумчивости, искренности и непохожести на окружающих.",
+conclusionTitle: "Вывод",
+conclusionText: "Комната Татьяны Лариной отражает её мечтательность, чувствительность, любовь к литературе и близость к природе. Балкон, книги и письменный стол помогают представить героиню как человека с богатым внутренним миром, для которого уединение и размышления имеют особое значение.",
+footer: "INSIDE THE CHARACTER · LITERARY ROOMS PROJECT",
+
+descriptions: {
+balcony: {
+title: "Балкон",
+text: "Балкон символически связывает личное пространство Татьяны с природой. Пушкин пишет, что героиня любила встречать на нём восход солнца. Эта деталь раскрывает её склонность к созерцанию, тишине и наблюдению за окружающим миром."
+},
+books: {
+title: "Книги",
+text: "Чтение занимает важное место в жизни Татьяны. Сентиментальные романы становятся для неё источником представлений о любви и человеческих отношениях. Книги раскрывают её мечтательность и богатое воображение, но одновременно показывают, как литературные идеалы влияют на её восприятие действительности."
+},
+desk: {
+title: "Письменный стол",
+text: "Письменный стол связан с возможностью писать и выражать свои чувства. Он становится символом личного пространства, где Татьяна может остаться наедине со своими мыслями. Именно здесь особенно ясно проявляется её внутренняя жизнь."
+},
+window: {
+title: "Окно",
+text: "Окно можно рассматривать как границу между внутренним миром героини и окружающей природой. Оно помогает создать образ комнаты, в которой Татьяна не отрывается от внешнего мира, а наблюдает за ним и размышляет о нём."
+},
+bookshelf: {
+title: "Книжная полка",
+text: "Книги в комнате подчёркивают значимость литературы для Татьяны. Через прочитанные произведения она формирует свои представления о чувствах и судьбе. Книжная полка становится визуальным знаком её увлечённости чтением."
+},
+interior: {
+title: "Простая обстановка",
+text: "Скромный интерьер помогает передать естественность и отсутствие стремления к показной роскоши. В художественной реконструкции простота обстановки подчёркивает задумчивый характер Татьяны и её сосредоточенность на внутреннем мире."
+}
+}
 },
 
 en: {
@@ -366,26 +540,65 @@ title: "Tatiana Larina's Room",
 intro: "The personal space of a young noblewoman, where her inner world is revealed through books, letters, and the objects around her.",
 viewerNote: "Rotate the model to explore the room from every angle.",
 aboutTitle: "About the Space",
-aboutText: "This room is an artistic reconstruction of Tatiana Larina's personal space, a character from Alexander Pushkin's novel Eugene Onegin. The interior is inspired by the historical period, the character's personality, and her literary portrayal. Books, letters, and the window become important elements of the visual narrative.",
+aboutText: "This room is an artistic reconstruction of Tatiana Larina's personal space, a character from Alexander Pushkin's novel Eugene Onegin. The interior is inspired by the historical period, the character's personality, and her literary portrayal. Books, letters, and the balcony become important elements of the visual narrative.",
 objectsTitle: "Objects and Their Meaning",
-objectsIntro: "Each object reveals a different aspect of the heroine's character. Explore the cards to learn more.",
-object1Title: "01 · Writing Desk",
-object1Text: "Letters, a quill, and an inkwell reflect Tatiana's desire to express her feelings. The desk becomes a symbol of her inner world.",
+objectsIntro: "Each object reveals a different aspect of the heroine's character. Click on a card to learn more.",
+cardHint: "CLICK TO LEARN MORE →",
+object1Title: "01 · Balcony",
+object1Text: "A space connecting Tatiana with nature and quiet reflection.",
 object2Title: "02 · Books",
-object2Text: "Books are connected with Tatiana's imagination, her interest in literature, and her romantic view of life.",
-object3Title: "03 · Window",
-object3Text: "The window offers a view of nature and symbolically connects the heroine's private space with the world around her.",
-object4Title: "04 · Mirror",
-object4Text: "The mirror may symbolize the heroine's attention to her own emotions and reflections.",
-object5Title: "05 · Bed",
-object5Text: "The bed represents the most private part of the room — a space for rest, silence, and solitude.",
-object6Title: "06 · Handicrafts",
-object6Text: "Handicrafts reflect the everyday life of a young woman in early nineteenth-century noble society.",
+object2Text: "A source of her imagination, romantic ideals, and reflections.",
+object3Title: "03 · Writing Desk",
+object3Text: "A place associated with letters, personal feelings, and solitude.",
+object4Title: "04 · Window",
+object4Text: "A symbolic boundary between private space and nature.",
+object5Title: "05 · Bookshelf",
+object5Text: "A reflection of the heroine's literary interests and inner world.",
+object6Title: "06 · Simple Interior",
+object6Text: "The absence of excessive luxury emphasizes Tatiana's natural character.",
+startTitle: "Begin Your Exploration",
+startText: "Choose one of the cards above. A detailed description of the object and its meaning will appear here.",
 analysisTitle: "Psychological Analysis",
-analysisHeading: "The Room as a Reflection of the Inner World",
-analysisText1: "The interior combines solitude, literary objects, and a connection with nature. The writing desk and books draw attention to the heroine's imagination and emotional life. The calm colour palette and soft lighting create an atmosphere of thoughtfulness.",
-analysisText2: "Thus, the space can be viewed as an artistic way of presenting Tatiana's inner world, her sensitivity, and her reflective nature.",
-footer: "INSIDE THE CHARACTER · LITERARY ROOMS PROJECT"
+natureTitle: "1. Connection with Nature",
+natureText: "One of Tatiana's important characteristics is her connection with nature. The balcony becomes a place from which she observes the world and welcomes the approaching morning. This detail emphasizes her love of silence, contemplation, and solitude.",
+natureQuote: "\"She loved, upon the balcony, To greet the rising dawn.\"",
+booksTitle: "2. Books and Imagination",
+booksText: "Literature holds a special place in Tatiana's life. Sentimental novels shape her ideas about love, emotions, and human relationships. Through literary stories, she tries to understand the world around her.",
+booksQuote: "\"She early loved romances; They replaced everything for her.\"",
+solitudeTitle: "3. Solitude and Inner World",
+solitudeText: "The possibility of writing in her room emphasizes Tatiana's need for personal space. Here she can remain alone with her thoughts, experiences, and feelings. The room becomes a place for her inner life.",
+simplicityTitle: "4. Simplicity and Naturalness",
+simplicityText: "Unlike elaborate interiors designed to display wealth, Tatiana's space is presented as calm and modest. This atmosphere reflects her thoughtful, sincere nature and her difference from those around her.",
+conclusionTitle: "Conclusion",
+conclusionText: "Tatiana Larina's room reflects her dreaminess, sensitivity, love of literature, and connection with nature. The balcony, books, and writing desk help portray her as a person with a rich inner world, for whom solitude and reflection are especially important.",
+footer: "INSIDE THE CHARACTER · LITERARY ROOMS PROJECT",
+
+descriptions: {
+balcony: {
+title: "Balcony",
+text: "The balcony symbolically connects Tatiana's private space with nature. Pushkin writes that she loved to watch the sunrise from it. This detail reveals her tendency toward contemplation, silence, and observing the world around her."
+},
+books: {
+title: "Books",
+text: "Reading plays an important role in Tatiana's life. Sentimental novels become a source of her ideas about love and human relationships. Books reveal her dreaminess and imagination, while also showing how literary ideals influence her perception of reality."
+},
+desk: {
+title: "Writing Desk",
+text: "The writing desk is associated with the ability to write and express feelings. It becomes a symbol of personal space where Tatiana can be alone with her thoughts. Her inner life is especially clear through this detail."
+},
+window: {
+title: "Window",
+text: "The window can be viewed as a boundary between the heroine's inner world and the surrounding nature. It helps create the image of a room in which Tatiana remains connected to the outside world, observing and reflecting on it."
+},
+bookshelf: {
+title: "Bookshelf",
+text: "The books in the room emphasize the importance of literature to Tatiana. Through the works she reads, she develops her ideas about feelings and destiny. The bookshelf becomes a visual sign of her love of reading."
+},
+interior: {
+title: "Simple Interior",
+text: "The modest interior helps convey naturalness and an absence of ostentatious luxury. In this artistic reconstruction, simplicity emphasizes Tatiana's thoughtful character and focus on her inner world."
+}
+}
 },
 
 mn: {
@@ -395,38 +608,111 @@ title: "Татьяна Ларинагийн өрөө",
 intro: "Ном, захидал болон эргэн тойрны эд зүйлсээр дамжуулан залуу язгууртан бүсгүйн дотоод ертөнцийг илэрхийлэх хувийн орон зай.",
 viewerNote: "Өрөөг бүх талаас нь судлахын тулд загварыг эргүүлээрэй.",
 aboutTitle: "Орон зайн тухай",
-aboutText: "Энэхүү өрөө нь Александр Пушкиний «Евгений Онегин» романы дүр Татьяна Ларинагийн хувийн орон зайн уран сайхны сэргээн бүтээлт юм. Өрөөний зохион байгуулалтыг тухайн үеийн түүхэн орчин, баатрын дүр төрх болон уран зохиолын онцлогоос санаа авч бүтээсэн. Ном, захидал, цонх нь дүрслэлийн чухал хэсгүүд юм.",
+aboutText: "Энэхүү өрөө нь Александр Пушкиний «Евгений Онегин» романы дүр Татьяна Ларинагийн хувийн орон зайн уран сайхны сэргээн бүтээлт юм. Өрөөний зохион байгуулалтыг тухайн үеийн түүхэн орчин, баатрын дүр төрх болон уран зохиолын онцлогоос санаа авч бүтээсэн. Ном, захидал, тагт нь дүрслэлийн чухал хэсгүүд юм.",
 objectsTitle: "Эд зүйлс ба тэдгээрийн утга",
-objectsIntro: "Эд зүйл бүр баатрын зан чанарын өөр өөр талыг харуулдаг. Дэлгэрэнгүй мэдээллийг картуудаас уншаарай.",
-object1Title: "01 · Бичгийн ширээ",
-object1Text: "Захидал, үзэг, бэхний сав нь Татьяна сэтгэл хөдлөлөө илэрхийлэхийг хүсдэг байсныг сануулдаг. Бичгийн ширээ нь түүний дотоод ертөнцийн бэлгэдэл болдог.",
+objectsIntro: "Эд зүйл бүр баатрын зан чанарын өөр өөр талыг харуулдаг. Дэлгэрэнгүй мэдээллийг харахын тулд карт дээр дарна уу.",
+cardHint: "ДЭЛГЭРЭНГҮЙГ ҮЗЭХИЙН ТУЛД ДАРНА УУ →",
+object1Title: "01 · Тагт",
+object1Text: "Татьянаг байгаль болон нам гүм байдалтай холбодог орон зай.",
 object2Title: "02 · Номууд",
-object2Text: "Номууд нь Татьянагийн төсөөлөн бодох чадвар, уран зохиолд дуртай байдал болон амьдралыг романтик байдлаар төсөөлдөг зан чанартай холбоотой.",
-object3Title: "03 · Цонх",
-object3Text: "Цонхоор байгалийг харах боломжтой бөгөөд энэ нь баатрын хувийн орон зайг хүрээлэн буй ертөнцтэй бэлгэдлийн хувьд холбодог.",
-object4Title: "04 · Толь",
-object4Text: "Толь нь баатар өөрийн мэдрэмж, бодол санаандаа анхаарлаа хандуулдаг байдлыг бэлгэдэж болно.",
-object5Title: "05 · Ор",
-object5Text: "Ор нь өрөөний хамгийн хувийн хэсэг болох амрах, нам гүм байх, ганцаараа байх орон зайг илэрхийлдэг.",
-object6Title: "06 · Гар урлал",
-object6Text: "Гар урлал нь XIX зууны эхэн үеийн язгууртны нийгэмд амьдарч байсан залуу бүсгүйн өдөр тутмын амьдралыг сануулдаг.",
+object2Text: "Түүний төсөөлөл, романтик үзэл бодол, эргэцүүллийн эх сурвалж.",
+object3Title: "03 · Бичгийн ширээ",
+object3Text: "Захидал, хувийн мэдрэмж болон ганцаардалтай холбоотой орон зай.",
+object4Title: "04 · Цонх",
+object4Text: "Хувийн орон зай болон байгалийн хоорондох бэлгэдлийн зааг.",
+object5Title: "05 · Номын тавиур",
+object5Text: "Баатрын уран зохиолын сонирхол болон дотоод ертөнцийн тусгал.",
+object6Title: "06 · Даруухан орчин",
+object6Text: "Илүүдэл тансаг байдалгүй орчин нь Татьянагийн энгийн зан чанарыг тодотгодог.",
+startTitle: "Судалгаагаа эхлүүлээрэй",
+startText: "Дээрх картуудаас нэгийг сонгоно уу. Энд тухайн эд зүйл болон түүний утгын дэлгэрэнгүй тайлбар гарч ирнэ.",
 analysisTitle: "Сэтгэл зүйн шинжилгээ",
-analysisHeading: "Дотоод ертөнцийн тусгал болох өрөө",
-analysisText1: "Өрөөний орчин нь ганцаардмал байдал, уран зохиолын эд зүйлс болон байгальтай холбогдох мэдрэмжийг хослуулдаг. Бичгийн ширээ, номууд нь баатрын төсөөлөл болон сэтгэл хөдлөлийн амьдралыг онцолдог. Тайван өнгөний зохицол, зөөлөн гэрэлтүүлэг нь эргэцүүлэн бодох уур амьсгалыг бүрдүүлдэг.",
-analysisText2: "Иймээс энэ орон зайг Татьянагийн дотоод ертөнц, мэдрэмжтэй байдал болон эргэцүүлэн бодох зан чанарыг уран сайхны аргаар илэрхийлсэн хэлбэр гэж үзэж болно.",
-footer: "INSIDE THE CHARACTER · УРАН ЗОХИОЛЫН ӨРӨӨНҮҮД ТӨСӨЛ"
+natureTitle: "1. Байгальтай ойр байдал",
+natureText: "Татьянагийн чухал онцлогуудын нэг нь байгальтай холбоотой байдал юм. Тагт нь түүний эргэн тойрны ертөнцийг ажиглаж, өглөөний нарыг угтах орон зай болдог. Энэ нь түүний нам гүм байдал, эргэцүүлэл болон ганцаардлыг эрхэмлэдгийг харуулдаг.",
+natureQuote: "«Тэр тагтан дээр нар мандахыг угтах дуртай байв».",
+booksTitle: "2. Ном ба төсөөлөл",
+booksText: "Уран зохиол Татьянагийн амьдралд онцгой байр суурь эзэлдэг. Сэтгэл хөдлөлийн романууд нь хайр дурлал, мэдрэмж болон хүний харилцааны талаарх түүний ойлголтыг бүрдүүлдэг. Тэрээр номын үйл явдлаар дамжуулан эргэн тойрны ертөнцийг ойлгохыг хичээдэг.",
+booksQuote: "«Тэр романд эртнээс дуртай байсан; тэд түүнд бүхнийг орлодог байв».",
+solitudeTitle: "3. Ганцаардал ба дотоод ертөнц",
+solitudeText: "Өөрийн өрөөнд бичих боломж нь Татьянагийн хувийн орон зай хэрэгтэй байдгийг харуулдаг. Энд тэрээр бодол санаа, мэдрэмжтэйгээ ганцаараа үлдэж чадна. Өрөө нь түүний дотоод амьдралын орон зай болдог.",
+simplicityTitle: "4. Энгийн байдал ба жам ёсны зан чанар",
+simplicityText: "Баялгийг харуулах зориулалттай тансаг интерьерээс ялгаатай нь Татьянагийн орон зай тайван, даруухан байдлаар дүрслэгддэг. Энэ орчин нь түүний бодлогоширсон, чин сэтгэлтэй зан чанар болон бусдаас ялгаатай байдлыг илэрхийлдэг.",
+conclusionTitle: "Дүгнэлт",
+conclusionText: "Татьяна Ларинагийн өрөө нь түүний мөрөөдөмтгий, мэдрэмтгий зан чанар, уран зохиолд дуртай байдал болон байгальтай ойр байдлыг илэрхийлдэг. Тагт, номууд болон бичгийн ширээ нь ганцаардал, эргэцүүлэл чухал байр суурь эзэлдэг баялаг дотоод ертөнцтэй баатрын дүрийг харуулдаг.",
+footer: "INSIDE THE CHARACTER · УРАН ЗОХИОЛЫН ӨРӨӨНҮҮД ТӨСӨЛ",
+
+descriptions: {
+balcony: {
+title: "Тагт",
+text: "Тагт нь Татьянагийн хувийн орон зайг байгальтай бэлгэдлийн хувьд холбодог. Пушкин түүнийг тагтан дээрээс нар мандахыг угтах дуртай байсан гэж бичжээ. Энэ нь түүний эргэцүүлэн бодох, нам гүм байдалд дуртай зан чанарыг харуулдаг."
+},
+books: {
+title: "Номууд",
+text: "Ном унших нь Татьянагийн амьдралд чухал байр суурь эзэлдэг. Сэтгэл хөдлөлийн романууд нь хайр дурлал болон хүний харилцааны талаарх ойлголтын эх сурвалж болдог. Номууд түүний мөрөөдөмтгий, төсөөлөн бодох чадварыг илэрхийлэхийн зэрэгцээ уран зохиолын үзэл санаа бодит байдлыг хэрхэн ойлгоход нь нөлөөлдгийг харуулдаг."
+},
+desk: {
+title: "Бичгийн ширээ",
+text: "Бичгийн ширээ нь захидал бичих, мэдрэмжээ илэрхийлэхтэй холбоотой. Энэ нь Татьяна өөрийн бодол санаатай ганцаараа үлдэх хувийн орон зайн бэлгэдэл болдог. Түүний дотоод ертөнц энэ эд зүйлээр дамжин тод харагддаг."
+},
+window: {
+title: "Цонх",
+text: "Цонхыг баатрын дотоод ертөнц болон хүрээлэн буй байгалийн хоорондох зааг гэж үзэж болно. Энэ нь Татьяна гадаад ертөнцөөс тасраагүй, харин түүнийг ажиглаж, эргэцүүлэн боддог өрөөний дүр төрхийг бий болгодог."
+},
+bookshelf: {
+title: "Номын тавиур",
+text: "Өрөөн дэх номууд нь Татьянагийн хувьд уран зохиол ямар чухал болохыг харуулдаг. Уншсан бүтээлүүдээрээ дамжуулан тэрээр мэдрэмж, хувь заяаны талаарх ойлголтоо бүрдүүлдэг. Номын тавиур нь түүний ном унших дуртай байдлын дүрслэл болдог."
+},
+interior: {
+title: "Даруухан орчин",
+text: "Даруухан интерьер нь жам ёсны байдал болон илүүдэл тансаг байдлыг эрхэмлэдэггүй зан чанарыг илэрхийлдэг. Энэхүү уран сайхны сэргээн бүтээлтэд энгийн орчин нь Татьянагийн бодлогоширсон зан чанар, дотоод ертөнцдөө төвлөрдөг байдлыг тодотгодог."
+}
+}
 }
 
 };
 
+let currentLanguage = "ru";
+let currentObject = null;
+
+function showObject(object) {
+const selected = translations[currentLanguage].descriptions[object];
+
+if (!selected) return;
+
+currentObject = object;
+
+document.querySelectorAll(".object").forEach(button => {
+button.classList.toggle(
+"active",
+button.getAttribute("onclick") === `showObject('${object}')`
+);
+});
+
+const analysis = document.getElementById("analysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h3");
+heading.textContent = selected.title;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = selected.text;
+
+analysis.append(heading, paragraph);
+}
+
 function setLanguage(lang) {
 if (!translations[lang]) return;
 
+currentLanguage = lang;
 document.documentElement.lang = lang;
 
 document.querySelectorAll("[data-i18n]").forEach(element => {
 const key = element.dataset.i18n;
-element.textContent = translations[lang][key];
+const translatedText = translations[lang][key];
+
+if (translatedText !== undefined) {
+element.textContent = translatedText;
+}
 });
 
 document.querySelectorAll("[data-lang]").forEach(button => {
@@ -438,12 +724,27 @@ lang === "en"
 ? "3D reconstruction of Tatiana Larina's room"
 : lang === "mn"
 ? "Татьяна Ларинагийн өрөөний 3D загвар"
-: "3D-р сэргээн бүтээсэн Татьяна Ларинагийн өрөө";
+: "Трёхмерная реконструкция комнаты Татьяны Лариной";
 
 try {
 localStorage.setItem("preferredLanguage", lang);
 } catch (error) {
 // The page works even if local storage is unavailable.
+}
+
+if (currentObject) {
+showObject(currentObject);
+} else {
+const analysis = document.getElementById("analysis");
+analysis.replaceChildren();
+
+const heading = document.createElement("h3");
+heading.textContent = translations[lang].startTitle;
+
+const paragraph = document.createElement("p");
+paragraph.textContent = translations[lang].startText;
+
+analysis.append(heading, paragraph);
 }
 }
 
