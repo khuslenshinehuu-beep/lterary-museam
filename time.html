@@ -124,9 +124,11 @@ height: 590px;
 background: #EAE3D8;
 margin: auto;
 border-radius: 4px;
+overflow: hidden;
 }
 
 model-viewer {
+display: block;
 width: 100%;
 height: 100%;
 background: #EAE3D8;
@@ -335,8 +337,29 @@ width: 100%;
 padding: 45px 7%;
 }
 
+.hero h2 {
+font-size: 16px;
+}
+
+.hero p,
+.intro {
+font-size: 14px;
+}
+
 .container {
 padding: 45px 20px;
+}
+
+.objects-section {
+padding: 50px 20px;
+}
+
+.analysis {
+padding: 50px 7%;
+}
+
+.era-description {
+padding: 22px;
 }
 }
 </style>
@@ -347,8 +370,6 @@ padding: 45px 20px;
 <a href="index.html" class="back">
 ← INSIDE THE CHARACTER
 </a>
-
-<!-- INTRODUCTION -->
 
 <section class="hero">
 
@@ -370,9 +391,6 @@ ANDREY ZHVALEVSKY & EVGENIA PASTERNAK
 
 </section>
 
-
-<!-- DESCRIPTION -->
-
 <section class="container">
 
 <div class="section-label">ЛИТЕРАТУРНОЕ ПРОСТРАНСТВО</div>
@@ -393,27 +411,26 @@ ANDREY ZHVALEVSKY & EVGENIA PASTERNAK
 
 </section>
 
-
 <!-- 3D MODEL -->
 
 <section class="viewer-section">
 
 <h2>Пространство двух эпох</h2>
 
-<p>
-Одна квартира, два времени, два разных взгляда на мир.
-</p>
+<p>Одна квартира, два времени, два разных взгляда на мир.</p>
 
 <div class="viewer">
 
 <model-viewer
-src="PASTE_YOUR_3D_MODEL_LINK_HERE"
+src="https://huggingface.co/khuslen0315/onlomov-room/resolve/main/time.glb"
 alt="Две комнаты: комната Вити Шевченко 1980 года и комната Оли Воробьёвой 2018 года"
 camera-controls
 auto-rotate
 shadow-intensity="1"
 exposure="1"
 environment-image="neutral"
+loading="eager"
+reveal="auto"
 >
 </model-viewer>
 
@@ -424,7 +441,6 @@ environment-image="neutral"
 </div>
 
 </section>
-
 
 <!-- INTERACTIVE OBJECTS -->
 
@@ -444,25 +460,21 @@ environment-image="neutral"
 
 </div>
 
-
 <div class="buttons">
 
-<button
-class="era-btn active"
+<button class="era-btn active"
+type="button"
 onclick="showEra('vitya', this)">
 1980 · Комната Вити
 </button>
 
-<button
-class="era-btn"
+<button class="era-btn"
+type="button"
 onclick="showEra('olya', this)">
 2018 · Комната Оли
 </button>
 
 </div>
-
-
-<!-- VITYA -->
 
 <div class="objects-content active" id="vitya">
 
@@ -532,9 +544,6 @@ onclick="showEra('olya', this)">
 
 </div>
 </div>
-
-
-<!-- OLYA -->
 
 <div class="objects-content" id="olya">
 
@@ -608,7 +617,6 @@ onclick="showEra('olya', this)">
 
 </section>
 
-
 <!-- CHARACTER ANALYSIS -->
 
 <section class="analysis">
@@ -653,26 +661,19 @@ onclick="showEra('olya', this)">
 </div>
 
 <div class="conclusion">
-
 «Время делают хорошим не вещи и не уровень
 комфорта, а люди, дружба и взаимопонимание».
-
 </div>
 
 </div>
 
 </section>
 
-
 <footer>
 INSIDE THE CHARACTER · ROOMS OF THE SOUL · 2026
 </footer>
 
-
-<!-- BUTTON SCRIPT -->
-
 <script>
-
 function showEra(era, button) {
 
 document.querySelectorAll('.objects-content')
@@ -685,13 +686,14 @@ document.querySelectorAll('.era-btn')
 btn.classList.remove('active');
 });
 
-document.getElementById(era)
-.classList.add('active');
+const selectedSection = document.getElementById(era);
 
+if (!selectedSection) return;
+
+selectedSection.classList.add('active');
 button.classList.add('active');
 
 }
-
 </script>
 
 </body>
